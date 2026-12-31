@@ -29,7 +29,7 @@ def _number(value: Any) -> float:
     return float(value)
 
 
-def _validate(image: Image, resource: Resource) -> None:
+def _validate(image: Image, resource: Resource, *, verified_group: bool = False) -> None:
     if image.box is None or image.box.width < 0 or image.box.height < 0:
         raise ValueError("native vector requires a nonnegative placement Box")
     for value in (image.box.x, image.box.y, image.box.width, image.box.height):
@@ -44,7 +44,7 @@ def _validate(image: Image, resource: Resource) -> None:
         x0, y0, x1, y1 = map(_number, clip)
         if x1 < x0 or y1 < y0:
             raise ValueError("inverted vector clip rectangle")
-    if props.get("graphics_state_unsupported"):
+    if not verified_group and props.get("graphics_state_unsupported"):
         raise ValueError("source vector clip path or graphics group requires a visual surrogate")
     items = props.get("items")
     if not isinstance(items, (list, tuple)) or not items or len(items) > MAX_VECTOR_COMMANDS:
@@ -114,7 +114,7 @@ def _validate(image: Image, resource: Resource) -> None:
 
 def prepare_vectors(
     document: DocumentModel, report: ConversionReport, cancelled: Callable[[], bool],
-    mapping: Any = None,
+    mapping: Any = None, *, guarded: set[str] | None = None,
 ) -> tuple[DocumentModel, list[list[PdfVector]]]:
     """Remove supported fixed vectors from HTML, retaining the untouched source model."""
     count = 0
@@ -122,6 +122,10 @@ def prepare_vectors(
     sections = []
     for section_index, section in enumerate(document.sections):
         vectors: list[PdfVector] = []
+        evidence = section.properties.get('pdf_graphics')
+        groups = evidence.get('groups', []) if isinstance(evidence, dict) else []
+        unverified = not isinstance(groups, list) or any(
+            not isinstance(g, dict) or g.get('device_page_group') is not True for g in groups)
 
         def inline(image: Image, location: str) -> Image | None:
             nonlocal count
@@ -132,6 +136,9 @@ def prepare_vectors(
                 report.add(IssueSeverity.ERROR, "cancelled", "PDF vector preparation cancelled", location)
                 return image
             try:
+                # The JSON flags are not an authority to discard a measured group.
+                if unverified or resource.properties.get('neutral_page_group_only') or (guarded and resource.id in guarded):
+                    raise ValueError('Unverified PDF group requires a visual surrogate')
                 _validate(image, resource)
                 count += len(resource.properties["items"]) + len(resource.properties.get("clip_rects", ()))
                 if count > MAX_VECTOR_COMMANDS:

@@ -1,0 +1,489 @@
+[
+  {
+    "name": "obvious",
+    "url": "https://www.obviouspdf.com/examples/specialized/19_linearized.pdf",
+    "sha256": "97af812cc967ca9290801fbcd15f117a4fcce6d4261408b5feac3d60588277d7",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "obvious",
+    "evidence": "https://www.obviouspdf.com/examples/linearized.html"
+  },
+  {
+    "name": "sync-cbc00514369373c5fce014a5819156204e1a300a",
+    "url": "https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/cec264b681b7d82a9b7e53c0edfbd72300343542/Annotation/Flatten-specific-types-of-annotations/.NET/Flatten-specific-types-of-annotations/Data/Input.pdf",
+    "sha256": "5a1e32a8f24a80d3b00fc0f491c756e5d9452e45e29a8eb6efd48a237a37bf23",
+    "header": {
+      "status": "empty",
+      "bits": 0,
+      "links": 0
+    },
+    "corpus": "sync",
+    "evidence": null
+  },
+  {
+    "name": "sync-6068f0dd59740ef0c3d31b97e6f6206537806f85",
+    "url": "https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/cec264b681b7d82a9b7e53c0edfbd72300343542/Forms/Flatten-the-form-fields-before-saving-PDF-document/.NET/Flatten-the-form-fields-before-saving-PDF-document/Data/Input.pdf",
+    "sha256": "a30ed8a3bcb68f83b5dd4d6496fbd5751a53b8e8f71b5e9036bcbde800f0e1c1",
+    "header": {
+      "status": "nonempty",
+      "bits": 0,
+      "links": 26
+    },
+    "corpus": "sync",
+    "evidence": null
+  },
+  {
+    "name": "sync-b5718c79b03eca86322114fa217ed292918eebb5",
+    "url": "https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/cec264b681b7d82a9b7e53c0edfbd72300343542/Forms/Get-option-value-from-acroform-radio-button/.NET/Get-option-value-from-acroform-radio-button/Data/Input.pdf",
+    "sha256": "1bbef95e0e74fc1f4829939da198279c5faa094549ad007f1a85ea4f15976399",
+    "header": {
+      "status": "nonempty",
+      "bits": 0,
+      "links": 167
+    },
+    "corpus": "sync",
+    "evidence": null
+  },
+  {
+    "name": "sync-446f46d77992edb2f144c9ba03afc4b426761fe5",
+    "url": "https://raw.githubusercontent.com/SyncfusionExamples/PDF-Examples/cec264b681b7d82a9b7e53c0edfbd72300343542/Merge%20PDFs/Merge_PDF_files_and_fill_form_fields_NET/.NET/Merge_PDF_files_and_fill_form_fields_NET/Data/File1.pdf",
+    "sha256": "07b10faee6fb99c7532305091358c91c63208877f9c1f13cb0debe685d937472",
+    "header": {
+      "status": "nonempty",
+      "bits": 0,
+      "links": 14
+    },
+    "corpus": "sync",
+    "evidence": null
+  },
+  {
+    "name": "chrome",
+    "url": "https://raw.githubusercontent.com/chromium/chromium/133.0.6943.85/content/test/data/linearized.pdf",
+    "sha256": "2ba7b70814ba75a7abc124cb210ffa1d5c4e517c8b577474bcf07c2e1edb0084",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "chrome",
+    "evidence": "https://raw.githubusercontent.com/chromium/chromium/133.0.6943.85/content/test/data/linearized.pdf.README"
+  },
+  {
+    "name": "pdflib",
+    "url": "https://www.pdflib.com/fileadmin/cookbooks/PDFlib/results/starter_formfields.pdf",
+    "sha256": "929bb4139c8499e73c5abd1e41201d7a29ca33529dc1bea07bd433b127d65a02",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "pdflib",
+    "evidence": "https://www.pdflib.com/pdflib-cookbook/form_fields/starter_formfields/"
+  },
+  {
+    "name": "aspose-pdf-e9add7832bca",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/AI/Pdf_with_images.pdf",
+    "sha256": "e9add7832bcab3104d5b7115e30c14d43e0f57118a5084ec04fe34ea7cefc38a",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-d0035cf6e641",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/AI/SampleDocument.pdf",
+    "sha256": "d0035cf6e641488e13c325483516030fcde94f168b7fcca0e4b48003dcb37e86",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-9be1aa097987",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Annotations/ExtractHighlightedText.pdf",
+    "sha256": "9be1aa09798765d02fdc4bf949a47cbc3889e0e791b48dac52ec636409697b7a",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-39d301e46e53",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Bookmarks/input-bookmark.pdf",
+    "sha256": "39d301e46e53c4b15c4d4658e393ec67a334e969a1faa02aef9d9c2d4337cbc5",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-9b1811303d98",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/DocumentCompare/ComparePDFWithCompareDocumentsToPdfMethod1.pdf",
+    "sha256": "9b1811303d98228fce4ee2870186599da4cd41e45a5e5d2fa6466539389768c2",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-578385b87e64",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/DocumentCompare/ComparePDFWithCompareDocumentsToPdfMethod2.pdf",
+    "sha256": "578385b87e648d559c9e60dcb2111448312e8fbd2cf96ebc0550d9a7cba0363b",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-e22e713a3f9a",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Forms/DocumentWithSomeFields.pdf",
+    "sha256": "e22e713a3f9a3dcad5793f58f6953c3a8c3c1f746f91f4ac73921b30d9b051f6",
+    "header": {
+      "status": "nonempty",
+      "bits": 0,
+      "links": 15
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-9069c4a0f2cc",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Forms/Test2.pdf",
+    "sha256": "9069c4a0f2ccfcbd7a512031a3ebd0b051e73ebff149457662b8312a5d2dde89",
+    "header": {
+      "status": "nonempty",
+      "bits": 0,
+      "links": 1
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-b565d823d51c",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Security-Signatures/blank.pdf",
+    "sha256": "b565d823d51ce12633c5699d337114f6ccd10e011528b06d034920dc7a059240",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-0ddf3b06239d",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Security-Signatures/externalSignature1.pdf",
+    "sha256": "0ddf3b06239dcef1a1cf6e17d830dcaad6fa1c3cb3905991eb021327d50c7783",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-74d41f03e2d0",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Security-Signatures/externalSignature2.pdf",
+    "sha256": "74d41f03e2d04dd9bdfc2013081b7f0cf2935a6cabd8cc346d56ca91b08d0c63",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-85bea13283ed",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Tables/text_sample4.pdf",
+    "sha256": "85bea13283ed4820d3870d89ef207ded127cc6b8958b973e0b882f75db52011c",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-f68c88544db8",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Text/FitTextIntoRectangle_out.pdf",
+    "sha256": "f68c88544db8afc6acc32d0eb8d472c932cc2244032d1196768fbbfc328aa604",
+    "header": {
+      "status": "marker-only",
+      "marker_offset": 2153
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-aa81d8cae890",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Text/PdfWithHiddenText.pdf",
+    "sha256": "aa81d8cae890a35c69daa2e64a7ebcf5def0ba0abfe36066bdcf767c649a2c3c",
+    "header": {
+      "status": "empty",
+      "bits": 0,
+      "links": 0
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-7fd6766260de",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Text/ResizeAndFillRectangle_out.pdf",
+    "sha256": "7fd6766260dec64e1ac903e1ddd77e79ce365c3233dc537f26d66b1756f628e4",
+    "header": {
+      "status": "marker-only",
+      "marker_offset": 2153
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-821a0457a0de",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Text/ResizeAndShiftParagraph_out.pdf",
+    "sha256": "821a0457a0dec2541de3ae88788887d93004d43070659b33cf7f5765e6d88e7f",
+    "header": {
+      "status": "marker-only",
+      "marker_offset": 2153
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-ff6494ab5496",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Text/ResizeParagraphSample.pdf",
+    "sha256": "ff6494ab54964d8b664f2b03db639037f1d75daf7a0a85fbf5ffef434845c546",
+    "header": {
+      "status": "marker-only",
+      "marker_offset": 2153
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-24c20d59edb3",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Text/ResizeParagraph_out.pdf",
+    "sha256": "24c20d59edb33aa2b652ec7866d6d902a4639b297f36187fe93311ef755ad837",
+    "header": {
+      "status": "marker-only",
+      "marker_offset": 2153
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-ed5a2eaeec64",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Text/SearchRegularExpressionAll.pdf",
+    "sha256": "ed5a2eaeec64c56b0e50e24dd511c17b8f6d3d808c3494a359a97114436d69d9",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-9b578d622a91",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Working-Document/ConvertPDFtoImageWithTransparentBackground.pdf",
+    "sha256": "9b578d622a917336e0fc0accd71b3fc2b88dbb35c00cab0becd9d845eac959d8",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-e3f2b8c9489b",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Working-Document/ConvertParticularPageRegionToImage.pdf",
+    "sha256": "e3f2b8c9489bc573de3a9431e0cc118325a76ef40a66f16f3c670693f1ce434d",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-41bbdf6047bd",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Working-Document/DocumentWithPaginationArtifacts.pdf",
+    "sha256": "41bbdf6047bd1f7a7286c6f10d30769593fd7843597108162b9b201ced3112c8",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-6a736223cab7",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Working-Document/EditTags.pdf",
+    "sha256": "6a736223cab7d61a918bffbf0539b8792b115e26df20abd2d26020ca6c953575",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-ac23baa2bf0f",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePDF/Working-Document/OptimizeResourcesCompressAllContentStreams.pdf",
+    "sha256": "ac23baa2bf0f961d1b2412b5661f60592a680aa7233531c6874bc63bd0ce48e0",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-1d3daa8dc97a",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePdfFacades/Attachments/AddAttachment-Stream.pdf",
+    "sha256": "1d3daa8dc97a564ce583f0df952b1ac477fb07ff0555dc3b4eb98e7931c7bda7",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-3c1ae3fc8e99",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePdfFacades/Attachments/DeleteAllAttachments.pdf",
+    "sha256": "3c1ae3fc8e9945ad9d486e2320893fc450149419888240b7bd4d7f43e3dd184d",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-57e4bd75a01d",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePdfFacades/Concatenate/ConcatenatePdfFilesUsingFilePaths_CopyOutlinesDisabled1.pdf",
+    "sha256": "57e4bd75a01d7c5b6063c05b0d2c43fee9ea0219672731761e8f370dde422e87",
+    "header": {
+      "status": "empty",
+      "bits": 0,
+      "links": 0
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-851a60ca6e1a",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePdfFacades/Concatenate/ConcatenatePdfFormsAndKeepFieldsUnique1.pdf",
+    "sha256": "851a60ca6e1a3b7e226acd405eef2261b7f17211f7d17a26881bbb0544972eac",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-0cdc53e523c2",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePdfFacades/Forms/AddListItem_.pdf",
+    "sha256": "0cdc53e523c208913db7ee212bfc411a3f060eab7904bd1344eb5d68cb461b1e",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-6886a2d484f8",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePdfFacades/Forms/CopyInnerField.pdf",
+    "sha256": "6886a2d484f84c6bcc40850881956a3467ecfa0cabaaafe57853d88bd0f11ae7",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-52266cad0b15",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePdfFacades/Forms/FormField.pdf",
+    "sha256": "52266cad0b15bb4dc6cee116adfaa7abe6eca22d57e46eb3f4165ea45972de40",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-40bde85d458b",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePdfFacades/Pages/PageBreak/PageBreak.pdf",
+    "sha256": "40bde85d458beefde4adec1fe1eeac6b6364222f421ab33f28e282eaab14f396",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-bc7b6ee3f637",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePdfFacades/Working-Document/GetXMPMetadata.pdf",
+    "sha256": "bc7b6ee3f63710ea86f285fb60d63da3829c53226818c3b0006ddf891491b39d",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  },
+  {
+    "name": "aspose-pdf-3fd2a910d6d3",
+    "url": "https://raw.githubusercontent.com/aspose-pdf/Aspose.PDF-for-.NET/cfa0be4dde90e6abcd3e93bffed75b758d34b690/Examples/Data/AsposePdfFacades/Working-Document/input.pdf",
+    "sha256": "3fd2a910d6d3afa3de2afbfe4cc6d84a521d58f4b9623946367422eb00cbdac9",
+    "header": {
+      "status": "absent",
+      "bits": 0,
+      "links": null
+    },
+    "corpus": "aspose-pdf/Aspose.PDF-for-.NET",
+    "evidence": null
+  }
+]

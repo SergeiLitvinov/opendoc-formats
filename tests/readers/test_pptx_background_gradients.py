@@ -4,7 +4,7 @@ from copy import deepcopy
 
 import pytest
 from lxml import etree
-from opendoc_model import ColorValue, document_from_json, document_to_json
+from opendoc_model import ColorValue, check_extensions, document_from_json, document_to_json
 from pptx import Presentation
 from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 from pptx.util import Pt
@@ -82,6 +82,8 @@ def test_geometry_and_editable_stops_survive_two_json_cycles(tmp_path, case):
     assert KEY in model.sections[0].properties
     for index in range(2):
         model = document_from_json(document_to_json(model))
+        validation = check_extensions(model, [])
+        assert validation.success, validation.issues
         before = document_to_json(model)
         target = tmp_path/f'cycle-{index}.pptx'
         report = export(model, target)

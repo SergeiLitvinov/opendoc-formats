@@ -48,7 +48,7 @@
 | [numpy](#numpy-246) | 2.4.6 | pdf-docx | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0; wheel: BLAS/GCC runtime exception и bundled notices | Массивы PDF-конвертера |
 | [numpy](#numpy-253) | 2.5.3 | pdf-docx | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0; wheel: BLAS/GCC runtime exception и bundled notices | Массивы PDF-конвертера |
 | [opencv-python-headless](#opencv-python-headless-50093) | 5.0.0.93 | pdf-docx | MIT wrapper + Apache-2.0 OpenCV; FFmpeg LGPL и прочие bundled условия | Обработка изображений PDF-конвертера |
-| [opendoc-model](#opendoc-model-010) | 0.1.0 | base | MIT | Модель документа, ресурсы и валидация |
+| [opendoc-model](#opendoc-model-012) | 0.1.2 | base | MIT | Модель документа, ресурсы и валидация |
 | [packaging](#packaging-263) | 26.3 | dev, release, docs | Apache-2.0 OR BSD-2-Clause | Версии, требования и platform tags |
 | [pathspec](#pathspec-111) | 1.1.1 | dev, docs | MPL-2.0 | Шаблоны файлов mypy |
 | [pdf2docx](#pdf2docx-0513) | 0.5.13 | pdf-docx | MIT | Прямой PDF → DOCX converter |
@@ -566,13 +566,13 @@ HTTP Range: их SHA-256 вычислен, SHA-256 всего архива ук�
   - `opencv_python_headless-5.0.0.93.dist-info/LICENSE-3RD-PARTY.txt` — `2537f5653345db7231ff12f307bcfa4c89807d45ed1c4bb8ebfb6f26f61b160a`.
   - `opencv_python_headless-5.0.0.93.dist-info/LICENSE.txt` — `09d719058e782ac7bc71ba21c944e1136cde2bb957c0e888121f0218d6b5f02c`.
 
-### opendoc-model 0.1.0
+### opendoc-model 0.1.2
 
-[Метаданные выпуска](https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.0/opendoc_model-0.1.0-py3-none-any.whl)
+[Метаданные выпуска](https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.2/opendoc_model-0.1.2-py3-none-any.whl)
 
-- [opendoc_model-0.1.0-py3-none-any.whl](https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.0/opendoc_model-0.1.0-py3-none-any.whl) — проверен целиком.
-  SHA-256 архива по lockfile: `5ec08c4f4d2f17bb141782b0112dbf10fb7ca3d67f1af4d61e70227c9dccc01a`.
-  - `opendoc_model-0.1.0.dist-info/licenses/docs/LICENSE` — `3ed05eb4b11d122a12b6d37eb1f695bfbd303b542f067658a1dc43d8f81dcf59`.
+- [opendoc_model-0.1.2-py3-none-any.whl](https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.2/opendoc_model-0.1.2-py3-none-any.whl) — проверен целиком.
+  SHA-256 архива по lockfile: `3e12397a1ed1bf815f4c1f5c048883d26fd279513c749e3c70954a1e049df46f`.
+  - `opendoc_model-0.1.2.dist-info/licenses/docs/LICENSE` — `3ed05eb4b11d122a12b6d37eb1f695bfbd303b542f067658a1dc43d8f81dcf59`.
 
 ### packaging 26.3
 

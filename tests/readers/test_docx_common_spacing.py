@@ -10,6 +10,7 @@ from opendoc_model import (
     DocumentLimits,
     IssueSeverity,
     LineSpacing,
+    check_extensions,
     compare_documents,
     compare_inspections,
     document_from_json,
@@ -53,6 +54,8 @@ def test_import_direct_and_inherited_common_spacing_with_two_cycles(source, tmp_
     before = source.read_bytes()
     original = model = read_document(source).document
     for n in range(3):
+        validation = check_extensions(model, [])
+        assert validation.success, validation.issues
         assert [get_line_spacing(p) for p in model.sections[0].blocks] == [
             LineSpacing('minimum', 14), LineSpacing('exact', 18), LineSpacing('relative', 1.15), None,
         ]

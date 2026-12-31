@@ -1,0 +1,198 @@
+{
+  "sources": [
+    {
+      "repo": "ArtifexSoftware/mupdf.js",
+      "commit": "f97c0a0a924c8aaec5b8fe656bc430eb0a7d8f89",
+      "inventory": "58da149764d87f1b56e63a8f0651bd9a534a2c1dca65503ec71b82ce8c2c6409",
+      "unique": 5,
+      "marked": 2
+    },
+    {
+      "repo": "camelot-dev/camelot",
+      "commit": "a7c3cdae83fddd8eb757ddeccbad05ff244e8168",
+      "inventory": "a8e3008da1753e7190955dc2c749b3b84b32c80e88baae2dc12b936fd46bb73a",
+      "unique": 141,
+      "marked": 10
+    },
+    {
+      "repo": "dlemstra/Magick.NET",
+      "commit": "1d1b858ee90c1288a120e8371b1a3c4e273946f1",
+      "inventory": "6815f8319a981f1001df825e876a4cf2fab2cf9dd3d0761177df1e69ca240d57",
+      "unique": 3,
+      "marked": 0
+    },
+    {
+      "repo": "go-pdf/fpdf",
+      "commit": "9dec53ef0adaaf68b6288ac436762e496b380245",
+      "inventory": "b1d776e9fe30673d4b9483b68e82cd28aba6f1808d9ab45979725c4ffba195d4",
+      "unique": 36,
+      "marked": 0
+    },
+    {
+      "repo": "J-F-Liu/lopdf",
+      "commit": "682a1ad887016ffcad7a1d2233990910f0fb0cb6",
+      "inventory": "9f096739698bf49d47dcb29e75112c790a9bc230ee350cacc3a7abbf33801486",
+      "unique": 5,
+      "marked": 2
+    },
+    {
+      "repo": "jorisschellekens/borb",
+      "commit": "20d934cd82f6420c5719b5c151cc4185f5f5e757",
+      "inventory": "089c329669fa7703362b65c61af98a81df2ddf6f956e2da3cf67df3a6517c807",
+      "unique": 9,
+      "marked": 1
+    },
+    {
+      "repo": "ocrmypdf/OCRmyPDF",
+      "commit": "370c61eb5d485cc692a8fb8fe067eb1d9c024926",
+      "inventory": "ccd369cde7c4f4baeb0b9ad21f178352c8c353f03cebb65f0e569093517e3e80",
+      "unique": 43,
+      "marked": 10
+    },
+    {
+      "repo": "openpreserve/jhove",
+      "commit": "597c414a73ddde20c9c880146d4b4dc08e42640c",
+      "inventory": "c382d86c6380182abb33027d37f1ee28c58a82d0169f29b7794b0845713a4b12",
+      "unique": 99,
+      "marked": 23
+    },
+    {
+      "repo": "pdf-association/arlington-pdf-model",
+      "commit": "21db7597280622c79bcab587bfc7dfd8a04d3300",
+      "inventory": "7b7f6abe13136c5f9c42005a5005f5087727ff3597c4104b1a2defcd5e8bdc65",
+      "unique": 2,
+      "marked": 1
+    },
+    {
+      "repo": "pdf-association/pdf-cos-syntax",
+      "commit": "c51dd6f3f5cfcfa7b4641c7e7c8094d9ec3adf78",
+      "inventory": "83d34d07f720d1f90503adcf60f3f56ef28aa843bbd8079b5f62c497054e522d",
+      "unique": 9,
+      "marked": 5
+    },
+    {
+      "repo": "pdf-association/pdf-issues",
+      "commit": "d9b2519a16d0e64f6cfc2bee48fc6b6977bbca05",
+      "inventory": "1c2df0a1e5b81dfc15b9a61d99e453bea0676d7921cb9519634ce4665f53018a",
+      "unique": 1,
+      "marked": 0
+    },
+    {
+      "repo": "pdf-association/techniques-for-accessible-pdf",
+      "commit": "3e31095d8aeea941eccbbb766a23369374c2e9a6",
+      "inventory": "0c431c72eaac7eeb1fa78ebf0c71a1bd1facde7033dd8364503bc419948cbac1",
+      "unique": 82,
+      "marked": 82
+    },
+    {
+      "repo": "pdf-raku/PDF-API6",
+      "commit": "6c216cb4ae3f56da9940ba76154c6b0469849721",
+      "inventory": "79cf0c87f981d03b66b153c7be2bfa3768a41381546c4fe21575bdc2b3c98c07",
+      "unique": 8,
+      "marked": 0
+    },
+    {
+      "repo": "pdf2htmlEX/pdf2htmlEX",
+      "commit": "cb7806aecbbee435e086be248fa068fbe3dc24c9",
+      "inventory": "87056c06e1790796f9cb074dc1195b3b1741ec83e3d6c1e3ab3b909de1371d80",
+      "unique": 11,
+      "marked": 4
+    },
+    {
+      "repo": "PdfSharpCore/PdfSharpCore",
+      "commit": "8b79a0c3ada5ec6b6240fca8ce46f996c2791714",
+      "inventory": "98265d80102e40a9c11e603d6ae68169dc4cab5030fcee157ec812a481438aee",
+      "unique": 1,
+      "marked": 0
+    },
+    {
+      "repo": "pikepdf/pikepdf",
+      "commit": "85a45d4189a2d22d41671cfebcdf4eacd43a3124",
+      "inventory": "9649153baf099ceac34538cf3427e054606b5601eea4396b9fee11b61a2438b5",
+      "unique": 62,
+      "marked": 17
+    },
+    {
+      "repo": "pypdfium2-team/pypdfium2",
+      "commit": "d7b685d92c2511de5f1da230c2d94f4f697976b0",
+      "inventory": "d42c61efd5f36940fc2be5ebe0122c950c7dd65c10ff388dae56dcc88f9fe266",
+      "unique": 15,
+      "marked": 2
+    },
+    {
+      "repo": "signintech/gopdf",
+      "commit": "1ed4261bf7341df732ef4ca784ec4e9be2745e69",
+      "inventory": "e01618e8fa35d632dc3fd1891d5181ee2f503bfaf4979ab34131630a9125d66f",
+      "unique": 2,
+      "marked": 0
+    },
+    {
+      "repo": "ststeiger/PdfSharpCore",
+      "commit": "d6ac8b092129a4f797365bbbf3eea2723d6c3ebd",
+      "inventory": "9cbc38311c6492616d618e59de5dc49c7f6cd83689062daa7bac22392daddf57",
+      "unique": 7,
+      "marked": 2
+    },
+    {
+      "repo": "tabulapdf/tabula-java",
+      "commit": "2cdf3b4fd3f7e921dca8cc6814cdd9316be40f0f",
+      "inventory": "767f5b91c06c1da6a1d32a7e470c011cb349613187c450ca3ed71bd36dd790a0",
+      "unique": 103,
+      "marked": 7
+    },
+    {
+      "repo": "torakiki/sejda",
+      "commit": "d18d48167b7a013135159bfe9f1b2ae5db5ad974",
+      "inventory": "ef689812ed439172895e714697c8e1e4df45962ce165f8d7d08a44588f6b7231",
+      "unique": 150,
+      "marked": 59
+    },
+    {
+      "repo": "UglyToad/PdfPig",
+      "commit": "292ccd9c9897ea8fc98c06e2d068505ed7a4b35a",
+      "inventory": "ace0462a20e653498d156b4de00a7c432c0c46193b7c1716d70ce8cfea38c557",
+      "unique": 248,
+      "marked": 80
+    }
+  ],
+  "excluded": [
+    "2b4aa9b63f3eed9a5e544b10bc677fcf70e1baaa62651e786a9d22d5dec860b2"
+  ],
+  "sampled": [],
+  "originals": {
+    "unique": 291,
+    "qpdf": {
+      "checked": 266,
+      "missing-self": 1,
+      "no-members": 3,
+      "password": 5,
+      "unresolved": 13,
+      "warnings": 3
+    },
+    "native": {
+      "InvalidDocumentError": 14,
+      "ResourceLimitError": 2,
+      "UnsupportedDocumentError": 18,
+      "parsed": 257
+    },
+    "both": 252,
+    "members": 38843,
+    "streams": 405,
+    "candidates": []
+  },
+  "prefixes": {
+    "unique": 65,
+    "qpdf": {
+      "checked": 48,
+      "no-members": 17
+    },
+    "native": {
+      "ResourceLimitError": 3,
+      "parsed": 62
+    },
+    "both": 45,
+    "members": 13193,
+    "streams": 76,
+    "candidates": []
+  }
+}

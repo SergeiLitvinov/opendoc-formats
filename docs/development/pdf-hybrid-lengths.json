@@ -1,0 +1,3506 @@
+{
+  "excluded": [
+    "9547b6afa16817c2ffc3567e9371c67087ba1c09e7bcb00f9b0df33e2d120972",
+    "9024cc610986b0770148eaaa0ba56ae90c952e48f75ecdc7b76a816068f92a84"
+  ],
+  "inventory": "0b072da84c6219c92ca663137e1e2294cd7a4e5f3650e58bc27aa52f493d3fd0",
+  "counts": {
+    "no-marker": 536,
+    "hybrid": 212,
+    "unresolved": 5
+  },
+  "lengths": {
+    "direct": 274
+  },
+  "evidence": [
+    {
+      "sha256": "00e823c824bb11f0e6c4bfe8674813474c9ccec2c190a79109bf857861e44fec",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 196051,
+          "supplement": 195684,
+          "kind": "direct",
+          "length": 121,
+          "encoded_start": 195911,
+          "encoded_end": 196032
+        },
+        {
+          "table": 160431,
+          "supplement": 158407,
+          "kind": "direct",
+          "length": 225,
+          "encoded_start": 158587,
+          "encoded_end": 158812
+        }
+      ]
+    },
+    {
+      "sha256": "01e74c82d0597621b6a8e6fc2cc579f7fe82542962796bdb92f72171bd4b1444",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 157724,
+          "supplement": 9909,
+          "kind": "direct",
+          "length": 14,
+          "encoded_start": 10133,
+          "encoded_end": 10147
+        },
+        {
+          "table": 116,
+          "supplement": 684,
+          "kind": "direct",
+          "length": 20,
+          "encoded_start": 812,
+          "encoded_end": 832
+        }
+      ]
+    },
+    {
+      "sha256": "02e46426930117555b9cd498bc1c00a813d176500e2c96021fc31e73d4809411",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 1575,
+          "supplement": 1391,
+          "kind": "direct",
+          "length": 24,
+          "encoded_start": 1534,
+          "encoded_end": 1558
+        },
+        {
+          "table": 1187,
+          "supplement": 711,
+          "kind": "direct",
+          "length": 72,
+          "encoded_start": 822,
+          "encoded_end": 894
+        }
+      ]
+    },
+    {
+      "sha256": "033cbfb8667324b4d23be0e2debcd74747caf80ab22672a945b76124bad8b733",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 692,
+          "kind": "direct",
+          "length": 20,
+          "encoded_start": 820,
+          "encoded_end": 840
+        }
+      ]
+    },
+    {
+      "sha256": "03dc20f6e920cb6c192175b52bf3ad1577838cbbc30dfd01e9edbfd43abe36b3",
+      "status": "unresolved",
+      "reason": "pdf:byte=45022: xref pointer does not point to a token"
+    },
+    {
+      "sha256": "043340a410c80cc64a75479b2ad64fd1f92df960216ccf1ffaa20c08ac1e811a",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 650,
+          "kind": "direct",
+          "length": 20,
+          "encoded_start": 777,
+          "encoded_end": 797
+        }
+      ]
+    },
+    {
+      "sha256": "068bd51d5c74ad032d97a0ccf7964a92c48e19c3b51a87929f35c11018322ad6",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 53151,
+          "supplement": 7551,
+          "kind": "direct",
+          "length": 65,
+          "encoded_start": 7894,
+          "encoded_end": 7959
+        }
+      ]
+    },
+    {
+      "sha256": "0720545c629175f499574e7114a95c144d95e388aaccc6a5e0ea39de09b4abbb",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 184923,
+          "supplement": 183803,
+          "kind": "direct",
+          "length": 121,
+          "encoded_start": 183983,
+          "encoded_end": 184104
+        }
+      ]
+    },
+    {
+      "sha256": "0c7d672fd3c943922b9bbca031c73a3be02e9cc838253c5230d67d8963befc87",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 82354,
+          "supplement": 81568,
+          "kind": "direct",
+          "length": 71,
+          "encoded_start": 81746,
+          "encoded_end": 81817
+        }
+      ]
+    },
+    {
+      "sha256": "0d7c59cefb783852326e7307e48427572a5c6c5ec0a1c8fed1b965e52e3962e0",
+      "status": "unresolved",
+      "reason": "pdf:byte=151: /XRefStm must be a direct nonnegative integer"
+    },
+    {
+      "sha256": "0d8929f7a429a9594b71ea7380d6751458be03c689c44f99378c4762dd1936e1",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 120922,
+          "supplement": 120750,
+          "kind": "direct",
+          "length": 12,
+          "encoded_start": 120892,
+          "encoded_end": 120904
+        },
+        {
+          "table": 116,
+          "supplement": 3819,
+          "kind": "direct",
+          "length": 38,
+          "encoded_start": 3951,
+          "encoded_end": 3989
+        }
+      ]
+    },
+    {
+      "sha256": "0e41604c8a394bb2cb7aa402cfa6433ce64e49746668b406764561bfc34fdbcf",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 573740,
+          "supplement": 570005,
+          "kind": "direct",
+          "length": 372,
+          "encoded_start": 570187,
+          "encoded_end": 570559
+        }
+      ]
+    },
+    {
+      "sha256": "0f36119d04716a2791f5110984b07a285479ef646b5f3244cb4a3695fd945767",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 185304,
+          "supplement": 181315,
+          "kind": "direct",
+          "length": 412,
+          "encoded_start": 181517,
+          "encoded_end": 181929
+        }
+      ]
+    },
+    {
+      "sha256": "0fdcaa6882f36723427541b5aadcaeb20a63b831fe49637568e869d353b62db6",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 121837,
+          "supplement": 118811,
+          "kind": "direct",
+          "length": 283,
+          "encoded_start": 118993,
+          "encoded_end": 119276
+        }
+      ]
+    },
+    {
+      "sha256": "105f9d5fa72021d79c8382de941f3ac42cced7758735b276cc401eb451b7d515",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 984942,
+          "supplement": 969665,
+          "kind": "direct",
+          "length": 1473,
+          "encoded_start": 969848,
+          "encoded_end": 971321
+        }
+      ]
+    },
+    {
+      "sha256": "11a5bd52307681c616ac5729c97e0077b44462998ebfb6d4e77ba1a2e5ecb682",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 1428,
+          "supplement": 1171,
+          "kind": "direct",
+          "length": 12,
+          "encoded_start": 1283,
+          "encoded_end": 1295
+        },
+        {
+          "table": 1312,
+          "supplement": 1171,
+          "kind": "direct",
+          "length": 12,
+          "encoded_start": 1283,
+          "encoded_end": 1295
+        }
+      ]
+    },
+    {
+      "sha256": "12b2b0b9a0d6d870830ed7c5b044f90c83b38a49e5d92941b458f075ca622ad4",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 706424,
+          "supplement": 705910,
+          "kind": "direct",
+          "length": 29,
+          "encoded_start": 706119,
+          "encoded_end": 706148
+        },
+        {
+          "table": 145364,
+          "supplement": 142962,
+          "kind": "direct",
+          "length": 250,
+          "encoded_start": 143143,
+          "encoded_end": 143393
+        }
+      ]
+    },
+    {
+      "sha256": "12fc6bd0d8f2d0de1ef358319987b78c2767bc506e02cb70f7eb4f64e6101a98",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 1792,
+          "kind": "direct",
+          "length": 41,
+          "encoded_start": 1924,
+          "encoded_end": 1965
+        }
+      ]
+    },
+    {
+      "sha256": "136c8a6a67c4a9b079b0c7acbe2065c3a23a9b041c3f0679a960c0d6ced79cba",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 33119,
+          "supplement": 32081,
+          "kind": "direct",
+          "length": 102,
+          "encoded_start": 32260,
+          "encoded_end": 32362
+        }
+      ]
+    },
+    {
+      "sha256": "13e3286f1fa7af8e762eaf013ef3f7ab4822776062fcec9a12c3f34aeb8982c2",
+      "status": "unresolved",
+      "reason": "pdf:source: startxref outside source"
+    },
+    {
+      "sha256": "14033e70ed16cbce4c625fd622d903a852f3b6b8bcbce5e928410e8dfd9ea8c3",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 31272,
+          "supplement": 727,
+          "kind": "direct",
+          "length": 37,
+          "encoded_start": 1053,
+          "encoded_end": 1090
+        }
+      ]
+    },
+    {
+      "sha256": "14e688f56e920c41a89830cb06339a943202e22a886e34e31de03f3da08d6126",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116907,
+          "supplement": 115470,
+          "kind": "direct",
+          "length": 138,
+          "encoded_start": 115650,
+          "encoded_end": 115788
+        }
+      ]
+    },
+    {
+      "sha256": "164801693e6aa15cb023d2c646de46f15067d9df1d4dea613ca21fc4dc3ecb39",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 33873,
+          "supplement": 32438,
+          "kind": "direct",
+          "length": 137,
+          "encoded_start": 32618,
+          "encoded_end": 32755
+        }
+      ]
+    },
+    {
+      "sha256": "16c9834a101e6b4eff0b586527408256169c1b568a1ca7ff41d84de84667185e",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 144771,
+          "supplement": 142427,
+          "kind": "direct",
+          "length": 245,
+          "encoded_start": 142607,
+          "encoded_end": 142852
+        }
+      ]
+    },
+    {
+      "sha256": "1804be7abc5cf9a7d8c90c12c84217be78beb6c4e8e69516a0f36ec6af1aabf9",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 7503,
+          "supplement": 6141,
+          "kind": "direct",
+          "length": 125,
+          "encoded_start": 6321,
+          "encoded_end": 6446
+        }
+      ]
+    },
+    {
+      "sha256": "184e7e1f314be4889e2974b8384b99500bdd2a448aee3bb1a9dd00eb2662cb57",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 1373234,
+          "supplement": 1361401,
+          "kind": "direct",
+          "length": 1208,
+          "encoded_start": 1361584,
+          "encoded_end": 1362792
+        }
+      ]
+    },
+    {
+      "sha256": "198ec46f530cb0afd93364cae08daa8b31da3ddbd8339ce20993b0c5be37b452",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 140937,
+          "supplement": 139804,
+          "kind": "direct",
+          "length": 114,
+          "encoded_start": 139984,
+          "encoded_end": 140098
+        }
+      ]
+    },
+    {
+      "sha256": "1a3d3f915d96c92129e93655cc3c087aeda7d884f64f41cdc364cd19e895ad41",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 186354,
+          "supplement": 182289,
+          "kind": "direct",
+          "length": 423,
+          "encoded_start": 182507,
+          "encoded_end": 182930
+        }
+      ]
+    },
+    {
+      "sha256": "1bbef95e0e74fc1f4829939da198279c5faa094549ad007f1a85ea4f15976399",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 2002698,
+          "supplement": 1589153,
+          "kind": "direct",
+          "length": 15,
+          "encoded_start": 1589403,
+          "encoded_end": 1589418
+        },
+        {
+          "table": 1588945,
+          "supplement": 925283,
+          "kind": "direct",
+          "length": 15,
+          "encoded_start": 925533,
+          "encoded_end": 925548
+        },
+        {
+          "table": 925077,
+          "supplement": 878905,
+          "kind": "direct",
+          "length": 76,
+          "encoded_start": 879164,
+          "encoded_end": 879240
+        },
+        {
+          "table": 116,
+          "supplement": 4735,
+          "kind": "direct",
+          "length": 54,
+          "encoded_start": 4871,
+          "encoded_end": 4925
+        }
+      ]
+    },
+    {
+      "sha256": "1c37c29237d4ba247acbe155f7a1957ffe55b0e2795d25fe0a7c2e4f9158669d",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 688,
+          "kind": "direct",
+          "length": 20,
+          "encoded_start": 816,
+          "encoded_end": 836
+        }
+      ]
+    },
+    {
+      "sha256": "1c79a0c84179bbd5aa6b5498735e0ddfc2fbef51f3fdd410a761848d7bd880c0",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 1381,
+          "supplement": 784,
+          "kind": "direct",
+          "length": 45,
+          "encoded_start": 947,
+          "encoded_end": 992
+        }
+      ]
+    },
+    {
+      "sha256": "1ddbab363397678d3aeaa0dc3e18242078ee05ffa729e739e12a1837ba3df415",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 121064,
+          "supplement": 111151,
+          "kind": "direct",
+          "length": 970,
+          "encoded_start": 111333,
+          "encoded_end": 112303
+        }
+      ]
+    },
+    {
+      "sha256": "1e1ec1d354526bd37d9e10f7d130d17449eb1cf184d8c9d3248444865c57d8cb",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 91814,
+          "supplement": 90909,
+          "kind": "direct",
+          "length": 90,
+          "encoded_start": 91087,
+          "encoded_end": 91177
+        }
+      ]
+    },
+    {
+      "sha256": "1fa62c93f6280d75fd815d2d78fdceb910f5ef3520f4189bbb0c1bdfd12b56bb",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 186722,
+          "supplement": 183116,
+          "kind": "direct",
+          "length": 361,
+          "encoded_start": 183334,
+          "encoded_end": 183695
+        }
+      ]
+    },
+    {
+      "sha256": "207635c97cd795d419a9e7ef9487902f68a3af3459d29f877b79d4fae3fedd7f",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 1327,
+          "kind": "direct",
+          "length": 52,
+          "encoded_start": 1462,
+          "encoded_end": 1514
+        }
+      ]
+    },
+    {
+      "sha256": "21bb5cce1cbad0923b453d7007d35374a16d62f41eb85df5c8f51e7d1e25deea",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 594,
+          "kind": "direct",
+          "length": 20,
+          "encoded_start": 722,
+          "encoded_end": 742
+        }
+      ]
+    },
+    {
+      "sha256": "2349411ebaaf6eb2e226448756988ca7e997e8216a2101040d68bcfbd5046ddf",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 47626,
+          "supplement": 42183,
+          "kind": "direct",
+          "length": 14,
+          "encoded_start": 42411,
+          "encoded_end": 42425
+        },
+        {
+          "table": 42001,
+          "supplement": 22573,
+          "kind": "direct",
+          "length": 14,
+          "encoded_start": 22801,
+          "encoded_end": 22815
+        },
+        {
+          "table": 116,
+          "supplement": 867,
+          "kind": "direct",
+          "length": 20,
+          "encoded_start": 996,
+          "encoded_end": 1016
+        }
+      ]
+    },
+    {
+      "sha256": "236ab7a09532d5fa2454d6a25f0a970aba6a47945a0d3c5ffc5fcd42428be38a",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 767719,
+          "supplement": 767149,
+          "kind": "direct",
+          "length": 30,
+          "encoded_start": 767365,
+          "encoded_end": 767395
+        },
+        {
+          "table": 173910,
+          "supplement": 171063,
+          "kind": "direct",
+          "length": 310,
+          "encoded_start": 171247,
+          "encoded_end": 171557
+        }
+      ]
+    },
+    {
+      "sha256": "23f6561117bd904ebc45dd154b673259c2472605d954e7dbfaafbb30c6f230a7",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 140483,
+          "supplement": 139369,
+          "kind": "direct",
+          "length": 115,
+          "encoded_start": 139549,
+          "encoded_end": 139664
+        }
+      ]
+    },
+    {
+      "sha256": "23ff504aa81dac0fc953dbe6fd7baca2e2afb1a3274a0c121984b6c6df65f5ec",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 187488,
+          "supplement": 186351,
+          "kind": "direct",
+          "length": 118,
+          "encoded_start": 186531,
+          "encoded_end": 186649
+        }
+      ]
+    },
+    {
+      "sha256": "24137e453e0f606758956404ccee8ac8d55b265dbf740396f4cd0d48dda2e26a",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 1281,
+          "kind": "direct",
+          "length": 41,
+          "encoded_start": 1412,
+          "encoded_end": 1453
+        }
+      ]
+    },
+    {
+      "sha256": "260db1e1b6287390407d5e0b2cbe82bfcb48ff573f699ea2b8b12869f32017c1",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 1952,
+          "kind": "direct",
+          "length": 29,
+          "encoded_start": 2084,
+          "encoded_end": 2113
+        }
+      ]
+    },
+    {
+      "sha256": "286bf402ecf7ac7c055dfc008e5b5d6695945f12d4c9f24a81c13e7570741e17",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 413101,
+          "supplement": 368725,
+          "kind": "direct",
+          "length": 2363,
+          "encoded_start": 368911,
+          "encoded_end": 371274
+        },
+        {
+          "table": 394778,
+          "supplement": 368725,
+          "kind": "direct",
+          "length": 2363,
+          "encoded_start": 368911,
+          "encoded_end": 371274
+        }
+      ]
+    },
+    {
+      "sha256": "29dd43dae03397973f9c17c7a19338b683d85552bac0ec54a64b4e9909d9156d",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 872,
+          "supplement": 504,
+          "kind": "direct",
+          "length": 42,
+          "encoded_start": 577,
+          "encoded_end": 619
+        }
+      ]
+    },
+    {
+      "sha256": "2b31fb2fa4c0002be2b2f860816443330cf1c4305487b9a8dfe2c37d5c5aa2db",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 402133,
+          "supplement": 399433,
+          "kind": "direct",
+          "length": 297,
+          "encoded_start": 399615,
+          "encoded_end": 399912
+        }
+      ]
+    },
+    {
+      "sha256": "2b4aa9b63f3eed9a5e544b10bc677fcf70e1baaa62651e786a9d22d5dec860b2",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 776,
+          "kind": "direct",
+          "length": 20,
+          "encoded_start": 903,
+          "encoded_end": 923
+        }
+      ]
+    },
+    {
+      "sha256": "2b51d7edd5fef7569b0bb611da78af31ea820bc2a243e05d59c53a3a2e8f31d5",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 289517,
+          "supplement": 284722,
+          "kind": "direct",
+          "length": 15,
+          "encoded_start": 284953,
+          "encoded_end": 284968
+        },
+        {
+          "table": 284538,
+          "supplement": 6894,
+          "kind": "direct",
+          "length": 31,
+          "encoded_start": 7135,
+          "encoded_end": 7166
+        },
+        {
+          "table": 116,
+          "supplement": 768,
+          "kind": "direct",
+          "length": 20,
+          "encoded_start": 896,
+          "encoded_end": 916
+        }
+      ]
+    },
+    {
+      "sha256": "2b86bbfabe3426ea5e39b7fb3cfb5326dd8c80a977e3fadff70a44165b7f0748",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 108217,
+          "supplement": 92872,
+          "kind": "direct",
+          "length": 1302,
+          "encoded_start": 93055,
+          "encoded_end": 94357
+        }
+      ]
+    },
+    {
+      "sha256": "2c438058ee57ee575fb9c2306e6fe5b6ce792c23c8ac8b461fa58f1f962347e2",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 4558,
+          "supplement": 3431,
+          "kind": "direct",
+          "length": 110,
+          "encoded_start": 3611,
+          "encoded_end": 3721
+        }
+      ]
+    },
+    {
+      "sha256": "2d1cb77976506f7913719d2aedd6780b663e207233223441762fde8c87cf59e7",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 245930,
+          "supplement": 244927,
+          "kind": "direct",
+          "length": 104,
+          "encoded_start": 245107,
+          "encoded_end": 245211
+        }
+      ]
+    },
+    {
+      "sha256": "2ee04df5f1992df9b261b15e2f8b9d5cc235c7c9c271352d82bae4974ec71cde",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 1243,
+          "supplement": 1036,
+          "kind": "direct",
+          "length": 48,
+          "encoded_start": 1178,
+          "encoded_end": 1226
+        }
+      ]
+    },
+    {
+      "sha256": "2f9949e81b59ee8ecb3e300d4b1b8607b84a3dab6042a696ad1ea37c3e3e4847",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 28701,
+          "supplement": 27800,
+          "kind": "direct",
+          "length": 86,
+          "encoded_start": 27978,
+          "encoded_end": 28064
+        }
+      ]
+    },
+    {
+      "sha256": "323cd143e8bddc77ce624130d064d4178e6722df43032c0af30cae89b612eec2",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 4597,
+          "supplement": 3468,
+          "kind": "direct",
+          "length": 112,
+          "encoded_start": 3648,
+          "encoded_end": 3760
+        }
+      ]
+    },
+    {
+      "sha256": "3301c8da647514abf8fa145470bd0367daa3d8b0a1e7281f1c6850b50889ee53",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 99074,
+          "supplement": 96623,
+          "kind": "direct",
+          "length": 253,
+          "encoded_start": 96803,
+          "encoded_end": 97056
+        }
+      ]
+    },
+    {
+      "sha256": "3329767389ee4e564a7d66d7fbaec1a2af963a22cc69740c9976ecac6f6ed86c",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 1009315,
+          "supplement": 1009140,
+          "kind": "direct",
+          "length": 12,
+          "encoded_start": 1009285,
+          "encoded_end": 1009297
+        },
+        {
+          "table": 116,
+          "supplement": 14316,
+          "kind": "direct",
+          "length": 113,
+          "encoded_start": 14454,
+          "encoded_end": 14567
+        }
+      ]
+    },
+    {
+      "sha256": "336be0fb3c30d93a6f625c120f7e00b9419bccc2cc09a74a222f2c3f5869af7c",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 44776,
+          "supplement": 43942,
+          "kind": "direct",
+          "length": 79,
+          "encoded_start": 44120,
+          "encoded_end": 44199
+        }
+      ]
+    },
+    {
+      "sha256": "34c762d9bb2938114cdc1fe55e9c12761174a68a64d281defe9c55d7d6bf3d5b",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 2603,
+          "supplement": 1841,
+          "kind": "direct",
+          "length": 68,
+          "encoded_start": 2019,
+          "encoded_end": 2087
+        }
+      ]
+    },
+    {
+      "sha256": "35c23c57a0611df3f6bcfeb1d57e5929201fce5f59485348b1868e555f099b13",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 5067,
+          "kind": "direct",
+          "length": 20,
+          "encoded_start": 5199,
+          "encoded_end": 5219
+        }
+      ]
+    },
+    {
+      "sha256": "367162446c632943a339c5ec4c4c4d8c424ddf3ba020a239188f746b58db9b30",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 34327,
+          "supplement": 33267,
+          "kind": "direct",
+          "length": 104,
+          "encoded_start": 33446,
+          "encoded_end": 33550
+        }
+      ]
+    },
+    {
+      "sha256": "3b2f07bf64165ab7d4f28270f29363485d7867be1a7b9f3e32784b751b2653ca",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 37201,
+          "supplement": 29464,
+          "kind": "direct",
+          "length": 14,
+          "encoded_start": 29688,
+          "encoded_end": 29702
+        },
+        {
+          "table": 29283,
+          "supplement": 21577,
+          "kind": "direct",
+          "length": 14,
+          "encoded_start": 21801,
+          "encoded_end": 21815
+        },
+        {
+          "table": 21396,
+          "supplement": 14373,
+          "kind": "direct",
+          "length": 14,
+          "encoded_start": 14597,
+          "encoded_end": 14611
+        },
+        {
+          "table": 116,
+          "supplement": 729,
+          "kind": "direct",
+          "length": 20,
+          "encoded_start": 856,
+          "encoded_end": 876
+        }
+      ]
+    },
+    {
+      "sha256": "3b92a366939b3bcc0193c16e5f4d33c6ad3cb89417129a6d37a7d40e9aa8cb28",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 1130,
+          "kind": "direct",
+          "length": 26,
+          "encoded_start": 1261,
+          "encoded_end": 1287
+        }
+      ]
+    },
+    {
+      "sha256": "3ee22cb3fb95df6d9e96a3f7ab914b33ad2af8016d7fc05a9cb3266efb0878e2",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 47006,
+          "supplement": 45842,
+          "kind": "direct",
+          "length": 126,
+          "encoded_start": 46022,
+          "encoded_end": 46148
+        }
+      ]
+    },
+    {
+      "sha256": "402f157e24a17fc7d46c99010f0125a6cd3e3842a0bc0c35573efe3ba8751980",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 667551,
+          "supplement": 665289,
+          "kind": "direct",
+          "length": 226,
+          "encoded_start": 665487,
+          "encoded_end": 665713
+        }
+      ]
+    },
+    {
+      "sha256": "4076a53bdfd03330d171ae34031ee7d7d07381ec36801adb9c42803281f987ef",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 7503,
+          "supplement": 6141,
+          "kind": "direct",
+          "length": 125,
+          "encoded_start": 6321,
+          "encoded_end": 6446
+        }
+      ]
+    },
+    {
+      "sha256": "427e295158a90f0af55b920d0a4f98a66504a2aebbe811624aa49d153cbaf7fa",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 11544,
+          "supplement": 10166,
+          "kind": "direct",
+          "length": 140,
+          "encoded_start": 10346,
+          "encoded_end": 10486
+        }
+      ]
+    },
+    {
+      "sha256": "43d346b20f8c28610a75921f79a0d12370899540a30417815328b31cc53062b7",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 131401,
+          "supplement": 128033,
+          "kind": "direct",
+          "length": 325,
+          "encoded_start": 128215,
+          "encoded_end": 128540
+        }
+      ]
+    },
+    {
+      "sha256": "4416dd00c8ebd9abce47c7465f8efbba4a7b289d2a097f09990b95af0409102f",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 1349,
+          "kind": "direct",
+          "length": 22,
+          "encoded_start": 1478,
+          "encoded_end": 1500
+        }
+      ]
+    },
+    {
+      "sha256": "447648e949f55d21c422dc5c6bac1b8c3c45611352ea45270188936b9a93c892",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 82721,
+          "supplement": 81935,
+          "kind": "direct",
+          "length": 71,
+          "encoded_start": 82113,
+          "encoded_end": 82184
+        }
+      ]
+    },
+    {
+      "sha256": "45a77c186f8059e8b95703f56d540ee1576cbf3719de491da3fddd2e138ca8b7",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 105843,
+          "supplement": 102479,
+          "kind": "direct",
+          "length": 332,
+          "encoded_start": 102691,
+          "encoded_end": 103023
+        }
+      ]
+    },
+    {
+      "sha256": "4604894099abfeefe342237696d65b516ffb792e11d3bd032dd891241abde784",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 573333,
+          "supplement": 518532,
+          "kind": "direct",
+          "length": 5291,
+          "encoded_start": 518718,
+          "encoded_end": 524009
+        }
+      ]
+    },
+    {
+      "sha256": "4615d1813f0ac3a9c6a383b0eb1e19874e80f34bd91696ab9f7a14cc557e749b",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 54479,
+          "supplement": 53033,
+          "kind": "direct",
+          "length": 148,
+          "encoded_start": 53213,
+          "encoded_end": 53361
+        }
+      ]
+    },
+    {
+      "sha256": "47782998dbc908daadf2fb6b1783d19ba3e2e3dd87a6bc4ee9330ded8a794bed",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 1138,
+          "kind": "direct",
+          "length": 48,
+          "encoded_start": 1270,
+          "encoded_end": 1318
+        }
+      ]
+    },
+    {
+      "sha256": "47f15fa19a1ab06aacc221d2800ab7a6e209cc92df6ca1bfd364f8dff6884717",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 79669,
+          "supplement": 76639,
+          "kind": "direct",
+          "length": 288,
+          "encoded_start": 76821,
+          "encoded_end": 77109
+        }
+      ]
+    },
+    {
+      "sha256": "4b37bf71fe24501814b88704f4ad9607501016f52e0223215d5e9dc0a9b4e0ac",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 239387,
+          "supplement": 239213,
+          "kind": "direct",
+          "length": 12,
+          "encoded_start": 239357,
+          "encoded_end": 239369
+        },
+        {
+          "table": 220941,
+          "supplement": 212083,
+          "kind": "direct",
+          "length": 15,
+          "encoded_start": 212317,
+          "encoded_end": 212332
+        },
+        {
+          "table": 116,
+          "supplement": 6945,
+          "kind": "direct",
+          "length": 59,
+          "encoded_start": 7081,
+          "encoded_end": 7140
+        }
+      ]
+    },
+    {
+      "sha256": "4b3ca29653a45df68b01e60a688c45bf3fe8389ab712f2168cad354872378cb3",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 68220,
+          "supplement": 67314,
+          "kind": "direct",
+          "length": 91,
+          "encoded_start": 67492,
+          "encoded_end": 67583
+        }
+      ]
+    },
+    {
+      "sha256": "4b9774416291f79421a85fac7ecbb8bf2bc625df9a7207d9dcd3ba845f3146fb",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 50739,
+          "supplement": 30148,
+          "kind": "direct",
+          "length": 1750,
+          "encoded_start": 30330,
+          "encoded_end": 32080
+        }
+      ]
+    },
+    {
+      "sha256": "4e98c47ebacf027e1217b1e1ee3d168481b9cda15e55887f2e7808605940f27f",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 188393,
+          "supplement": 188121,
+          "kind": "direct",
+          "length": 31,
+          "encoded_start": 188343,
+          "encoded_end": 188374
+        },
+        {
+          "table": 166704,
+          "supplement": 166413,
+          "kind": "direct",
+          "length": 53,
+          "encoded_start": 166632,
+          "encoded_end": 166685
+        },
+        {
+          "table": 160037,
+          "supplement": 159766,
+          "kind": "direct",
+          "length": 30,
+          "encoded_start": 159988,
+          "encoded_end": 160018
+        },
+        {
+          "table": 138143,
+          "supplement": 137812,
+          "kind": "direct",
+          "length": 93,
+          "encoded_start": 138031,
+          "encoded_end": 138124
+        },
+        {
+          "table": 125320,
+          "supplement": 125028,
+          "kind": "direct",
+          "length": 51,
+          "encoded_start": 125250,
+          "encoded_end": 125301
+        },
+        {
+          "table": 83239,
+          "supplement": 82430,
+          "kind": "direct",
+          "length": 74,
+          "encoded_start": 82608,
+          "encoded_end": 82682
+        }
+      ]
+    },
+    {
+      "sha256": "4ee3fb641aa0bfc55c9dff3d54a0bb47d07a14bc68ac3f45a5b86268d017e553",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 132249,
+          "supplement": 130371,
+          "kind": "direct",
+          "length": 208,
+          "encoded_start": 130570,
+          "encoded_end": 130778
+        }
+      ]
+    },
+    {
+      "sha256": "4f0207451f4930fefb04bba1febd2a22ff9fbe73002ab6dceac87ad2d52a964b",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 1330,
+          "kind": "direct",
+          "length": 38,
+          "encoded_start": 1462,
+          "encoded_end": 1500
+        }
+      ]
+    },
+    {
+      "sha256": "4fe960abd946ea61ee26be82755596c15947fcec3926cc06ada5bb936348af64",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 261551,
+          "supplement": 259872,
+          "kind": "direct",
+          "length": 160,
+          "encoded_start": 260052,
+          "encoded_end": 260212
+        }
+      ]
+    },
+    {
+      "sha256": "50a7f54474384efa12e7457f076d1c32348616a47a8b011ac7a2cb159c759a93",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 2624,
+          "supplement": 1862,
+          "kind": "direct",
+          "length": 68,
+          "encoded_start": 2040,
+          "encoded_end": 2108
+        }
+      ]
+    },
+    {
+      "sha256": "5174af9b604cebe0685a6e6c0b40ecd115f953dced09d1ba2846e7aced706253",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 913,
+          "supplement": 504,
+          "kind": "direct",
+          "length": 6,
+          "encoded_start": 576,
+          "encoded_end": 582
+        }
+      ]
+    },
+    {
+      "sha256": "51d417f5d119d50fc4798b860595402043bf505c1bd398f1e341d35073efed93",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 34156,
+          "supplement": 33165,
+          "kind": "direct",
+          "length": 96,
+          "encoded_start": 33343,
+          "encoded_end": 33439
+        }
+      ]
+    },
+    {
+      "sha256": "538d9c4d763548eb2774b2b5aed5013f0e10f4815962ce222088742f494e0c2d",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 84604,
+          "supplement": 83723,
+          "kind": "direct",
+          "length": 132,
+          "encoded_start": 83883,
+          "encoded_end": 84015
+        }
+      ]
+    },
+    {
+      "sha256": "55b0af9c0d94b05d9177642c890d008daa43fb7f519bec60e3e5a21f4c5e7861",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 161522,
+          "supplement": 161350,
+          "kind": "direct",
+          "length": 12,
+          "encoded_start": 161492,
+          "encoded_end": 161504
+        },
+        {
+          "table": 116,
+          "supplement": 5487,
+          "kind": "direct",
+          "length": 45,
+          "encoded_start": 5620,
+          "encoded_end": 5665
+        }
+      ]
+    },
+    {
+      "sha256": "55d675d42affb65b0427e372352fb52e04148cb4f61370bb473e97bafae28a27",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 214772,
+          "supplement": 214480,
+          "kind": "direct",
+          "length": 70,
+          "encoded_start": 214684,
+          "encoded_end": 214754
+        },
+        {
+          "table": 195786,
+          "supplement": 194856,
+          "kind": "direct",
+          "length": 92,
+          "encoded_start": 195035,
+          "encoded_end": 195127
+        }
+      ]
+    },
+    {
+      "sha256": "5637e838b1406ebb3baf520c6c39bece90bff1f3a7d2a65ac4e2801bf53f3be3",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 36156,
+          "supplement": 35181,
+          "kind": "direct",
+          "length": 98,
+          "encoded_start": 35360,
+          "encoded_end": 35458
+        }
+      ]
+    },
+    {
+      "sha256": "56d0cefb1260cef5266a9edca19be92373572b6d10f7065258772b65ff6f34d8",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 28701,
+          "supplement": 27800,
+          "kind": "direct",
+          "length": 86,
+          "encoded_start": 27978,
+          "encoded_end": 28064
+        }
+      ]
+    },
+    {
+      "sha256": "571e66e891a1d096031c70d0ced98fd612178d1db2f66185417a6d995e2fb8d3",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 74545,
+          "supplement": 70733,
+          "kind": "direct",
+          "length": 370,
+          "encoded_start": 70915,
+          "encoded_end": 71285
+        }
+      ]
+    },
+    {
+      "sha256": "57ae759b3ff2f7fc827333a6280309ac707f1292b3f707f7db315243c134630e",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 4596,
+          "supplement": 3466,
+          "kind": "direct",
+          "length": 113,
+          "encoded_start": 3646,
+          "encoded_end": 3759
+        }
+      ]
+    },
+    {
+      "sha256": "57de9d7bf83cba3a400a85e3bef326b055b95aa5b6608c432abd6eaf1f79849f",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 17633,
+          "supplement": 15977,
+          "kind": "direct",
+          "length": 178,
+          "encoded_start": 16157,
+          "encoded_end": 16335
+        }
+      ]
+    },
+    {
+      "sha256": "58378b2f07bd3ae66c2084b363d91f2685d10511015c6c13179a58a58c55c75d",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 1200126,
+          "supplement": 1183843,
+          "kind": "direct",
+          "length": 1836,
+          "encoded_start": 1184027,
+          "encoded_end": 1185863
+        }
+      ]
+    },
+    {
+      "sha256": "594d3692e11d58a9b30e47b4365f4f417504dc8270a80d52106589dab774c8dd",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 141180,
+          "supplement": 140047,
+          "kind": "direct",
+          "length": 114,
+          "encoded_start": 140227,
+          "encoded_end": 140341
+        }
+      ]
+    },
+    {
+      "sha256": "5a97421a67df6f02c5e635b52212207c017e78968a21347b92a079440c570eca",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 113851,
+          "supplement": 112901,
+          "kind": "direct",
+          "length": 92,
+          "encoded_start": 113080,
+          "encoded_end": 113172
+        }
+      ]
+    },
+    {
+      "sha256": "5ad41893cc2c5614123266169f6cd874cb66665df149d14728acbd54d0303a9a",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 92845,
+          "supplement": 90588,
+          "kind": "direct",
+          "length": 219,
+          "encoded_start": 90768,
+          "encoded_end": 90987
+        }
+      ]
+    },
+    {
+      "sha256": "5ae5d832233de92b5d561191f07ea71997ff66c3c6ef0df7a53b50406d42f356",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 130249,
+          "supplement": 127855,
+          "kind": "direct",
+          "length": 255,
+          "encoded_start": 128035,
+          "encoded_end": 128290
+        }
+      ]
+    },
+    {
+      "sha256": "5bf0837771db06bb76955e5a390b94223b51b95f9908909c85978735c21bc27e",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 140619,
+          "supplement": 139530,
+          "kind": "direct",
+          "length": 110,
+          "encoded_start": 139710,
+          "encoded_end": 139820
+        }
+      ]
+    },
+    {
+      "sha256": "619bb7a45b5214044daa2a6433ec435959af13e7d1cd97124ac7b87d024eb6b6",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 65812,
+          "supplement": 62618,
+          "kind": "direct",
+          "length": 290,
+          "encoded_start": 62801,
+          "encoded_end": 63091
+        }
+      ]
+    },
+    {
+      "sha256": "61da82b4f9a2cdadf0a2ef2ba6a3bdff17d1c41af186efc809a6066ec83dca97",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 158840,
+          "supplement": 156256,
+          "kind": "direct",
+          "length": 225,
+          "encoded_start": 156435,
+          "encoded_end": 156660
+        }
+      ]
+    },
+    {
+      "sha256": "645476e22fcf53a1d84503dbedd362c7fedf0bf0f95da512eeb64707c20f31f4",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 942,
+          "supplement": 466,
+          "kind": "direct",
+          "length": 72,
+          "encoded_start": 577,
+          "encoded_end": 649
+        }
+      ]
+    },
+    {
+      "sha256": "65ad94c1419966247feb801b281dfd8158a2455223caf0abc5463a7d1507a0d3",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 57745,
+          "supplement": 57350,
+          "kind": "direct",
+          "length": 73,
+          "encoded_start": 57654,
+          "encoded_end": 57727
+        },
+        {
+          "table": 35203,
+          "supplement": 34808,
+          "kind": "direct",
+          "length": 74,
+          "encoded_start": 35111,
+          "encoded_end": 35185
+        },
+        {
+          "table": 13007,
+          "supplement": 12107,
+          "kind": "direct",
+          "length": 85,
+          "encoded_start": 12285,
+          "encoded_end": 12370
+        }
+      ]
+    },
+    {
+      "sha256": "65cb003d8d71e14c148af82b5588475a6878d3df8bbeb2e494dada41fe685228",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 140676,
+          "supplement": 139562,
+          "kind": "direct",
+          "length": 115,
+          "encoded_start": 139742,
+          "encoded_end": 139857
+        }
+      ]
+    },
+    {
+      "sha256": "6670cc3cffaef14769a69abb4a5833ce64c2074b81390889bf68a7ee50c268ab",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 106799,
+          "supplement": 106627,
+          "kind": "direct",
+          "length": 12,
+          "encoded_start": 106769,
+          "encoded_end": 106781
+        },
+        {
+          "table": 116,
+          "supplement": 1868,
+          "kind": "direct",
+          "length": 36,
+          "encoded_start": 2000,
+          "encoded_end": 2036
+        }
+      ]
+    },
+    {
+      "sha256": "686c9099652d21554f206607aa6b3a03bd5e9a4bf6276ffd2763018c3b9d55f2",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 79764,
+          "supplement": 78954,
+          "kind": "direct",
+          "length": 75,
+          "encoded_start": 79132,
+          "encoded_end": 79207
+        }
+      ]
+    },
+    {
+      "sha256": "69bdf918ea159bc844474f9b89e9b1b2ac5e7e44f2c3ea8f30117b2db8baaeb5",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 34229,
+          "supplement": 32768,
+          "kind": "direct",
+          "length": 143,
+          "encoded_start": 32948,
+          "encoded_end": 33091
+        }
+      ]
+    },
+    {
+      "sha256": "6d11170676df7961eda7f60f9ce4434ab7f79c7c0562b41671bf405bc2c68784",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 180075,
+          "supplement": 177866,
+          "kind": "direct",
+          "length": 210,
+          "encoded_start": 178046,
+          "encoded_end": 178256
+        }
+      ]
+    },
+    {
+      "sha256": "6e02a54a185a0f33c3e559517bb57d66f3799bf044d066afddd91ff81645ed31",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 164878,
+          "supplement": 159269,
+          "kind": "direct",
+          "length": 33,
+          "encoded_start": 159420,
+          "encoded_end": 159453
+        },
+        {
+          "table": 158840,
+          "supplement": 156256,
+          "kind": "direct",
+          "length": 225,
+          "encoded_start": 156435,
+          "encoded_end": 156660
+        }
+      ]
+    },
+    {
+      "sha256": "6f56b8bc104f6235295e36997defffafad8d004a92b1546596d231f6ec7708a0",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 413236,
+          "supplement": 368725,
+          "kind": "direct",
+          "length": 2363,
+          "encoded_start": 368911,
+          "encoded_end": 371274
+        },
+        {
+          "table": 394778,
+          "supplement": 368725,
+          "kind": "direct",
+          "length": 2363,
+          "encoded_start": 368911,
+          "encoded_end": 371274
+        }
+      ]
+    },
+    {
+      "sha256": "704c9a0c82e239286dff72aab34bab968dd9ba0083e407ec78960a5fb016e833",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 205308,
+          "supplement": 202027,
+          "kind": "direct",
+          "length": 318,
+          "encoded_start": 202209,
+          "encoded_end": 202527
+        }
+      ]
+    },
+    {
+      "sha256": "72db6547f334d93c4e4e63d3ea7f9ad2bc92300681ecbcb2dfedba97bcb4bb0d",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 195786,
+          "supplement": 194856,
+          "kind": "direct",
+          "length": 92,
+          "encoded_start": 195035,
+          "encoded_end": 195127
+        }
+      ]
+    },
+    {
+      "sha256": "733388445687298b858ac5330afe0209e4bd0e385c1302b576f4ecc2552064a4",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 755709,
+          "supplement": 755067,
+          "kind": "direct",
+          "length": 42,
+          "encoded_start": 755283,
+          "encoded_end": 755325
+        },
+        {
+          "table": 157335,
+          "supplement": 153633,
+          "kind": "direct",
+          "length": 366,
+          "encoded_start": 153816,
+          "encoded_end": 154182
+        }
+      ]
+    },
+    {
+      "sha256": "737580acae3e497c229ffbd3c138fc9b7635cf894f91fe9a73761fc8f0363c9f",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 78980,
+          "supplement": 76251,
+          "kind": "direct",
+          "length": 287,
+          "encoded_start": 76433,
+          "encoded_end": 76720
+        }
+      ]
+    },
+    {
+      "sha256": "7383ca2c3a1da7c0691e0b8a63ebee3c91b62041ee5a3433a69e721b6c48f190",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 16928,
+          "supplement": 16358,
+          "kind": "direct",
+          "length": 444,
+          "encoded_start": 16465,
+          "encoded_end": 16909
+        }
+      ]
+    },
+    {
+      "sha256": "738c3bd4d56f3ffa5b88861c8c7b6b5c87ceee292fb9e6e8fa729c5f10288667",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 360101,
+          "supplement": 344663,
+          "kind": "direct",
+          "length": 1512,
+          "encoded_start": 344847,
+          "encoded_end": 346359
+        }
+      ]
+    },
+    {
+      "sha256": "73a430a80708d8574d11e66dab26937bcbbfc1a167470e59020611ec739639fa",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 28112,
+          "supplement": 26822,
+          "kind": "direct",
+          "length": 132,
+          "encoded_start": 27002,
+          "encoded_end": 27134
+        }
+      ]
+    },
+    {
+      "sha256": "760e55b16d2005afe0c02cfc0f83bf52f7a08ca48191b3e3defde898ecf10142",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 33146,
+          "supplement": 30758,
+          "kind": "direct",
+          "length": 230,
+          "encoded_start": 30938,
+          "encoded_end": 31168
+        }
+      ]
+    },
+    {
+      "sha256": "7957f2a91d02f162f42e1dd162422f384e1b42eb038f9488ec96ed11f6aea79d",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 151321,
+          "supplement": 151149,
+          "kind": "direct",
+          "length": 12,
+          "encoded_start": 151291,
+          "encoded_end": 151303
+        },
+        {
+          "table": 132877,
+          "supplement": 105016,
+          "kind": "direct",
+          "length": 15,
+          "encoded_start": 105246,
+          "encoded_end": 105261
+        },
+        {
+          "table": 116,
+          "supplement": 2880,
+          "kind": "direct",
+          "length": 41,
+          "encoded_start": 3013,
+          "encoded_end": 3054
+        }
+      ]
+    },
+    {
+      "sha256": "7be415f1f106d9dda97f5c1705c4a18dbeff7c2176aa1c9657ed9759ed81c8ed",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 138608,
+          "supplement": 136508,
+          "kind": "direct",
+          "length": 201,
+          "encoded_start": 136688,
+          "encoded_end": 136889
+        }
+      ]
+    },
+    {
+      "sha256": "7ca643580de1b239e14eb4e290bf62f1a3fac6212892ddc82720ef18f6a75fa7",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 28701,
+          "supplement": 27800,
+          "kind": "direct",
+          "length": 86,
+          "encoded_start": 27978,
+          "encoded_end": 28064
+        }
+      ]
+    },
+    {
+      "sha256": "7dd8613d5c7c4b8538b67c3f6ffcfc90f18187c220eb4c4fa0b2b85c1424609a",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 3379,
+          "kind": "direct",
+          "length": 27,
+          "encoded_start": 3511,
+          "encoded_end": 3538
+        }
+      ]
+    },
+    {
+      "sha256": "8034684b7419e422759dd62597edb72732e922ea5b5e3ea599afbae4b87deb04",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 74342,
+          "supplement": 63875,
+          "kind": "direct",
+          "length": 31,
+          "encoded_start": 64115,
+          "encoded_end": 64146
+        },
+        {
+          "table": 63414,
+          "supplement": 43397,
+          "kind": "direct",
+          "length": 32,
+          "encoded_start": 43692,
+          "encoded_end": 43724
+        },
+        {
+          "table": 116,
+          "supplement": 1139,
+          "kind": "direct",
+          "length": 22,
+          "encoded_start": 1267,
+          "encoded_end": 1289
+        }
+      ]
+    },
+    {
+      "sha256": "841ca6cfed5bf7df8f297c73a1c89b946ea6774a6123430be30ae261da2e78d9",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 306536,
+          "supplement": 306362,
+          "kind": "direct",
+          "length": 12,
+          "encoded_start": 306506,
+          "encoded_end": 306518
+        },
+        {
+          "table": 116,
+          "supplement": 6670,
+          "kind": "direct",
+          "length": 75,
+          "encoded_start": 6806,
+          "encoded_end": 6881
+        }
+      ]
+    },
+    {
+      "sha256": "8863e84667520efa873f530a3dfef312f5816725c5ff7f6fe518ef81b293b915",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 25574,
+          "supplement": 24649,
+          "kind": "direct",
+          "length": 90,
+          "encoded_start": 24827,
+          "encoded_end": 24917
+        }
+      ]
+    },
+    {
+      "sha256": "899edb271684d2451337e225268003324a583a7d3429e23efd69f1654adf9bf9",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 299157,
+          "supplement": 298983,
+          "kind": "direct",
+          "length": 12,
+          "encoded_start": 299127,
+          "encoded_end": 299139
+        },
+        {
+          "table": 280705,
+          "supplement": 214413,
+          "kind": "direct",
+          "length": 15,
+          "encoded_start": 214647,
+          "encoded_end": 214662
+        },
+        {
+          "table": 116,
+          "supplement": 6774,
+          "kind": "direct",
+          "length": 56,
+          "encoded_start": 6910,
+          "encoded_end": 6966
+        }
+      ]
+    },
+    {
+      "sha256": "8b5f3e6eefaecf4a2a48d939e3f5a597e8bce5cb450d89afaca51ac13cb442e5",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 210615,
+          "supplement": 209636,
+          "kind": "direct",
+          "length": 100,
+          "encoded_start": 209816,
+          "encoded_end": 209916
+        }
+      ]
+    },
+    {
+      "sha256": "8cb53462778985e67002427d5f4a61128b1752c622ba961f734e141679ba0879",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 82505,
+          "supplement": 81674,
+          "kind": "direct",
+          "length": 76,
+          "encoded_start": 81852,
+          "encoded_end": 81928
+        }
+      ]
+    },
+    {
+      "sha256": "8d5a6a31d009d2e6d444dc1b319897ee7c3a140d20d85a4708adb1f6fa4e0fb1",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 140435,
+          "supplement": 139302,
+          "kind": "direct",
+          "length": 114,
+          "encoded_start": 139482,
+          "encoded_end": 139596
+        }
+      ]
+    },
+    {
+      "sha256": "8d8f482704866e72a3653ddfa34436c572d31ed0300716dbba348b45f1b1c35e",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 35595,
+          "supplement": 34436,
+          "kind": "direct",
+          "length": 121,
+          "encoded_start": 34616,
+          "encoded_end": 34737
+        }
+      ]
+    },
+    {
+      "sha256": "8eef76ec529ec3a51d062cdeff3ad3601c0e04a15dca3bcd6144fe98b36fe4d7",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 708659,
+          "supplement": 708144,
+          "kind": "direct",
+          "length": 30,
+          "encoded_start": 708353,
+          "encoded_end": 708383
+        },
+        {
+          "table": 145364,
+          "supplement": 142962,
+          "kind": "direct",
+          "length": 250,
+          "encoded_start": 143143,
+          "encoded_end": 143393
+        }
+      ]
+    },
+    {
+      "sha256": "8f0824799c19c3385b90dadd2f0a58494b245962e8a62e9f36f559b01cb2e572",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 31186,
+          "supplement": 29836,
+          "kind": "direct",
+          "length": 134,
+          "encoded_start": 30015,
+          "encoded_end": 30149
+        }
+      ]
+    },
+    {
+      "sha256": "935a8df9b513f2df28ac1e86d118c3a4e784471954ea61b92e89c2b0e9aad466",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 81794,
+          "supplement": 81009,
+          "kind": "direct",
+          "length": 70,
+          "encoded_start": 81187,
+          "encoded_end": 81257
+        }
+      ]
+    },
+    {
+      "sha256": "94c7c9bb8dc75f51bda39f4672c610020d686f8fbf229956b32b1c0f5d1ddcc0",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 15151,
+          "supplement": 14488,
+          "kind": "direct",
+          "length": 17,
+          "encoded_start": 14590,
+          "encoded_end": 14607
+        }
+      ]
+    },
+    {
+      "sha256": "95e204dcf5729fc9e6e185399e3695ae6f6da069fd2c7111e5bf83ddfa932aeb",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 131401,
+          "supplement": 128033,
+          "kind": "direct",
+          "length": 325,
+          "encoded_start": 128215,
+          "encoded_end": 128540
+        }
+      ]
+    },
+    {
+      "sha256": "9637757f498ed1bf961024615e051429e6deb50b3aecfe39f64df56867206ad5",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 99100,
+          "supplement": 98929,
+          "kind": "direct",
+          "length": 12,
+          "encoded_start": 99070,
+          "encoded_end": 99082
+        },
+        {
+          "table": 116,
+          "supplement": 3355,
+          "kind": "direct",
+          "length": 38,
+          "encoded_start": 3487,
+          "encoded_end": 3525
+        }
+      ]
+    },
+    {
+      "sha256": "9676f28b3a11d339309f5d18eb1aaf51458c3cbf422183650d577b74bd8e823c",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 1142,
+          "kind": "direct",
+          "length": 20,
+          "encoded_start": 1271,
+          "encoded_end": 1291
+        }
+      ]
+    },
+    {
+      "sha256": "9734acb5dfda8f19005b479945be93504da72c91cd917f901df6702ffbec6b98",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 573740,
+          "supplement": 570005,
+          "kind": "direct",
+          "length": 372,
+          "encoded_start": 570187,
+          "encoded_end": 570559
+        }
+      ]
+    },
+    {
+      "sha256": "97664b7ee67fbd45e7cb660f5cd5dc9ff033f84ba6352c89499ad2bdb272bcb2",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 1107,
+          "kind": "direct",
+          "length": 31,
+          "encoded_start": 1238,
+          "encoded_end": 1269
+        }
+      ]
+    },
+    {
+      "sha256": "98359bbc12244e77e4dbf8e1d69b1b058e6e5e3b6a30d6a34ded54420c5d3707",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 66951,
+          "supplement": 63969,
+          "kind": "direct",
+          "length": 262,
+          "encoded_start": 64150,
+          "encoded_end": 64412
+        }
+      ]
+    },
+    {
+      "sha256": "99548e25da254ed0114c31b84f92cf3dc71d458da66648a777b8fd21ff14f062",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 57943,
+          "supplement": 55994,
+          "kind": "direct",
+          "length": 191,
+          "encoded_start": 56174,
+          "encoded_end": 56365
+        }
+      ]
+    },
+    {
+      "sha256": "9c8c08725d33bee46074e7b60ea4af6545ac4e64a1d19c4d6702ec5fd99d4cc4",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 156960,
+          "supplement": 149311,
+          "kind": "direct",
+          "length": 686,
+          "encoded_start": 149493,
+          "encoded_end": 150179
+        }
+      ]
+    },
+    {
+      "sha256": "9eab3268a8fdeceaee65822e776f594b86ba8493d3438c1fbe656c5317c5537a",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 158220,
+          "supplement": 154435,
+          "kind": "direct",
+          "length": 391,
+          "encoded_start": 154653,
+          "encoded_end": 155044
+        }
+      ]
+    },
+    {
+      "sha256": "9f329ab599e791e7b5c1a8f7a9810d3c9668750f365f6657e6da87f79e0dcdaf",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 852,
+          "kind": "direct",
+          "length": 20,
+          "encoded_start": 979,
+          "encoded_end": 999
+        }
+      ]
+    },
+    {
+      "sha256": "9fef171cf6484f8bce98e3a1b78ff658057c28712ce5b54f411fbeee8669fdf8",
+      "status": "unresolved",
+      "reason": "pdf:source: startxref outside source"
+    },
+    {
+      "sha256": "a16dceb15ac46ee3f63a0dc88677a9d0c055537e88e16b7a480d562a17d9275c",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 105823,
+          "supplement": 102417,
+          "kind": "direct",
+          "length": 334,
+          "encoded_start": 102629,
+          "encoded_end": 102963
+        }
+      ]
+    },
+    {
+      "sha256": "a1a675ee4939df0244df6ef5403b13f08f1dc77047f0c1af9c2f83c9ae84ea50",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 158039,
+          "supplement": 154258,
+          "kind": "direct",
+          "length": 387,
+          "encoded_start": 154476,
+          "encoded_end": 154863
+        }
+      ]
+    },
+    {
+      "sha256": "a36edb723c093746298d0ec9dbd51630546428bebd0b3c87aba28536613cc822",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 185158,
+          "supplement": 184347,
+          "kind": "direct",
+          "length": 75,
+          "encoded_start": 184525,
+          "encoded_end": 184600
+        }
+      ]
+    },
+    {
+      "sha256": "a8410392d968a0c965c225f0eb97be9defe99e156b43afd8e53f8c88c97bb0e5",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 361740,
+          "supplement": 361566,
+          "kind": "direct",
+          "length": 12,
+          "encoded_start": 361710,
+          "encoded_end": 361722
+        },
+        {
+          "table": 116,
+          "supplement": 7280,
+          "kind": "direct",
+          "length": 77,
+          "encoded_start": 7416,
+          "encoded_end": 7493
+        }
+      ]
+    },
+    {
+      "sha256": "a8f879f1fa3ba05f73db01404397b576c3b7a66736aa9a8b9b143c6a64dd8bf1",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 2036472,
+          "supplement": 2036178,
+          "kind": "direct",
+          "length": 41,
+          "encoded_start": 2036412,
+          "encoded_end": 2036453
+        },
+        {
+          "table": 1882302,
+          "supplement": 1867506,
+          "kind": "direct",
+          "length": 14538,
+          "encoded_start": 1867745,
+          "encoded_end": 1882283
+        },
+        {
+          "table": 1285167,
+          "supplement": 1147860,
+          "kind": "direct",
+          "length": 12095,
+          "encoded_start": 1148047,
+          "encoded_end": 1160142
+        }
+      ]
+    },
+    {
+      "sha256": "a9f1417cf93ad8dccb9b8e22b1753a947c3f49139ba095ee7f7c3dd0ad8f61bd",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 131401,
+          "supplement": 128033,
+          "kind": "direct",
+          "length": 325,
+          "encoded_start": 128215,
+          "encoded_end": 128540
+        }
+      ]
+    },
+    {
+      "sha256": "aa239b84613a7e656bd109d684e28e36534d0cd7638482c58ab3d8d529e65a85",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 272088,
+          "supplement": 267464,
+          "kind": "direct",
+          "length": 421,
+          "encoded_start": 267646,
+          "encoded_end": 268067
+        }
+      ]
+    },
+    {
+      "sha256": "aa34c5ebc43b47240901f651f20b28601a586e1c560d0297fc2313154ae8a349",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 1155,
+          "kind": "direct",
+          "length": 30,
+          "encoded_start": 1286,
+          "encoded_end": 1316
+        }
+      ]
+    },
+    {
+      "sha256": "afc6c730e3b4e63dfa0a71df6771d087ea10f6a44ffa8f8babe739e80fe63068",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 4868,
+          "supplement": 3694,
+          "kind": "direct",
+          "length": 117,
+          "encoded_start": 3874,
+          "encoded_end": 3991
+        }
+      ]
+    },
+    {
+      "sha256": "b11cafeae1499025ebbe285b138955674ecefe840442edfba6f8fb4427312ea6",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 102230,
+          "supplement": 102058,
+          "kind": "direct",
+          "length": 12,
+          "encoded_start": 102200,
+          "encoded_end": 102212
+        },
+        {
+          "table": 116,
+          "supplement": 2558,
+          "kind": "direct",
+          "length": 40,
+          "encoded_start": 2690,
+          "encoded_end": 2730
+        }
+      ]
+    },
+    {
+      "sha256": "b27bbf34dab79fdb0e2386d8465e98f32bfcb928d8d35a9e7c8f4edf8d5a37d3",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 28701,
+          "supplement": 27800,
+          "kind": "direct",
+          "length": 86,
+          "encoded_start": 27978,
+          "encoded_end": 28064
+        }
+      ]
+    },
+    {
+      "sha256": "b2ccfa6916d129faf486cad9ab3c2cb4333882792f950b12b891b7d0edb0b29b",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 11544,
+          "supplement": 10166,
+          "kind": "direct",
+          "length": 140,
+          "encoded_start": 10346,
+          "encoded_end": 10486
+        }
+      ]
+    },
+    {
+      "sha256": "b32b8e6938af4cfa8353186f287778b55e403c699f22b481d8e3e373440545f5",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 160619,
+          "supplement": 92738,
+          "kind": "direct",
+          "length": 225,
+          "encoded_start": 92918,
+          "encoded_end": 93143
+        },
+        {
+          "table": 94921,
+          "supplement": 92738,
+          "kind": "direct",
+          "length": 225,
+          "encoded_start": 92918,
+          "encoded_end": 93143
+        }
+      ]
+    },
+    {
+      "sha256": "b3ffca26f31f127b93c2beabcc4d88db32d8708670a1900c3f490597432468f3",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 140840,
+          "supplement": 139707,
+          "kind": "direct",
+          "length": 114,
+          "encoded_start": 139887,
+          "encoded_end": 140001
+        }
+      ]
+    },
+    {
+      "sha256": "b5d11806bc76898bcdffcab9969eb9b8d3189acf74fe673bf71a60c8dac7b9e3",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 222532,
+          "supplement": 222358,
+          "kind": "direct",
+          "length": 12,
+          "encoded_start": 222502,
+          "encoded_end": 222514
+        },
+        {
+          "table": 204419,
+          "supplement": 154018,
+          "kind": "direct",
+          "length": 15,
+          "encoded_start": 154252,
+          "encoded_end": 154267
+        },
+        {
+          "table": 116,
+          "supplement": 5288,
+          "kind": "direct",
+          "length": 50,
+          "encoded_start": 5423,
+          "encoded_end": 5473
+        }
+      ]
+    },
+    {
+      "sha256": "b61a9f3ebbd959518c1b07e27ff89f8530f4671824ac2b6071d051d0d2a300d5",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 56922,
+          "supplement": 55979,
+          "kind": "direct",
+          "length": 88,
+          "encoded_start": 56157,
+          "encoded_end": 56245
+        }
+      ]
+    },
+    {
+      "sha256": "b6a6c30d4b78c01364eb04be9003001425895b374fd51e99d3d08584806f70b6",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 2461,
+          "kind": "direct",
+          "length": 27,
+          "encoded_start": 2593,
+          "encoded_end": 2620
+        }
+      ]
+    },
+    {
+      "sha256": "b8757d9afa5c1d123463ebc9e1c3675e2af9966d5d2b402bd671580e0f99364c",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 7653126,
+          "supplement": 7324207,
+          "kind": "direct",
+          "length": 37941,
+          "encoded_start": 7324397,
+          "encoded_end": 7362338
+        }
+      ]
+    },
+    {
+      "sha256": "b9834b921aede9908df1715cd322b530de88bca46a95f9e087c882a90d3b64bb",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 131401,
+          "supplement": 128033,
+          "kind": "direct",
+          "length": 325,
+          "encoded_start": 128215,
+          "encoded_end": 128540
+        }
+      ]
+    },
+    {
+      "sha256": "ba3a3c67030f9be2ad2c1989b78ec302501f71cecb4e5ebf193f6ce9ca51ff56",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 84248,
+          "supplement": 83304,
+          "kind": "direct",
+          "length": 89,
+          "encoded_start": 83482,
+          "encoded_end": 83571
+        }
+      ]
+    },
+    {
+      "sha256": "bb0c6029f12d61d75f66dc5ad8d76e9c996dc3bf6bd0372e4e60acb71ab88ff4",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 36663,
+          "supplement": 28859,
+          "kind": "direct",
+          "length": 14,
+          "encoded_start": 29083,
+          "encoded_end": 29097
+        },
+        {
+          "table": 28678,
+          "supplement": 20905,
+          "kind": "direct",
+          "length": 14,
+          "encoded_start": 21129,
+          "encoded_end": 21143
+        },
+        {
+          "table": 20724,
+          "supplement": 13669,
+          "kind": "direct",
+          "length": 14,
+          "encoded_start": 13893,
+          "encoded_end": 13907
+        },
+        {
+          "table": 116,
+          "supplement": 729,
+          "kind": "direct",
+          "length": 20,
+          "encoded_start": 856,
+          "encoded_end": 876
+        }
+      ]
+    },
+    {
+      "sha256": "bb6e03f9adfddc4010db02cca9e32fe85b61f0972ab0b40647fe56c793c44bd3",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 130372,
+          "supplement": 127010,
+          "kind": "direct",
+          "length": 330,
+          "encoded_start": 127222,
+          "encoded_end": 127552
+        }
+      ]
+    },
+    {
+      "sha256": "bc0d5ec68433277d36aea4d80c3f8a97a85672b3ded52696118f69623f9a5114",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 150906,
+          "supplement": 149496,
+          "kind": "direct",
+          "length": 151,
+          "encoded_start": 149676,
+          "encoded_end": 149827
+        }
+      ]
+    },
+    {
+      "sha256": "bc296be8c9618253d363f1540b34f77fc9206ab153aee1326367090669e128b6",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 190048,
+          "supplement": 180931,
+          "kind": "direct",
+          "length": 35,
+          "encoded_start": 181173,
+          "encoded_end": 181208
+        },
+        {
+          "table": 179581,
+          "supplement": 1269,
+          "kind": "direct",
+          "length": 52,
+          "encoded_start": 1404,
+          "encoded_end": 1456
+        },
+        {
+          "table": 116,
+          "supplement": 1269,
+          "kind": "direct",
+          "length": 52,
+          "encoded_start": 1404,
+          "encoded_end": 1456
+        }
+      ]
+    },
+    {
+      "sha256": "bc9322eea6534de1bccd65b0026671de45da3d5edb7a825722dba348d51a7422",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 127636,
+          "supplement": 126303,
+          "kind": "direct",
+          "length": 134,
+          "encoded_start": 126483,
+          "encoded_end": 126617
+        }
+      ]
+    },
+    {
+      "sha256": "bd468b022dc8c03941dc3fd43ee9399ffa87393eeca5f2a3cbe734e98208cd64",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 1324276,
+          "supplement": 1322331,
+          "kind": "direct",
+          "length": 205,
+          "encoded_start": 1322511,
+          "encoded_end": 1322716
+        }
+      ]
+    },
+    {
+      "sha256": "bef74b4a96b426b56a87e7646d6e7b4e03e20793226df95af40d31ec68dfa8ec",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 712,
+          "kind": "direct",
+          "length": 20,
+          "encoded_start": 839,
+          "encoded_end": 859
+        }
+      ]
+    },
+    {
+      "sha256": "bf046b483a224972c61dbc67c23e5cf37e22d9879ff61e1e22bea76d4750210c",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 80567,
+          "supplement": 67305,
+          "kind": "direct",
+          "length": 1141,
+          "encoded_start": 67487,
+          "encoded_end": 68628
+        }
+      ]
+    },
+    {
+      "sha256": "bf083a2d160427491a4dbc9c8789b5e582ef06fa8831408ee87cddbe421d23b0",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 134395,
+          "supplement": 132112,
+          "kind": "direct",
+          "length": 244,
+          "encoded_start": 132292,
+          "encoded_end": 132536
+        }
+      ]
+    },
+    {
+      "sha256": "bfd1a91170f726039bb434ecaa4e1f337cb8e6819b3b690a2f2e51fc3b6bfba1",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 141077,
+          "supplement": 139942,
+          "kind": "direct",
+          "length": 116,
+          "encoded_start": 140122,
+          "encoded_end": 140238
+        }
+      ]
+    },
+    {
+      "sha256": "c4092489f232bb6eb8f1f6aaadd7174c982e8fe637a932d9d56583299c340c22",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 25485,
+          "supplement": 24586,
+          "kind": "direct",
+          "length": 84,
+          "encoded_start": 24764,
+          "encoded_end": 24848
+        }
+      ]
+    },
+    {
+      "sha256": "c5557a3fd1d5fd68a330b4c4a62569c24db41c3ec4cdb7e6d4d72f9c684dd181",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 141387,
+          "supplement": 140302,
+          "kind": "direct",
+          "length": 106,
+          "encoded_start": 140482,
+          "encoded_end": 140588
+        }
+      ]
+    },
+    {
+      "sha256": "cb776278e8ba62ba6ccf3f068591a27ec3766019c14c0710d74b4805e75ca638",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 182026,
+          "supplement": 181239,
+          "kind": "direct",
+          "length": 71,
+          "encoded_start": 181417,
+          "encoded_end": 181488
+        }
+      ]
+    },
+    {
+      "sha256": "cd51bc07052b1116abfecb7d09f229571fd77c25b7d890bddb75d2d4622e3f1d",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 364652,
+          "supplement": 364478,
+          "kind": "direct",
+          "length": 12,
+          "encoded_start": 364622,
+          "encoded_end": 364634
+        },
+        {
+          "table": 116,
+          "supplement": 7341,
+          "kind": "direct",
+          "length": 77,
+          "encoded_start": 7477,
+          "encoded_end": 7554
+        }
+      ]
+    },
+    {
+      "sha256": "ce664b97ca3f765ad6a82352c2555cbfcd687d554722341413d633178164fad4",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 45787,
+          "supplement": 44812,
+          "kind": "direct",
+          "length": 98,
+          "encoded_start": 44991,
+          "encoded_end": 45089
+        }
+      ]
+    },
+    {
+      "sha256": "cf4d80ac8466d07678de7651d63fda747a34b600c57fb4a8eb8faf9d612465ae",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 40058,
+          "supplement": 549,
+          "kind": "direct",
+          "length": 44,
+          "encoded_start": 702,
+          "encoded_end": 746
+        }
+      ]
+    },
+    {
+      "sha256": "d07f40b7ff462061cc9d6b044d699f4546e8e5e86eac53bed63d39b276927422",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 79669,
+          "supplement": 76639,
+          "kind": "direct",
+          "length": 288,
+          "encoded_start": 76821,
+          "encoded_end": 77109
+        }
+      ]
+    },
+    {
+      "sha256": "d53035f5ea1aae5580250101a3c08db1fe8b7f258b9bce9bc9ae2b404ab87627",
+      "status": "unresolved",
+      "reason": "pdf:byte=35927: expected classic xref section"
+    },
+    {
+      "sha256": "d58f7b468b5ccc6cc15f8dd7bdd2bb79648df67dcb1ee01b2532411c9aa8eb1b",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 2628,
+          "supplement": 1866,
+          "kind": "direct",
+          "length": 68,
+          "encoded_start": 2044,
+          "encoded_end": 2112
+        }
+      ]
+    },
+    {
+      "sha256": "d5c65fb86b7f95165ab091b9f37959933288d3279fb1bf42d798fc906eb55c68",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 3451,
+          "kind": "direct",
+          "length": 42,
+          "encoded_start": 3583,
+          "encoded_end": 3625
+        }
+      ]
+    },
+    {
+      "sha256": "d8474c7e9698f514c6d99676f929d328753ef6ecad1a6ab47a5ea5579cb27443",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 170755,
+          "supplement": 165356,
+          "kind": "direct",
+          "length": 33,
+          "encoded_start": 165512,
+          "encoded_end": 165545
+        },
+        {
+          "table": 164878,
+          "supplement": 159269,
+          "kind": "direct",
+          "length": 33,
+          "encoded_start": 159420,
+          "encoded_end": 159453
+        },
+        {
+          "table": 158840,
+          "supplement": 156256,
+          "kind": "direct",
+          "length": 225,
+          "encoded_start": 156435,
+          "encoded_end": 156660
+        }
+      ]
+    },
+    {
+      "sha256": "d924bd1d3887c77102e4f7a22b70d737de8a80d34ccc809a78947c8449f72137",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 19182,
+          "supplement": 13882,
+          "kind": "direct",
+          "length": 14,
+          "encoded_start": 14107,
+          "encoded_end": 14121
+        },
+        {
+          "table": 116,
+          "supplement": 722,
+          "kind": "direct",
+          "length": 20,
+          "encoded_start": 851,
+          "encoded_end": 871
+        }
+      ]
+    },
+    {
+      "sha256": "d9b76b4ccda79a94b6cead20265b0522486ac318902e7e1b083fa636146c96f3",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 146720,
+          "supplement": 136726,
+          "kind": "direct",
+          "length": 889,
+          "encoded_start": 136909,
+          "encoded_end": 137798
+        }
+      ]
+    },
+    {
+      "sha256": "da48bdbfbeef93da7d884a64757694f8a4bbb611fbcb5b826fa04401ea593ace",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 84201,
+          "supplement": 82304,
+          "kind": "direct",
+          "length": 161,
+          "encoded_start": 82483,
+          "encoded_end": 82644
+        }
+      ]
+    },
+    {
+      "sha256": "dc2d29ab27345acbe3cae25eca4eb709f169342cc3a0fb4497da6f58804c2af0",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 140954,
+          "supplement": 139840,
+          "kind": "direct",
+          "length": 115,
+          "encoded_start": 140020,
+          "encoded_end": 140135
+        }
+      ]
+    },
+    {
+      "sha256": "dd3975a082d2bce016a26748f5579657a200ff7d9e497454ae2f643c4cf5215b",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 595642,
+          "supplement": 561181,
+          "kind": "direct",
+          "length": 3091,
+          "encoded_start": 561367,
+          "encoded_end": 564458
+        }
+      ]
+    },
+    {
+      "sha256": "debef5ff21d254ea5bed5cdb839a021eb51e72eed72e9498c84ad9cf3454d6f6",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 64992,
+          "supplement": 61746,
+          "kind": "direct",
+          "length": 286,
+          "encoded_start": 61927,
+          "encoded_end": 62213
+        }
+      ]
+    },
+    {
+      "sha256": "df1ae8b9cb2378aaeda6fdc11146dd37328737fd050941390d2c6bd188eea0e4",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 16799,
+          "supplement": 16233,
+          "kind": "direct",
+          "length": 440,
+          "encoded_start": 16340,
+          "encoded_end": 16780
+        }
+      ]
+    },
+    {
+      "sha256": "dfdcf66112817d2ca5b20907e15405aea473fda653921bdf42f28550665bbe91",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 148002,
+          "supplement": 145504,
+          "kind": "direct",
+          "length": 265,
+          "encoded_start": 145711,
+          "encoded_end": 145976
+        }
+      ]
+    },
+    {
+      "sha256": "e03f741a8d0f6b6bbc811b39616f28d09ffb5098ab0f9ea89a0dfbd3f22e51b9",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 46106,
+          "supplement": 44719,
+          "kind": "direct",
+          "length": 149,
+          "encoded_start": 44899,
+          "encoded_end": 45048
+        }
+      ]
+    },
+    {
+      "sha256": "e194471e46c8e8325db078d0bb58eae9ee0902f9966c1ff8948f0b98e664b82c",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 401262,
+          "supplement": 399786,
+          "kind": "direct",
+          "length": 157,
+          "encoded_start": 399966,
+          "encoded_end": 400123
+        }
+      ]
+    },
+    {
+      "sha256": "e2d40621ce01aa717f6057d5e2e48ff2c0a02958d9c723a960f3fd7a8dc137e7",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 5762,
+          "kind": "direct",
+          "length": 291,
+          "encoded_start": 5904,
+          "encoded_end": 6195
+        }
+      ]
+    },
+    {
+      "sha256": "e33f69e3407a456e0884a0b4bdbf35a0e66521ebba16e6b6f3c0495e802e1d72",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 2628,
+          "supplement": 1866,
+          "kind": "direct",
+          "length": 68,
+          "encoded_start": 2044,
+          "encoded_end": 2112
+        }
+      ]
+    },
+    {
+      "sha256": "e360b9bff9f023746e08ecb74aba82c697cb27ded3ed6a6afc5c8a7d016b62e6",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 79669,
+          "supplement": 76639,
+          "kind": "direct",
+          "length": 288,
+          "encoded_start": 76821,
+          "encoded_end": 77109
+        }
+      ]
+    },
+    {
+      "sha256": "e3f2b8c9489bc573de3a9431e0cc118325a76ef40a66f16f3c670693f1ce434d",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 1592,
+          "kind": "direct",
+          "length": 27,
+          "encoded_start": 1723,
+          "encoded_end": 1750
+        }
+      ]
+    },
+    {
+      "sha256": "e48dcffaadac2573107d40364f707f48999c1376935cdddab04a893a1d644d75",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 913,
+          "supplement": 504,
+          "kind": "direct",
+          "length": 6,
+          "encoded_start": 576,
+          "encoded_end": 582
+        }
+      ]
+    },
+    {
+      "sha256": "e50f6b1ce0976a40341ff066b460753b85c2ba2c8857894ff96b0a9af9f998d1",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 167648,
+          "supplement": 159515,
+          "kind": "direct",
+          "length": 33,
+          "encoded_start": 159761,
+          "encoded_end": 159794
+        },
+        {
+          "table": 158840,
+          "supplement": 156256,
+          "kind": "direct",
+          "length": 225,
+          "encoded_start": 156435,
+          "encoded_end": 156660
+        }
+      ]
+    },
+    {
+      "sha256": "e6ea41e27e7ebbb0d89472e698d0cb16beefff768a584ea144ae650f8c4bbaa7",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 16539,
+          "supplement": 16233,
+          "kind": "direct",
+          "length": 111,
+          "encoded_start": 16409,
+          "encoded_end": 16520
+        }
+      ]
+    },
+    {
+      "sha256": "e81fd5fe957a8e8d1ca1fe4071e1a3b28a589e9c53a903fc9df781b5aab02328",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 131401,
+          "supplement": 128033,
+          "kind": "direct",
+          "length": 325,
+          "encoded_start": 128215,
+          "encoded_end": 128540
+        }
+      ]
+    },
+    {
+      "sha256": "e8bc97b95dfd2849a74023f14566347f270c980c99cc72e594b55840d31802dc",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 1241,
+          "kind": "direct",
+          "length": 31,
+          "encoded_start": 1372,
+          "encoded_end": 1403
+        }
+      ]
+    },
+    {
+      "sha256": "e9823b5527fed648c9b4a891b0c018d75a4acfa3697f9bfa91b2f8e5097579e0",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 3054,
+          "kind": "direct",
+          "length": 77,
+          "encoded_start": 3191,
+          "encoded_end": 3268
+        }
+      ]
+    },
+    {
+      "sha256": "eb2ed9b9bc3c6f10f60ab56b3af78613d352f97dc02ab6daf355533c0180e524",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 275507,
+          "supplement": 270649,
+          "kind": "direct",
+          "length": 475,
+          "encoded_start": 270831,
+          "encoded_end": 271306
+        }
+      ]
+    },
+    {
+      "sha256": "f18118b8784979edf7d19b859d0eb0e020ba6654865a3efb0f9bbe72993186b2",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 866407,
+          "supplement": 838216,
+          "kind": "direct",
+          "length": 2901,
+          "encoded_start": 838402,
+          "encoded_end": 841303
+        }
+      ]
+    },
+    {
+      "sha256": "f52f80bd057313c8abec2e854c65c4d96658e72744c836e81d3048d8a5861046",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 478436,
+          "supplement": 263519,
+          "kind": "direct",
+          "length": 17450,
+          "encoded_start": 263704,
+          "encoded_end": 281154
+        }
+      ]
+    },
+    {
+      "sha256": "f5aac19e1babf1f50bd8c1de6d1f431f52a72296aafc3dfad9fb9341c1c1a2f8",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 1824,
+          "kind": "direct",
+          "length": 22,
+          "encoded_start": 1955,
+          "encoded_end": 1977
+        }
+      ]
+    },
+    {
+      "sha256": "f5e62554a2b8affc18f651f8b6fb013e645a864c22f44401f8855293af93c877",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 64947,
+          "supplement": 57774,
+          "kind": "direct",
+          "length": 14,
+          "encoded_start": 58003,
+          "encoded_end": 58017
+        },
+        {
+          "table": 116,
+          "supplement": 1070,
+          "kind": "direct",
+          "length": 22,
+          "encoded_start": 1199,
+          "encoded_end": 1221
+        }
+      ]
+    },
+    {
+      "sha256": "f7a769a35ba90077d9e96c5bc3847b55235e70fe3e943a4d5aa84f26958598aa",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 51842,
+          "supplement": 51078,
+          "kind": "direct",
+          "length": 69,
+          "encoded_start": 51256,
+          "encoded_end": 51325
+        }
+      ]
+    },
+    {
+      "sha256": "f8d03526aeb8281ce1a50b5ad2aa3e1a87a5ce7f4d8967bccfa55a19d86c448b",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 594,
+          "kind": "direct",
+          "length": 20,
+          "encoded_start": 722,
+          "encoded_end": 742
+        }
+      ]
+    },
+    {
+      "sha256": "f93735e19e367dc28af32899384577828693ec48926dc51a3a17abb2f8ea6053",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 116,
+          "supplement": 1918,
+          "kind": "direct",
+          "length": 37,
+          "encoded_start": 2051,
+          "encoded_end": 2088
+        }
+      ]
+    },
+    {
+      "sha256": "f965010790a3737b147793f0918fb6347711f40bdd503dcf18a30b6b9e92a52d",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 131401,
+          "supplement": 128033,
+          "kind": "direct",
+          "length": 325,
+          "encoded_start": 128215,
+          "encoded_end": 128540
+        }
+      ]
+    },
+    {
+      "sha256": "f9cbb95a152546655d52b13d607830ea430409d4d8d5fa3fbb2319cd08c357f0",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 214866,
+          "supplement": 177822,
+          "kind": "direct",
+          "length": 33,
+          "encoded_start": 177958,
+          "encoded_end": 177991
+        },
+        {
+          "table": 131401,
+          "supplement": 128033,
+          "kind": "direct",
+          "length": 325,
+          "encoded_start": 128215,
+          "encoded_end": 128540
+        }
+      ]
+    },
+    {
+      "sha256": "f9d8d8dbbf9f034ad9c9c76036d2ca9696ecda14a657afa78dbbfa06c764ca68",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 127612,
+          "supplement": 126273,
+          "kind": "direct",
+          "length": 140,
+          "encoded_start": 126453,
+          "encoded_end": 126593
+        }
+      ]
+    },
+    {
+      "sha256": "fb902443231d623772375ffed34b93dd8284b7eea382d756e71b91216257c649",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 81909,
+          "supplement": 80939,
+          "kind": "direct",
+          "length": 95,
+          "encoded_start": 81117,
+          "encoded_end": 81212
+        }
+      ]
+    },
+    {
+      "sha256": "fd980138daa620e43516ada8b64c55095cddd64548c360dbfe3c6fb31b9e5b1c",
+      "status": "hybrid",
+      "pairs": [
+        {
+          "table": 113851,
+          "supplement": 112901,
+          "kind": "direct",
+          "length": 92,
+          "encoded_start": 113080,
+          "encoded_end": 113172
+        }
+      ]
+    }
+  ]
+}

@@ -26,11 +26,11 @@ Read-only inventories: ZIP/XML, PDF, CFBF, Ole10Native envelopes, PNG chunks and
 - `BinarySnapshot` — [строка 136](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/anatomy.py#L136)
 - `to_dict(self) -> dict[str, Any]` — [строка 145](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/anatomy.py#L145)
 - `compare_snapshots(before: BinarySnapshot, after: BinarySnapshot) -> dict[str, Any]` — [строка 164](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/anatomy.py#L164)
-- `inspect_binary(source: Source, *, container: str | None=None, limits: AnatomyLimits=AnatomyLimits(), parse_xml: bool=True, capture: bool=False, sfnt_checksums: bool=False, sfnt_structure: bool=False, pdf_source: bool=False, pdf_decode_xrefs: bool=False, pdf_object_streams: bool=False, pdf_resolve_xrefs: bool=False, sfnt_face_index: int | None=None, cancelled: Callable[[], bool] | None=None) -> BinarySnapshot` — [строка 451](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/anatomy.py#L451)
+- `inspect_binary(source: Source, *, container: str | None=None, limits: AnatomyLimits=AnatomyLimits(), parse_xml: bool=True, capture: bool=False, sfnt_checksums: bool=False, sfnt_structure: bool=False, pdf_source: bool=False, pdf_decode_xrefs: bool=False, pdf_object_streams: bool=False, pdf_resolve_xrefs: bool=False, pdf_linearized_base: bool=False, pdf_diagnose_updates: bool=False, pdf_transitive_refs: bool=False, sfnt_face_index: int | None=None, cancelled: Callable[[], bool] | None=None) -> BinarySnapshot` — [строка 451](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/anatomy.py#L451)
 
 Импорты: `__future__`, `collections.abc`, `copy`, `dataclasses`, `opendoc_formats.errors`, `opendoc_formats.native.cfbf`, `opendoc_formats.native.common`, `opendoc_formats.native.epub`, `opendoc_formats.native.ole_native`, `opendoc_formats.native.opc`, `opendoc_formats.native.opc_audit`, `opendoc_formats.native.pdf_revisions`, `opendoc_formats.native.png`, `opendoc_formats.native.sfnt`, `opendoc_formats.pdf`, `opendoc_formats.support.cancellation`, `opendoc_formats.support.io`, `typing`, `xml.parsers`
 
-Тесты: [test_binary_compatibility.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_binary_compatibility.py#L1), [test_cfbf_colors.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_colors.py#L1), [test_cfbf_fields.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_fields.py#L1), [test_cfbf_header_fields.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_header_fields.py#L1), [test_cfbf_names.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_names.py#L1), [test_cfbf_windows.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_windows.py#L1), [test_pdf_ascii.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_ascii.py#L1), [test_pdf_current_extends.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_current_extends.py#L1), [test_pdf_current_object_links.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_current_object_links.py#L1), [test_pdf_current_parameters.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_current_parameters.py#L1), [test_pdf_extends.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_extends.py#L1), [test_pdf_filter_pipeline.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_filter_pipeline.py#L1), [test_pdf_lzw.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_lzw.py#L1), [test_pdf_member_references.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_member_references.py#L1), [test_pdf_object_links.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_object_links.py#L1), [test_pdf_object_reuse.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_object_reuse.py#L1), [test_pdf_object_streams.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_object_streams.py#L1), [test_pdf_predictors.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_predictors.py#L1), [test_pdf_revisions.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_revisions.py#L1), [test_pdf_runlength.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_runlength.py#L1), [test_pdf_source_integers.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_source_integers.py#L1), [test_pdf_tiff_predictor.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_tiff_predictor.py#L1), [test_pdf_xref_state.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_xref_state.py#L1), [test_pdf_xref_streams.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_xref_streams.py#L1), [test_pdf_xref_work_budget.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_xref_work_budget.py#L1), [test_epub_package.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_epub_package.py#L1), [test_pptx_source_package.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pptx_source_package.py#L1), [test_pdf_probe.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/support/test_pdf_probe.py#L1), [test_anatomy.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy.py#L1), [test_anatomy_cfbf.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_cfbf.py#L1), [test_anatomy_content_types.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_content_types.py#L1), [test_anatomy_epub.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_epub.py#L1), [test_anatomy_font_collection.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_font_collection.py#L1), [test_anatomy_ole_native.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_ole_native.py#L1), [test_anatomy_opc.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_opc.py#L1), [test_anatomy_png.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_png.py#L1), [test_anatomy_png_metadata.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_png_metadata.py#L1), [test_anatomy_sfnt.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_sfnt.py#L1), [test_anatomy_tree.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_tree.py#L1), [test_sfnt_structure.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_sfnt_structure.py#L1)
+Тесты: [test_binary_compatibility.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_binary_compatibility.py#L1), [test_cfbf_colors.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_colors.py#L1), [test_cfbf_fields.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_fields.py#L1), [test_cfbf_header_fields.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_header_fields.py#L1), [test_cfbf_names.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_names.py#L1), [test_cfbf_windows.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_windows.py#L1), [test_pdf_ascii.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_ascii.py#L1), [test_pdf_compressed_parameters.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_compressed_parameters.py#L1), [test_pdf_current_extends.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_current_extends.py#L1), [test_pdf_current_object_links.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_current_object_links.py#L1), [test_pdf_current_parameters.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_current_parameters.py#L1), [test_pdf_extends.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_extends.py#L1), [test_pdf_filter_pipeline.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_filter_pipeline.py#L1), [test_pdf_hint_resources.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_hint_resources.py#L1), [test_pdf_hybrid_linearized.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_hybrid_linearized.py#L1), [test_pdf_inherited_xref_length.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_inherited_xref_length.py#L1), [test_pdf_linear_hints.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_linear_hints.py#L1), [test_pdf_lzw.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_lzw.py#L1), [test_pdf_member_references.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_member_references.py#L1), [test_pdf_object_links.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_object_links.py#L1), [test_pdf_object_reuse.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_object_reuse.py#L1), [test_pdf_object_streams.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_object_streams.py#L1), [test_pdf_predictors.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_predictors.py#L1), [test_pdf_primary_xref_length.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_primary_xref_length.py#L1), [test_pdf_reference_graph.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_reference_graph.py#L1), [test_pdf_revision_views.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_revision_views.py#L1), [test_pdf_revisions.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_revisions.py#L1), [test_pdf_runlength.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_runlength.py#L1), [test_pdf_source_integers.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_source_integers.py#L1), [test_pdf_stream_search.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_stream_search.py#L1), [test_pdf_tiff_predictor.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_tiff_predictor.py#L1), [test_pdf_xref_roles.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_xref_roles.py#L1), [test_pdf_xref_state.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_xref_state.py#L1), [test_pdf_xref_streams.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_xref_streams.py#L1), [test_pdf_xref_work_budget.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_xref_work_budget.py#L1), [test_epub_package.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_epub_package.py#L1), [test_pptx_source_package.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pptx_source_package.py#L1), [test_pdf_probe.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/support/test_pdf_probe.py#L1), [test_anatomy.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy.py#L1), [test_anatomy_cfbf.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_cfbf.py#L1), [test_anatomy_content_types.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_content_types.py#L1), [test_anatomy_epub.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_epub.py#L1), [test_anatomy_font_collection.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_font_collection.py#L1), [test_anatomy_ole_native.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_ole_native.py#L1), [test_anatomy_opc.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_opc.py#L1), [test_anatomy_png.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_png.py#L1), [test_anatomy_png_metadata.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_png_metadata.py#L1), [test_anatomy_sfnt.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_sfnt.py#L1), [test_anatomy_tree.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_tree.py#L1), [test_sfnt_structure.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_sfnt_structure.py#L1)
 
 ## src/opendoc_formats/anatomy_tree.py
 
@@ -144,7 +144,7 @@ Format-specific errors, independent of consumers.
 
 Импорты: отсутствуют
 
-Тесты: [test_cfbf_colors.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_colors.py#L1), [test_cfbf_fields.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_fields.py#L1), [test_cfbf_header_fields.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_header_fields.py#L1), [test_cfbf_names.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_names.py#L1), [test_docx_access.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_docx_access.py#L1), [test_docx_consumer_contract.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_docx_consumer_contract.py#L1), [test_docx_inspection_only.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_docx_inspection_only.py#L1), [test_docx_relationship_snapshots.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_docx_relationship_snapshots.py#L1), [test_docx_target_encoding.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_docx_target_encoding.py#L1), [test_docx_uri_aliases.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_docx_uri_aliases.py#L1), [test_office_access.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_office_access.py#L1), [test_ooxml_metadata.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_ooxml_metadata.py#L1), [test_package_resources.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_package_resources.py#L1), [test_pdf_access.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_access.py#L1), [test_pdf_ascii.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_ascii.py#L1), [test_pdf_current_extends.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_current_extends.py#L1), [test_pdf_current_object_links.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_current_object_links.py#L1), [test_pdf_current_parameters.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_current_parameters.py#L1), [test_pdf_extends.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_extends.py#L1), [test_pdf_filter_pipeline.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_filter_pipeline.py#L1), [test_pdf_lzw.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_lzw.py#L1), [test_pdf_member_references.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_member_references.py#L1), [test_pdf_object_links.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_object_links.py#L1), [test_pdf_object_reuse.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_object_reuse.py#L1), [test_pdf_object_streams.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_object_streams.py#L1), [test_pdf_placements.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_placements.py#L1), [test_pdf_predictors.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_predictors.py#L1), [test_pdf_revisions.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_revisions.py#L1), [test_pdf_runlength.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_runlength.py#L1), [test_pdf_source_integers.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_source_integers.py#L1), [test_pdf_text_spans.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_text_spans.py#L1), [test_pdf_tiff_predictor.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_tiff_predictor.py#L1), [test_pdf_xmp.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_xmp.py#L1), [test_pdf_xref_state.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_xref_state.py#L1), [test_pdf_xref_streams.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_xref_streams.py#L1), [test_pdf_xref_work_budget.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_xref_work_budget.py#L1), [test_djvu_text.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_djvu_text.py#L1), [test_docx_diagnostics.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_diagnostics.py#L1), [test_docx_heading_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_heading_cancellation.py#L1), [test_docx_layout_roundtrip.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_layout_roundtrip.py#L1), [test_docx_page_geometry.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_page_geometry.py#L1), [test_docx_whitespace.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_whitespace.py#L1), [test_epub_anchor_identity.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_epub_anchor_identity.py#L1), [test_epub_diagnostic_limits.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_epub_diagnostic_limits.py#L1), [test_epub_interactive_diagnostics.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_epub_interactive_diagnostics.py#L1), [test_epub_package.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_epub_package.py#L1), [test_epub_parser_limits.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_epub_parser_limits.py#L1), [test_epub_text.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_epub_text.py#L1), [test_epub_uri_binding.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_epub_uri_binding.py#L1), [test_fix_encoding.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_fix_encoding.py#L1), [test_html_fonts.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_html_fonts.py#L1), [test_office_import_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_office_import_cancellation.py#L1), [test_pdf_font_bindings.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_font_bindings.py#L1), [test_pdf_import_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_import_cancellation.py#L1), [test_pdf_layout_bindings.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_layout_bindings.py#L1), [test_pdf_layout_budget.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_layout_budget.py#L1), [test_pdf_model_ocr_diagnostics.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_model_ocr_diagnostics.py#L1), [test_pdf_paint_matching.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_paint_matching.py#L1), [test_pdf_resource_diagnostics.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_resource_diagnostics.py#L1), [test_pdf_table_diagnostics.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_table_diagnostics.py#L1), [test_pdf_text_fallback.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_text_fallback.py#L1), [test_pdf_text_layout.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_text_layout.py#L1), [test_pptx_background_styles.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pptx_background_styles.py#L1), [test_pptx_chart_themes.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pptx_chart_themes.py#L1), [test_pptx_inheritance.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pptx_inheritance.py#L1), [test_pptx_source_package.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pptx_source_package.py#L1), [test_tex_clines.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_tex_clines.py#L1), [test_tex_model.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_tex_model.py#L1), [test_tex_optional_arguments.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_tex_optional_arguments.py#L1), [test_tex_tables.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_tex_tables.py#L1), [test_web_import_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_web_import_cancellation.py#L1), [test_ooxml_package.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/support/test_ooxml_package.py#L1), [test_pdf_probe.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/support/test_pdf_probe.py#L1), [test_anatomy.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy.py#L1), [test_anatomy_cfbf.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_cfbf.py#L1), [test_anatomy_content_types.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_content_types.py#L1), [test_anatomy_epub.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_epub.py#L1), [test_anatomy_font_collection.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_font_collection.py#L1), [test_anatomy_ole_native.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_ole_native.py#L1), [test_anatomy_opc.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_opc.py#L1), [test_anatomy_png.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_png.py#L1), [test_anatomy_png_metadata.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_png_metadata.py#L1), [test_anatomy_sfnt.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_sfnt.py#L1), [test_anatomy_tree.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_tree.py#L1), [test_font_subset_cache.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_font_subset_cache.py#L1), [test_font_subset_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_font_subset_cancellation.py#L1), [test_native_font_cmap.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_cmap.py#L1), [test_native_font_collection.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_collection.py#L1), [test_native_font_context_classes.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_context_classes.py#L1), [test_native_font_context_gsub.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_context_gsub.py#L1), [test_native_font_context_rules.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_context_rules.py#L1), [test_native_font_face.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_face.py#L1), [test_native_font_ligatures.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_ligatures.py#L1), [test_native_font_names.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_names.py#L1), [test_native_font_reverse_gsub.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_reverse_gsub.py#L1), [test_native_fvar.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_fvar.py#L1), [test_opc_orphans.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_opc_orphans.py#L1), [test_opc_reference_paths.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_opc_reference_paths.py#L1), [test_sfnt_checksums.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_sfnt_checksums.py#L1), [test_sfnt_inspection.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_sfnt_inspection.py#L1), [test_sfnt_structure.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_sfnt_structure.py#L1), [test_text_projection.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_text_projection.py#L1), [test_txt_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_txt_cancellation.py#L1), [test_word_font_metrics.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_word_font_metrics.py#L1), [test_docx_flow.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_docx_flow.py#L1), [test_html_resource_fonts.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_html_resource_fonts.py#L1), [test_latex_lists.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_latex_lists.py#L1), [test_latex_math.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_latex_math.py#L1), [test_office_export_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_office_export_cancellation.py#L1), [test_office_nested_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_office_nested_cancellation.py#L1), [test_pdf_docx_preparation_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_docx_preparation_cancellation.py#L1), [test_pdf_resource_fonts.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_resource_fonts.py#L1), [test_web_tex_export_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_web_tex_export_cancellation.py#L1)
+Тесты: [test_cfbf_colors.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_colors.py#L1), [test_cfbf_fields.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_fields.py#L1), [test_cfbf_header_fields.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_header_fields.py#L1), [test_cfbf_names.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_cfbf_names.py#L1), [test_docx_access.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_docx_access.py#L1), [test_docx_consumer_contract.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_docx_consumer_contract.py#L1), [test_docx_inspection_only.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_docx_inspection_only.py#L1), [test_docx_relationship_snapshots.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_docx_relationship_snapshots.py#L1), [test_docx_target_encoding.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_docx_target_encoding.py#L1), [test_docx_uri_aliases.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_docx_uri_aliases.py#L1), [test_office_access.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_office_access.py#L1), [test_ooxml_metadata.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_ooxml_metadata.py#L1), [test_package_resources.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_package_resources.py#L1), [test_pdf_access.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_access.py#L1), [test_pdf_ascii.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_ascii.py#L1), [test_pdf_compressed_parameters.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_compressed_parameters.py#L1), [test_pdf_current_extends.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_current_extends.py#L1), [test_pdf_current_object_links.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_current_object_links.py#L1), [test_pdf_current_parameters.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_current_parameters.py#L1), [test_pdf_extends.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_extends.py#L1), [test_pdf_extends_revisions.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_extends_revisions.py#L1), [test_pdf_filter_pipeline.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_filter_pipeline.py#L1), [test_pdf_hint_optional.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_hint_optional.py#L1), [test_pdf_hint_records.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_hint_records.py#L1), [test_pdf_hint_resources.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_hint_resources.py#L1), [test_pdf_hybrid_linearized.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_hybrid_linearized.py#L1), [test_pdf_inherited_xref_length.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_inherited_xref_length.py#L1), [test_pdf_linear_hints.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_linear_hints.py#L1), [test_pdf_lzw.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_lzw.py#L1), [test_pdf_member_references.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_member_references.py#L1), [test_pdf_object_links.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_object_links.py#L1), [test_pdf_object_reuse.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_object_reuse.py#L1), [test_pdf_object_streams.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_object_streams.py#L1), [test_pdf_paired_base.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_paired_base.py#L1), [test_pdf_placements.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_placements.py#L1), [test_pdf_predictors.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_predictors.py#L1), [test_pdf_primary_xref_length.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_primary_xref_length.py#L1), [test_pdf_reference_graph.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_reference_graph.py#L1), [test_pdf_revision_ownership.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_revision_ownership.py#L1), [test_pdf_revision_views.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_revision_views.py#L1), [test_pdf_revisions.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_revisions.py#L1), [test_pdf_runlength.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_runlength.py#L1), [test_pdf_source_integers.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_source_integers.py#L1), [test_pdf_stream_ownership.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_stream_ownership.py#L1), [test_pdf_stream_search.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_stream_search.py#L1), [test_pdf_text_spans.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_text_spans.py#L1), [test_pdf_tiff_predictor.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_tiff_predictor.py#L1), [test_pdf_xmp.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_xmp.py#L1), [test_pdf_xref_discrepancies.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_xref_discrepancies.py#L1), [test_pdf_xref_roles.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_xref_roles.py#L1), [test_pdf_xref_state.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_xref_state.py#L1), [test_pdf_xref_streams.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_xref_streams.py#L1), [test_pdf_xref_work_budget.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_xref_work_budget.py#L1), [test_djvu_text.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_djvu_text.py#L1), [test_docx_diagnostics.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_diagnostics.py#L1), [test_docx_heading_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_heading_cancellation.py#L1), [test_docx_layout_roundtrip.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_layout_roundtrip.py#L1), [test_docx_page_geometry.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_page_geometry.py#L1), [test_docx_whitespace.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_whitespace.py#L1), [test_epub_anchor_identity.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_epub_anchor_identity.py#L1), [test_epub_diagnostic_limits.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_epub_diagnostic_limits.py#L1), [test_epub_interactive_diagnostics.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_epub_interactive_diagnostics.py#L1), [test_epub_package.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_epub_package.py#L1), [test_epub_parser_limits.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_epub_parser_limits.py#L1), [test_epub_text.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_epub_text.py#L1), [test_epub_uri_binding.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_epub_uri_binding.py#L1), [test_fix_encoding.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_fix_encoding.py#L1), [test_html_fonts.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_html_fonts.py#L1), [test_office_import_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_office_import_cancellation.py#L1), [test_pdf_font_bindings.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_font_bindings.py#L1), [test_pdf_import_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_import_cancellation.py#L1), [test_pdf_layout_bindings.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_layout_bindings.py#L1), [test_pdf_layout_budget.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_layout_budget.py#L1), [test_pdf_model_ocr_diagnostics.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_model_ocr_diagnostics.py#L1), [test_pdf_paint_matching.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_paint_matching.py#L1), [test_pdf_resource_diagnostics.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_resource_diagnostics.py#L1), [test_pdf_table_diagnostics.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_table_diagnostics.py#L1), [test_pdf_text_fallback.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_text_fallback.py#L1), [test_pdf_text_layout.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_text_layout.py#L1), [test_pptx_background_styles.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pptx_background_styles.py#L1), [test_pptx_chart_themes.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pptx_chart_themes.py#L1), [test_pptx_inheritance.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pptx_inheritance.py#L1), [test_pptx_source_package.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pptx_source_package.py#L1), [test_tex_clines.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_tex_clines.py#L1), [test_tex_model.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_tex_model.py#L1), [test_tex_optional_arguments.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_tex_optional_arguments.py#L1), [test_tex_tables.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_tex_tables.py#L1), [test_web_import_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_web_import_cancellation.py#L1), [test_ooxml_package.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/support/test_ooxml_package.py#L1), [test_pdf_probe.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/support/test_pdf_probe.py#L1), [test_anatomy.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy.py#L1), [test_anatomy_cfbf.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_cfbf.py#L1), [test_anatomy_content_types.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_content_types.py#L1), [test_anatomy_epub.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_epub.py#L1), [test_anatomy_font_collection.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_font_collection.py#L1), [test_anatomy_ole_native.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_ole_native.py#L1), [test_anatomy_opc.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_opc.py#L1), [test_anatomy_png.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_png.py#L1), [test_anatomy_png_metadata.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_png_metadata.py#L1), [test_anatomy_sfnt.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_sfnt.py#L1), [test_anatomy_tree.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy_tree.py#L1), [test_font_subset_cache.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_font_subset_cache.py#L1), [test_font_subset_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_font_subset_cancellation.py#L1), [test_native_font_cmap.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_cmap.py#L1), [test_native_font_collection.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_collection.py#L1), [test_native_font_context_classes.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_context_classes.py#L1), [test_native_font_context_gsub.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_context_gsub.py#L1), [test_native_font_context_rules.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_context_rules.py#L1), [test_native_font_face.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_face.py#L1), [test_native_font_ligatures.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_ligatures.py#L1), [test_native_font_names.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_names.py#L1), [test_native_font_reverse_gsub.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_reverse_gsub.py#L1), [test_native_fvar.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_fvar.py#L1), [test_opc_orphans.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_opc_orphans.py#L1), [test_opc_reference_paths.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_opc_reference_paths.py#L1), [test_sfnt_checksums.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_sfnt_checksums.py#L1), [test_sfnt_inspection.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_sfnt_inspection.py#L1), [test_sfnt_structure.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_sfnt_structure.py#L1), [test_text_projection.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_text_projection.py#L1), [test_txt_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_txt_cancellation.py#L1), [test_word_font_metrics.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_word_font_metrics.py#L1), [test_docx_flow.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_docx_flow.py#L1), [test_html_resource_fonts.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_html_resource_fonts.py#L1), [test_latex_lists.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_latex_lists.py#L1), [test_latex_math.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_latex_math.py#L1), [test_office_export_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_office_export_cancellation.py#L1), [test_office_nested_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_office_nested_cancellation.py#L1), [test_pdf_docx_preparation_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_docx_preparation_cancellation.py#L1), [test_pdf_neutral_cff.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_neutral_cff.py#L1), [test_pdf_resource_fonts.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_resource_fonts.py#L1), [test_web_tex_export_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_web_tex_export_cancellation.py#L1)
 
 ## src/opendoc_formats/export.py
 
@@ -169,7 +169,20 @@ Extensible model export with validation and atomic publication.
 Детерминированное разрешение, подмена и аудит шрифтов.
 
 
-Импорты: `opendoc_formats.fonts.resolver`
+Импорты: `opendoc_formats.fonts.cff2_instance`, `opendoc_formats.fonts.resolver`
+
+## src/opendoc_formats/fonts/cff2_instance.py
+
+Validate CFF2 variation metadata and prepare an explicit face before PDF layout.
+
+- `check_avar(data: bytes, axes: int) -> None` — [строка 19](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/cff2_instance.py#L19)
+- `check_hvar(data: bytes, axes: int, glyphs: int) -> None` — [строка 44](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/cff2_instance.py#L44)
+- `check_vvar(data: bytes, axes: int, glyphs: int) -> None` — [строка 52](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/cff2_instance.py#L52)
+- `instantiate_cff2(data: bytes, coordinates: Mapping[str, float]) -> bytes` — [строка 206](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/cff2_instance.py#L206)
+
+Импорты: `__future__`, `collections.abc`, `fontTools.misc.roundTools`, `fontTools.pens.boundsPen`, `fontTools.ttLib`, `fontTools.varLib.instancer`, `fontTools.varLib.models`, `fontTools.varLib.varStore`, `io`, `opendoc_formats.fonts.fixed_cff`, `opendoc_formats.support.cancellation`, `typing`
+
+Тесты: [test_pdf_neutral_cff.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_neutral_cff.py#L1)
 
 ## src/opendoc_formats/fonts/docx_embedding.py
 
@@ -191,6 +204,18 @@ Shared font usage collection and deterministic OpenType subsetting.
 Импорты: `__future__`, `dataclasses`, `fontTools`, `fontTools.ttLib`, `io`, `opendoc_formats.errors`, `opendoc_formats.fonts.subset_cache`, `opendoc_formats.support.cancellation`, `opendoc_model.document_model`, `pathlib`
 
 Тесты: [test_font_subset_cache.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_font_subset_cache.py#L1), [test_font_subset_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_font_subset_cancellation.py#L1), [test_pdf_docx_complex.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_docx_complex.py#L1)
+
+## src/opendoc_formats/fonts/fixed_cff.py
+
+Bounded CFF inventories for unchanged PDF programs, without interpreting charstrings.
+
+- `glyph_count(data: bytes, *, two: bool=False, axes: int=0) -> int` — [строка 96](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/fixed_cff.py#L96)
+- `check_opentype(data: bytes) -> None` — [строка 104](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/fixed_cff.py#L104)
+- `charset(data: bytes, *, collection: list[tuple[str, int]] | None=None) -> tuple[dict[int, int], dict[int, str]]` — [строка 193](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/fixed_cff.py#L193)
+
+Импорты: `__future__`, `opendoc_formats.fonts.cff2_instance`, `opendoc_formats.native.fvar`, `opendoc_formats.native.sfnt`, `opendoc_formats.support.cancellation`
+
+Тесты: [test_pdf_neutral_cff.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_neutral_cff.py#L1)
 
 ## src/opendoc_formats/fonts/html_embedding.py
 
@@ -218,28 +243,30 @@ Cross-platform font registry and metric-aware deterministic substitutions.
 - `system(cls, search_paths: Iterable[str | Path] | None=None) -> FontResolver` — [строка 96](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resolver.py#L96)
 - `faces(self) -> tuple[FontFace, ...]` — [строка 103](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resolver.py#L103)
 - `resolve_style(self, style: TextStyle, text: str='') -> FontResolution` — [строка 106](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resolver.py#L106)
-- `resolve(self, family: str, text: str='', *, bold: bool=False, italic: bool=False) -> FontResolution` — [строка 109](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resolver.py#L109)
-- `prepare_document_fonts(document: DocumentModel, resolver: FontResolver | None=None, *, limits: od.DocumentLimits | None=None) -> tuple[DocumentModel, FontResolutionReport]` — [строка 158](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resolver.py#L158)
+- `inherits_face(self, reference: od.FontReference, origin: TextStyle, effective: TextStyle) -> bool` — [строка 109](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resolver.py#L109)
+- `resolve(self, family: str, text: str='', *, bold: bool=False, italic: bool=False) -> FontResolution` — [строка 113](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resolver.py#L113)
+- `prepare_document_fonts(document: DocumentModel, resolver: FontResolver | None=None, *, limits: od.DocumentLimits | None=None) -> tuple[DocumentModel, FontResolutionReport]` — [строка 162](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resolver.py#L162)
 
 Импорты: `__future__`, `collections.abc`, `dataclasses`, `fontTools.ttLib`, `functools`, `io`, `opendoc_formats.errors`, `opendoc_formats.fonts.sfnt_cmap`, `opendoc_formats.fonts.sfnt_names`, `opendoc_formats.native.common`, `opendoc_formats.native.sfnt`, `opendoc_formats.support.cancellation`, `opendoc_model.document_model`, `pathlib`, `typing`
 
-Тесты: [test_html_fonts.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_html_fonts.py#L1), [test_font_subset_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_font_subset_cancellation.py#L1), [test_native_font_cmap.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_cmap.py#L1), [test_native_font_collection.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_collection.py#L1), [test_native_font_face.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_face.py#L1), [test_native_font_names.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_names.py#L1), [test_native_fvar.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_fvar.py#L1), [test_html_resource_fonts.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_html_resource_fonts.py#L1), [test_pdf_resource_fonts.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_resource_fonts.py#L1)
+Тесты: [test_html_fonts.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_html_fonts.py#L1), [test_font_subset_cancellation.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_font_subset_cancellation.py#L1), [test_native_font_cmap.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_cmap.py#L1), [test_native_font_collection.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_collection.py#L1), [test_native_font_face.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_face.py#L1), [test_native_font_names.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_names.py#L1), [test_native_fvar.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_fvar.py#L1), [test_docx_font_inheritance.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_docx_font_inheritance.py#L1), [test_html_resource_fonts.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_html_resource_fonts.py#L1), [test_pdf_resource_fonts.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_resource_fonts.py#L1)
 
 ## src/opendoc_formats/fonts/resource_fonts.py
 
 Use document-owned font programs during export without shared installs.
 
-- `font_program_names(data: bytes) -> tuple[str, tuple[str, ...]]` — [строка 33](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resource_fonts.py#L33)
-- `ResourceFontResolver` — [строка 63](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resource_fonts.py#L63)
-- `__init__(self, embedded: FontResolver, aliases: dict[str, str], system: FontResolver, native_names: dict[str, str], bindings: dict[tuple[str, bool, bool], FontFace], *, strict: bool, resource_faces: dict[str, FontFace] | None=None, ambiguous: set[str] | None=None, report: Any=None, limits: DocumentLimits | None=None) -> None` — [строка 66](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resource_fonts.py#L66)
-- `resolve_style(self, style: TextStyle, text: str='') -> FontResolution` — [строка 81](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resource_fonts.py#L81)
-- `resolve(self, family: str, text: str='', *, bold: bool=False, italic: bool=False) -> FontResolution` — [строка 94](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resource_fonts.py#L94)
-- `document_font_resolver(document: DocumentModel, report: Any, *, limits: DocumentLimits | None=None, target: str='docx') -> Iterator[ResourceFontResolver]` — [строка 110](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resource_fonts.py#L110)
-- `check_resource_font_usages(document: DocumentModel, paths: frozenset[str], report: Any, *, target: str, limits: DocumentLimits | None) -> None` — [строка 184](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resource_fonts.py#L184)
+- `font_program_names(data: bytes) -> tuple[str, tuple[str, ...]]` — [строка 35](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resource_fonts.py#L35)
+- `ResourceFontResolver` — [строка 65](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resource_fonts.py#L65)
+- `__init__(self, embedded: FontResolver, aliases: dict[str, str], system: FontResolver, native_names: dict[str, str], bindings: dict[tuple[str, bool, bool], FontFace], *, strict: bool, resource_faces: dict[str, FontFace] | None=None, ambiguous: set[str] | None=None, resource_names: dict[str, set[str]] | None=None, word_slots: set[Path] | None=None, report: Any=None, limits: DocumentLimits | None=None) -> None` — [строка 68](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resource_fonts.py#L68)
+- `inherits_face(self, reference: FontReference, origin: TextStyle, effective: TextStyle) -> bool` — [строка 87](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resource_fonts.py#L87)
+- `resolve_style(self, style: TextStyle, text: str='') -> FontResolution` — [строка 94](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resource_fonts.py#L94)
+- `resolve(self, family: str, text: str='', *, bold: bool=False, italic: bool=False) -> FontResolution` — [строка 113](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resource_fonts.py#L113)
+- `document_font_resolver(document: DocumentModel, report: Any, *, limits: DocumentLimits | None=None, target: str='docx') -> Iterator[ResourceFontResolver]` — [строка 137](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resource_fonts.py#L137)
+- `check_resource_font_usages(document: DocumentModel, paths: frozenset[str], report: Any, *, target: str, limits: DocumentLimits | None) -> None` — [строка 219](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/resource_fonts.py#L219)
 
-Импорты: `__future__`, `contextlib`, `dataclasses`, `fontTools.ttLib`, `io`, `opendoc_formats.errors`, `opendoc_formats.fonts.resolver`, `opendoc_formats.fonts.sfnt_names`, `opendoc_formats.support.artifacts`, `opendoc_formats.support.cancellation`, `opendoc_model`, `typing`
+Импорты: `__future__`, `contextlib`, `dataclasses`, `fontTools.ttLib`, `io`, `opendoc_formats.errors`, `opendoc_formats.fonts.resolver`, `opendoc_formats.fonts.sfnt_names`, `opendoc_formats.support.artifacts`, `opendoc_formats.support.cancellation`, `opendoc_model`, `pathlib`, `typing`
 
-Тесты: [test_native_font_names.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_names.py#L1)
+Тесты: [test_native_font_names.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_names.py#L1), [test_docx_font_inheritance.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_docx_font_inheritance.py#L1)
 
 ## src/opendoc_formats/fonts/sfnt_cmap.py
 
@@ -256,9 +283,9 @@ Finite Unicode cmap declarations, without glyph-name decoding or shaping.
 
 Finite GSUB ligature evidence for generated ToUnicode maps; never a shaping engine.
 
-- `read_ligature_mapping(data: bytes) -> dict[int, str]` — [строка 13](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/sfnt_ligatures.py#L13)
+- `read_ligature_mapping(data: bytes, *, fixed_cff: bool=False) -> dict[int, str]` — [строка 13](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/fonts/sfnt_ligatures.py#L13)
 
-Импорты: `__future__`, `opendoc_formats.errors`, `opendoc_formats.fonts.sfnt_cmap`, `opendoc_formats.native.sfnt`, `opendoc_formats.support.cancellation`
+Импорты: `__future__`, `opendoc_formats.errors`, `opendoc_formats.fonts.fixed_cff`, `opendoc_formats.fonts.sfnt_cmap`, `opendoc_formats.native.sfnt`, `opendoc_formats.support.cancellation`
 
 Тесты: [test_native_font_context_classes.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_context_classes.py#L1), [test_native_font_context_gsub.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_context_gsub.py#L1), [test_native_font_context_rules.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_context_rules.py#L1), [test_native_font_ligatures.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_ligatures.py#L1), [test_native_font_reverse_gsub.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_native_font_reverse_gsub.py#L1)
 
@@ -466,20 +493,48 @@ Bounded parameterless PDF byte filters, without PDF/image backends or input rewr
 Revision-specific scalar witnesses for previously decoded containers.
 
 - `assess_context(parameters: Parameters, integers: SourceIntegers, context: int, *, item_limit: int, byte_limit: int, scope: str) -> dict[str, Any]` — [строка 17](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_current_parameters.py#L17)
-- `assess(parameters: dict[Key, Parameters], integers: SourceIntegers, *, item_limit: int, byte_limit: int) -> dict[Key, dict[str, Any]]` — [строка 48](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_current_parameters.py#L48)
+- `assess(parameters: dict[str, Parameters], integers: SourceIntegers, *, item_limit: int, byte_limit: int) -> dict[Key, dict[str, Any]]` — [строка 57](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_current_parameters.py#L57)
 
 Импорты: `__future__`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_source_integers`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.support.cancellation`, `typing`
 
 ## src/opendoc_formats/native/pdf_extends.py
 
-Context-selected ObjStm collection declarations; never member inheritance or ownership proof.
+Revision-specific ObjStm collections and physical ownership without member inheritance.
 
-- `discover_current_extends(data: bytes, sections: list[dict[str, Any]], candidates: dict[Key, set[int]], budget: SyntaxBudget, maximum: int, window: int) -> dict[str, Any]` — [строка 17](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_extends.py#L17)
-- `discover_extends(data: bytes, sections: list[dict[str, Any]], candidates: dict[Key, set[int]], budget: SyntaxBudget, maximum: int, window: int, *, profiles: dict[Key, bool] | None=None) -> dict[str, Any]` — [строка 76](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_extends.py#L76)
+- `additional_collections(data: bytes, sections: list[dict[str, Any]], known: set[Key], budget: SyntaxBudget, window: int) -> set[Key]` — [строка 25](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_extends.py#L25)
+- `confirm_collections(links: list[tuple[str, dict[str, Any]]], indexes: dict[int, dict[int, dict[str, Any]]], containers: dict[str, BinaryItem], integers: SourceIntegers, assessments: dict[tuple[str, int], dict[str, Any]], owner: Callable[[str, int, int], int | None], work: Callable[[], None], reserve: Callable[[], None]) -> list[dict[str, Any]]` — [строка 66](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_extends.py#L66)
+- `collection_members(rows: list[dict[str, Any]], indexes: dict[int, dict[int, dict[str, Any]]], slots: dict[tuple[str, int], BinaryItem], revisions: dict[int, Any], aliases: dict[int, int], work: Callable[[], None], reserve: Callable[[], None]) -> list[dict[str, Any]]` — [строка 123](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_extends.py#L123)
+- `discover_current_extends(data: bytes, sections: list[dict[str, Any]], candidates: dict[Key, set[int]], budget: SyntaxBudget, maximum: int, window: int, *, declarations: set[Key], primary: int | None=None) -> dict[str, Any]` — [строка 169](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_extends.py#L169)
+- `discover_extends(data: bytes, sections: list[dict[str, Any]], candidates: dict[Key, set[int]], budget: SyntaxBudget, maximum: int, window: int, *, profiles: dict[Key, bool] | None=None) -> dict[str, Any]` — [строка 235](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_extends.py#L235)
 
-Импорты: `__future__`, `collections`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.native.pdf_xref_state`, `opendoc_formats.support.cancellation`, `typing`
+Импорты: `__future__`, `collections`, `collections.abc`, `opendoc_formats.anatomy`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_source_integers`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.native.pdf_xref_state`, `opendoc_formats.support.cancellation`, `typing`
 
 Тесты: [test_pdf_current_extends.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_current_extends.py#L1)
+
+## src/opendoc_formats/native/pdf_fixed.py
+
+Read and verify a bounded fixed PDF paint program.
+
+
+Импорты: `__future__`, `opendoc_formats.anatomy`, `opendoc_formats.native`, `opendoc_formats.native.pdf_fixed_paints`, `opendoc_formats.native.pdf_flate`, `opendoc_formats.native.pdf_revisions`, `opendoc_formats.native.pdf_structure`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.pdf_graphics`, `opendoc_formats.support.cancellation`, `typing`
+
+## src/opendoc_formats/native/pdf_fixed_cmap.py
+
+Finite horizontal PDF CMaps. Never run or forward a source PostScript program.
+
+- `parse(data: bytes, budget: SyntaxBudget, *, cid: bool=False, name: Name | None=None) -> dict[int, int | str]` — [строка 17](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_fixed_cmap.py#L17)
+- `unicode_signature(data: bytes, budget: SyntaxBudget) -> bytes | dict[int, int | str]` — [строка 107](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_fixed_cmap.py#L107)
+
+Импорты: `__future__`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.support.cancellation`, `typing`
+
+## src/opendoc_formats/native/pdf_fixed_paints.py
+
+Compare a closed subset of PDF paint operations, without executing source content.
+
+- `Embedded` — [строка 25](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_fixed_paints.py#L25)
+- `paints(data: bytes, fonts: dict[str, str | Embedded], budget: SyntaxBudget, *, spans: list[Span] | None=None, named: dict[str, Any] | None=None, edges: bool=False) -> list[tuple[Any, ...]]` — [строка 70](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_fixed_paints.py#L70)
+
+Импорты: `__future__`, `dataclasses`, `opendoc_formats.native.pdf_structure`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.pdf_graphics`, `typing`
 
 ## src/opendoc_formats/native/pdf_flate.py
 
@@ -488,6 +543,54 @@ Bounded Flate stream decoding shared by physical PDF inventories.
 - `inflate(raw: memoryview, maximum: int, location: str, *, expected: int | None=None) -> bytearray` — [строка 11](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_flate.py#L11)
 
 Импорты: `__future__`, `opendoc_formats.errors`, `opendoc_formats.support.cancellation`
+
+## src/opendoc_formats/native/pdf_hint_content.py
+
+Bounded inline image extents and simple font code mappings for PDF hint inspection.
+
+- `glyph_map(encoding: Any, resolve: Callable[[Any], Any]) -> dict[int, str]` — [строка 77](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_hint_content.py#L77)
+- `inline_image(parser: Parser, select: Callable[[str], Any], resolve: Callable[[Any], Any], maximum: int, charge: Callable[[int], None]) -> dict[str, Any]` — [строка 127](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_hint_content.py#L127)
+
+Импорты: `__future__`, `collections.abc`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_byte_filters`, `opendoc_formats.native.pdf_hint_images`, `opendoc_formats.native.pdf_lzw`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.support.cancellation`, `typing`
+
+## src/opendoc_formats/native/pdf_hint_images.py
+
+Physical JPEG segments and T.4/T.6 scan lines in PDF inline image data.
+
+- `jpeg_end(raw: memoryview) -> int` — [строка 13](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_hint_images.py#L13)
+- `fax_end(raw: memoryview, params: dict[str, Any], width: int, height: int, maximum: int, charge: Callable[[int], None]) -> int` — [строка 168](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_hint_images.py#L168)
+
+Импорты: `__future__`, `bisect`, `collections.abc`, `opendoc_formats.errors`, `opendoc_formats.support.cancellation`, `typing`
+
+## src/opendoc_formats/native/pdf_hint_records.py
+
+ISO 32000-1 F.4 hint columns and independent physical layout checks.
+
+- `decode_records(data: bytearray, tables: list[dict[str, Any]], n: int, p: dict[str, int], s: dict[str, int], reserve: Callable[[int], None]) -> dict[str, Any]` — [строка 116](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_hint_records.py#L116)
+- `verify_records(report: dict[str, Any], pair: dict[str, Any], p: dict[str, int], s: dict[str, int], objects: dict[int, tuple[int, int, int, int]], values: dict[int, Any], streams: set[int], containers: dict[int, dict[str, Any]], reserve: Callable[[int], None]) -> None` — [строка 273](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_hint_records.py#L273)
+
+Импорты: `__future__`, `collections.abc`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.support.cancellation`, `typing`
+
+Тесты: [test_pdf_structure_ranges.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_structure_ranges.py#L1)
+
+## src/opendoc_formats/native/pdf_hint_resources.py
+
+Trace resource selections in linearized base-page content without rendering it.
+
+- `compare_resources(report: dict[str, Any], values: dict[int, Any], read: Callable[[int], bytearray], budget: SyntaxBudget, reserve: Callable[[int], None], limit: int, encrypted: bool, programs: dict[int, tuple[int, int]], remaining: Callable[[], int], charge: Callable[[int], None], denominator: int, pair: dict[str, Any], containers: dict[int, dict[str, Any]]) -> None` — [строка 374](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_hint_resources.py#L374)
+
+Импорты: `__future__`, `collections.abc`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_hint_content`, `opendoc_formats.native.pdf_hint_semantics`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.support.cancellation`, `typing`
+
+## src/opendoc_formats/native/pdf_hint_semantics.py
+
+Base-revision catalog reachability and dependency order for PDF linearization hints.
+
+- `catalog_groups(report: dict[str, Any], pair: dict[str, Any], values: dict[int, Any], groups: dict[int, int], containers: dict[int, dict[str, Any]], reserve: Callable[[int], None], streams: Container[int]) -> None` — [строка 22](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_hint_semantics.py#L22)
+- `loading_order(page: dict[str, Any], fractions: list[dict[str, Any]], groups: dict[int, int], selected: dict[int, int], values: dict[int, Any], dependencies: set[tuple[int, int]], reserve: Callable[[int], None]) -> dict[str, Any]` — [строка 287](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_hint_semantics.py#L287)
+
+Импорты: `__future__`, `collections.abc`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.support.cancellation`, `typing`
+
+Тесты: [test_pdf_hint_semantics.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_hint_semantics.py#L1)
 
 ## src/opendoc_formats/native/pdf_lzw.py
 
@@ -503,27 +606,27 @@ Bounded PDF LZWDecode with a fixed prefix table; no PDF/image dependencies.
 
 Bounded fallback for xref-addressed PDF metadata and page trees.
 
-- `read_page_count(source: Source) -> int` — [строка 119](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_metadata.py#L119)
-- `read_pdf_xmp(path: str | Path, *, cancelled: Callable[[], bool] | None=None) -> bytes | None` — [строка 205](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_metadata.py#L205)
-- `read_info(path: str | Path) -> dict[str, str]` — [строка 289](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_metadata.py#L289)
+- `read_page_count(source: Source) -> int` — [строка 99](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_metadata.py#L99)
+- `read_pdf_xmp(path: str | Path, *, cancelled: Callable[[], bool] | None=None) -> bytes | None` — [строка 185](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_metadata.py#L185)
+- `read_info(path: str | Path) -> dict[str, str]` — [строка 269](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_metadata.py#L269)
 
 Импорты: `__future__`, `bisect`, `collections.abc`, `opendoc_formats.anatomy`, `opendoc_formats.errors`, `opendoc_formats.native.common`, `opendoc_formats.native.pdf_object_streams`, `opendoc_formats.native.pdf_revisions`, `opendoc_formats.native.pdf_stream_decode`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.support.cancellation`, `pathlib`, `typing`
 
-Тесты: [test_office_access.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_office_access.py#L1)
+Тесты: [test_office_access.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_office_access.py#L1), [test_pdf_compressed_parameters.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_compressed_parameters.py#L1), [test_pdf_revision_views.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_revision_views.py#L1)
 
 ## src/opendoc_formats/native/pdf_object_links.py
 
 Context-specific declared ObjStm links, without claiming source ownership or active bodies.
 
-- `declared_object_links(sections: list[dict[str, Any]], references: list[dict[str, int]], items: list[BinaryItem], budget: SyntaxBudget, maximum: int, *, current_parameters: dict[Key, dict[str, Any]], parameters: dict[Key, Parameters], integers: SourceIntegers, byte_limit: int) -> dict[str, Any]` — [строка 21](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_object_links.py#L21)
+- `declared_object_links(sections: list[dict[str, Any]], references: list[dict[str, int]], items: list[BinaryItem], budget: SyntaxBudget, maximum: int, *, current_parameters: dict[Key, dict[str, Any]], parameters: dict[str, Parameters], integers: SourceIntegers, byte_limit: int, transitive_refs: bool=False, collection_links: list[tuple[str, dict[str, Any]]]) -> dict[str, Any]` — [строка 22](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_object_links.py#L22)
 
-Импорты: `__future__`, `collections.abc`, `itertools`, `opendoc_formats.anatomy`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_current_parameters`, `opendoc_formats.native.pdf_source_integers`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.native.pdf_xref_state`, `opendoc_formats.support.cancellation`, `typing`
+Импорты: `__future__`, `collections.abc`, `itertools`, `opendoc_formats.anatomy`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_current_parameters`, `opendoc_formats.native.pdf_extends`, `opendoc_formats.native.pdf_reference_graph`, `opendoc_formats.native.pdf_revision_inventory`, `opendoc_formats.native.pdf_source_integers`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.native.pdf_xref_state`, `opendoc_formats.support.cancellation`, `typing`
 
 ## src/opendoc_formats/native/pdf_object_streams.py
 
 Physical xref-addressed ObjStm containers; historical candidates are never active resolution.
 
-- `inspect_object_streams(data: bytes, sections: list[dict[str, Any]], limits: AnatomyLimits, capture: bool, budget: SyntaxBudget, remaining_items: int, remaining_bytes: int, *, info_member: tuple[int, int, int] | None=None, capture_scalar_members: bool=False, page_members: dict[str, Any] | None=None) -> tuple[tuple[BinaryItem, ...], dict[str, Any]]` — [строка 37](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_object_streams.py#L37)
+- `inspect_object_streams(data: bytes, sections: list[dict[str, Any]], limits: AnatomyLimits, capture: bool, budget: SyntaxBudget, remaining_items: int, remaining_bytes: int, *, info_member: tuple[int, int, int] | None=None, capture_scalar_members: bool=False, transitive_refs: bool=False, page_members: dict[str, Any] | None=None) -> tuple[tuple[BinaryItem, ...], dict[str, Any]]` — [строка 42](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_object_streams.py#L42)
 
 Импорты: `__future__`, `collections.abc`, `opendoc_formats.anatomy`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_current_parameters`, `opendoc_formats.native.pdf_extends`, `opendoc_formats.native.pdf_object_links`, `opendoc_formats.native.pdf_source_integers`, `opendoc_formats.native.pdf_stream_decode`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.support.cancellation`, `typing`
 
@@ -551,13 +654,36 @@ PDF TIFF/PNG predictor rows, decoded in place without image/PDF dependencies.
 
 Тесты: [test_pdf_predictors.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_predictors.py#L1), [test_pdf_tiff_predictor.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_tiff_predictor.py#L1)
 
+## src/opendoc_formats/native/pdf_reference_graph.py
+
+Iterative traversal of physically confirmed PDF references, scoped by xref view.
+
+- `walk(roots: list[Row], children: Callable[[Row], Iterator[Row]], work: Callable[[], None], reserve: Callable[[], None], depth: int) -> dict[str, Any]` — [строка 14](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_reference_graph.py#L14)
+
+Импорты: `__future__`, `collections.abc`, `opendoc_formats.errors`, `typing`
+
+## src/opendoc_formats/native/pdf_revision_inventory.py
+
+Physical top-level object boundaries for a strict, append-only PDF revision chain.
+
+- `footer_matches(data: bytes, section: dict[str, Any], part_limit: int) -> bool` — [строка 25](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_revision_inventory.py#L25)
+- `linearized_length(data: bytes, budget: SyntaxBudget, part_limit: int) -> int` — [строка 32](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_revision_inventory.py#L32)
+- `linear_pair(data: bytes, sections: list[dict[str, Any]], budget: SyntaxBudget, part_limit: int) -> dict[str, Any] | None` — [строка 46](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_revision_inventory.py#L46)
+- `RevisionInventory` — [строка 183](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_revision_inventory.py#L183)
+- `__init__(self, data: bytes, sections: list[dict[str, Any]], budget: SyntaxBudget, part_limit: int, item_limit: int, byte_limit: int, indexes: dict[int, dict[int, dict[str, Any]]], scalars: dict[tuple[int, int, int], dict[str, Any]], linear: dict[str, Any] | None, compressed: dict[int, list[tuple[dict[str, Any], Any]]], *, declared_links: list[dict[str, Any]], compressed_length: Callable[[Reference, int, set[Witness]], int | None]) -> None` — [строка 186](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_revision_inventory.py#L186)
+- `owner(self, offset: int, end: int, number: int, generation: int, declared: int, primary: int) -> int | None` — [строка 758](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_revision_inventory.py#L758)
+
+Импорты: `__future__`, `collections.abc`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_hint_records`, `opendoc_formats.native.pdf_hint_resources`, `opendoc_formats.native.pdf_stream_decode`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.native.pdf_xref_state`, `opendoc_formats.support.cancellation`, `typing`
+
+Тесты: [test_pdf_revision_ownership.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_revision_ownership.py#L1)
+
 ## src/opendoc_formats/native/pdf_revisions.py
 
 Physical xref/trailer links and classic entries; no backend normalization.
 
-- `inspect_pdf_source(data: bytes, limits: AnatomyLimits, capture: bool, *, decode_streams: bool=False, object_streams: bool=False, resolve_records: bool=False, budget: SyntaxBudget | None=None) -> tuple[tuple[BinaryItem, ...], dict[str, Any]]` — [строка 17](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_revisions.py#L17)
+- `inspect_pdf_source(data: bytes, limits: AnatomyLimits, capture: bool, *, decode_streams: bool=False, object_streams: bool=False, resolve_records: bool=False, budget: SyntaxBudget | None=None, linearized_base: bool=False, diagnose_updates: bool=False, transitive_refs: bool=False) -> tuple[tuple[BinaryItem, ...], dict[str, Any]]` — [строка 17](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_revisions.py#L17)
 
-Импорты: `__future__`, `opendoc_formats.anatomy`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_object_streams`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.native.pdf_xref_state`, `opendoc_formats.native.pdf_xref_streams`, `opendoc_formats.support.cancellation`, `typing`
+Импорты: `__future__`, `opendoc_formats.anatomy`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_object_streams`, `opendoc_formats.native.pdf_revision_inventory`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.native.pdf_xref_state`, `opendoc_formats.native.pdf_xref_streams`, `opendoc_formats.support.cancellation`, `typing`
 
 ## src/opendoc_formats/native/pdf_runlength.py
 
@@ -573,14 +699,21 @@ Bounded PDF RunLengthDecode; no image/PDF backend and no input rewriting.
 
 Bounded scalar observations at a container's declared xref contexts, not global object resolution.
 
-- `SourceIntegers` — [строка 30](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L30)
-- `__init__(self, data: bytes, sections: list[dict[str, Any]], part_limit: int, budget: SyntaxBudget) -> None` — [строка 31](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L31)
-- `selection(self, context: int, *, item_limit: int, location: str, explicit_primary: bool=False) -> tuple[int, dict[int, dict[str, Any]]]` — [строка 51](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L51)
-- `read(self, reference: Reference, contexts: set[int], *, item_limit: int, byte_limit: int, location: str, explicit_primary: bool=False) -> tuple[int, list[dict[str, Any]]]` — [строка 65](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L65)
-- `read_name(self, reference: Reference, contexts: set[int], *, item_limit: int, byte_limit: int, location: str, explicit_primary: bool=False) -> tuple[str, list[dict[str, Any]]]` — [строка 70](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L70)
-- `read_parameters(self, reference: Reference, contexts: set[int], *, item_limit: int, byte_limit: int, location: str, explicit_primary: bool=False) -> tuple[FilterParameters, list[dict[str, Any]]]` — [строка 75](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L75)
+- `reported(value: Any) -> Any` — [строка 21](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L21)
+- `DifferentParametersError` — [строка 67](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L67)
+- `PendingContainerError` — [строка 71](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L71)
+- `__init__(self, key: ContainerKey, location: str) -> None` — [строка 74](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L74)
+- `SourceIntegers` — [строка 79](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L79)
+- `__init__(self, data: bytes, sections: list[dict[str, Any]], part_limit: int, budget: SyntaxBudget) -> None` — [строка 80](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L80)
+- `primary_for(self, context: int) -> int` — [строка 121](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L121)
+- `view(self, key: ContainerKey, primary: int) -> str` — [строка 124](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L124)
+- `selection(self, context: int, *, item_limit: int, location: str, explicit_primary: bool=False) -> tuple[int, dict[int, dict[str, Any]]]` — [строка 127](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L127)
+- `read(self, reference: Reference, contexts: set[int], *, item_limit: int, byte_limit: int, location: str, explicit_primary: bool=False, allow_compressed: bool=True) -> tuple[int, list[dict[str, Any]]]` — [строка 144](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L144)
+- `read_length(self, reference: Reference, contexts: set[int], *, item_limit: int, byte_limit: int, location: str, explicit_primary: bool=False) -> tuple[int, list[dict[str, Any]]]` — [строка 150](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L150)
+- `read_filter(self, reference: Reference, contexts: set[int], *, item_limit: int, byte_limit: int, location: str, explicit_primary: bool=False) -> tuple[FilterNames, list[dict[str, Any]]]` — [строка 155](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L155)
+- `read_parameters(self, reference: Reference, contexts: set[int], *, item_limit: int, byte_limit: int, location: str, explicit_primary: bool=False) -> tuple[FilterParameters, list[dict[str, Any]]]` — [строка 160](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_source_integers.py#L160)
 
-Импорты: `__future__`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.native.pdf_xref_state`, `opendoc_formats.support.cancellation`, `typing`
+Импорты: `__future__`, `collections.abc`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_revision_inventory`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.native.pdf_xref_state`, `opendoc_formats.support.cancellation`, `typing`
 
 Тесты: [test_pdf_current_parameters.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_current_parameters.py#L1)
 
@@ -588,11 +721,46 @@ Bounded scalar observations at a container's declared xref contexts, not global 
 
 Physical PDF filter pipelines with shared work quotas and explicit stage coordinates.
 
-- `decode(raw: memoryview, encoding: Any, parameters: Any, *, source_start: int, part_limit: int, byte_limit: int, location: str, budget: SyntaxBudget, expected: int | None=None) -> tuple[bytearray, dict[str, Any]]` — [строка 65](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_stream_decode.py#L65)
+- `decode(raw: memoryview, encoding: Any, parameters: Any, *, source_start: int, part_limit: int, byte_limit: int, location: str, budget: SyntaxBudget, expected: int | None=None, charge_output: Callable[[int], None] | None=None) -> tuple[bytearray, dict[str, Any]]` — [строка 66](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_stream_decode.py#L66)
 
-Импорты: `__future__`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_byte_filters`, `opendoc_formats.native.pdf_flate`, `opendoc_formats.native.pdf_lzw`, `opendoc_formats.native.pdf_predictors`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.support.cancellation`, `typing`
+Импорты: `__future__`, `collections.abc`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_byte_filters`, `opendoc_formats.native.pdf_flate`, `opendoc_formats.native.pdf_lzw`, `opendoc_formats.native.pdf_predictors`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.support.cancellation`, `typing`
 
 Тесты: [test_pdf_filter_pipeline.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_filter_pipeline.py#L1), [test_pdf_lzw.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_lzw.py#L1)
+
+## src/opendoc_formats/native/pdf_structure.py
+
+Cross-check structure elements, marked paint ranges and the reverse ParentTree.
+
+- `Span` — [строка 16](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_structure.py#L16)
+- `canonical(self) -> tuple[Any, ...]` — [строка 25](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_structure.py#L25)
+- `properties(value: Any) -> tuple[int, tuple[tuple[str, bytes], ...]]` — [строка 32](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_structure.py#L32)
+- `Element` — [строка 49](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_structure.py#L49)
+- `Structure` — [строка 59](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_structure.py#L59)
+- `digest(self) -> str` — [строка 70](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_structure.py#L70)
+- `require(condition: object) -> None` — [строка 86](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_structure.py#L86)
+- `read_structure(objects: dict[Reference, Any], catalog: dict[str, Any], pages: list[Reference], spans: list[list[Span]], depth: int, maximum: int) -> Structure` — [строка 157](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_structure.py#L157)
+
+Импорты: `__future__`, `dataclasses`, `opendoc_formats.native.pdf_structure_attributes`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.support.cancellation`, `typing`
+
+Тесты: [test_pdf_structure.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_structure.py#L1)
+
+## src/opendoc_formats/native/pdf_structure_attributes.py
+
+Bounded structure attribute dictionaries and class references for fixed PDF pages.
+
+- `Attributes` — [строка 85](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_structure_attributes.py#L85)
+- `AttributeReader` — [строка 91](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_structure_attributes.py#L91)
+- `__init__(self, objects: dict[Reference, Any], tree: dict[str, Any], maximum: int) -> None` — [строка 92](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_structure_attributes.py#L92)
+- `spend(self, count: int) -> None` — [строка 108](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_structure_attributes.py#L108)
+- `resolve(self, value: Any) -> Any` — [строка 113](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_structure_attributes.py#L113)
+- `dictionary(self, value: Any) -> dict[str, Any]` — [строка 160](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_structure_attributes.py#L160)
+- `sequence(self, raw: Any, revision: int | None, classes: bool) -> Any` — [строка 202](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_structure_attributes.py#L202)
+- `check_context(self, attrs: Attributes | None, table: int | None, role: str) -> None` — [строка 226](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_structure_attributes.py#L226)
+- `read(self, entry: dict[str, Any]) -> Attributes | None` — [строка 252](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_structure_attributes.py#L252)
+
+Импорты: `__future__`, `dataclasses`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.pdf_graphics`, `opendoc_formats.support.cancellation`, `typing`
+
+Тесты: [test_pdf_structure_attributes.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_structure_attributes.py#L1), [test_pdf_structure_fields.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_structure_fields.py#L1)
 
 ## src/opendoc_formats/native/pdf_syntax.py
 
@@ -602,19 +770,20 @@ Bounded PDF object syntax for source dictionaries, never execution or repair.
 - `Reference` — [строка 26](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L26)
 - `Token` — [строка 32](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L32)
 - `SyntaxBudget` — [строка 40](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L40)
-- `Parser` — [строка 46](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L46)
-- `__init__(self, data: bytes | bytearray, start: int, window: int, budget: SyntaxBudget, *, stop: int | None=None, window_quota: str='max_part_bytes', reference_observer: Callable[[Reference, int, int], None] | None=None) -> None` — [строка 47](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L47)
-- `error(self, message: str) -> NoReturn` — [строка 59](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L59)
-- `bounded(self) -> None` — [строка 62](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L62)
-- `skip(self) -> None` — [строка 70](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L70)
-- `peek(self, index: int=0) -> Token` — [строка 155](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L155)
-- `take(self, kind: str | None=None) -> Token` — [строка 160](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L160)
-- `value(self, depth: int=0, *, allow_duplicate_keys: bool=False) -> Any` — [строка 166](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L166)
-- `finish_stream(parser: Parser, length: int) -> dict[str, int]` — [строка 205](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L205)
+- `string_bytes(raw: bytes) -> bytes` — [строка 63](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L63)
+- `Parser` — [строка 72](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L72)
+- `__init__(self, data: bytes | bytearray, start: int, window: int, budget: SyntaxBudget, *, stop: int | None=None, window_quota: str='max_part_bytes', content_strings: bool=False, reference_observer: Callable[[Reference, int, int], None] | None=None) -> None` — [строка 73](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L73)
+- `error(self, message: str) -> NoReturn` — [строка 87](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L87)
+- `bounded(self) -> None` — [строка 90](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L90)
+- `skip(self) -> None` — [строка 98](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L98)
+- `peek(self, index: int=0) -> Token` — [строка 185](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L185)
+- `take(self, kind: str | None=None) -> Token` — [строка 190](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L190)
+- `value(self, depth: int=0, *, allow_duplicate_keys: bool=False) -> Any` — [строка 196](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L196)
+- `finish_stream(parser: Parser, length: int) -> dict[str, int]` — [строка 237](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_syntax.py#L237)
 
 Импорты: `__future__`, `collections.abc`, `dataclasses`, `opendoc_formats.errors`, `opendoc_formats.support.cancellation`, `typing`
 
-Тесты: [test_pdf_filter_pipeline.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_filter_pipeline.py#L1), [test_pdf_lzw.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_lzw.py#L1), [test_pdf_member_references.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_member_references.py#L1), [test_pdf_predictors.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_predictors.py#L1), [test_pdf_tiff_predictor.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_tiff_predictor.py#L1)
+Тесты: [test_pdf_extends_revisions.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_extends_revisions.py#L1), [test_pdf_filter_pipeline.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_filter_pipeline.py#L1), [test_pdf_hint_semantics.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_hint_semantics.py#L1), [test_pdf_lzw.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_lzw.py#L1), [test_pdf_member_references.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_member_references.py#L1), [test_pdf_predictors.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_predictors.py#L1), [test_pdf_tiff_predictor.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_tiff_predictor.py#L1), [test_pdf_frame_wrap.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_frame_wrap.py#L1), [test_pdf_neutral.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_neutral.py#L1), [test_pdf_structure.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_structure.py#L1), [test_pdf_structure_attributes.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_structure_attributes.py#L1), [test_pdf_structure_fields.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_structure_fields.py#L1)
 
 ## src/opendoc_formats/native/pdf_text.py
 
@@ -636,8 +805,8 @@ Select declared PDF xref records: current table, hybrid supplement, then Prev.
 
 Bounded, opt-in decoding of physical PDF xref records, never object streams.
 
-- `hybrid_length(data: bytes, reference: Reference, table: dict[str, Any], *, part_limit: int, budget: SyntaxBudget) -> dict[str, int]` — [строка 13](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_xref_streams.py#L13)
-- `decode_xref(data: bytes, start: int, dictionary: dict[str, Any], *, part_limit: int, byte_limit: int, item_limit: int, budget: SyntaxBudget, length_source: dict[str, int] | None=None) -> tuple[list[dict[str, Any]], int, dict[str, Any]]` — [строка 41](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_xref_streams.py#L41)
+- `hybrid_length(data: bytes, reference: Reference, table: dict[str, Any], *, seen: dict[int, dict[str, Any]], part_limit: int, budget: SyntaxBudget) -> dict[str, int] | None` — [строка 13](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_xref_streams.py#L13)
+- `decode_xref(data: bytes, start: int, dictionary: dict[str, Any], *, part_limit: int, byte_limit: int, item_limit: int, budget: SyntaxBudget, isolate_self: int | None=None, length_source: dict[str, int] | None=None) -> tuple[list[dict[str, Any]], int, dict[str, Any]]` — [строка 98](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/native/pdf_xref_streams.py#L98)
 
 Импорты: `__future__`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_stream_decode`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.support.cancellation`, `typing`
 
@@ -724,13 +893,23 @@ Shared OOXML DrawingML color resolution.
 
 Preserve absent Word defaults/settings without inventing template declarations.
 
-- `source_settings(document: Any) -> dict[str, Any]` — [строка 17](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_defaults.py#L17)
-- `restore_absent_settings(target: Any, document: DocumentModel, report: ConversionReport, *, limits: Any=None) -> None` — [строка 31](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_defaults.py#L31)
+- `source_settings(document: Any) -> dict[str, Any]` — [строка 18](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_defaults.py#L18)
+- `restore_absent_settings(target: Any, document: DocumentModel, report: ConversionReport, *, limits: Any=None) -> None` — [строка 32](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_defaults.py#L32)
 - `source_defaults(document: Any) -> dict[str, Any]` — [строка 82](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_defaults.py#L82)
 - `restore_absent_defaults(target: Any, document: DocumentModel, report: ConversionReport) -> None` — [строка 95](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_defaults.py#L95)
-- `created_defaults(document: DocumentModel) -> bool` — [строка 113](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_defaults.py#L113)
+- `created_defaults(document: DocumentModel) -> bool` — [строка 112](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_defaults.py#L112)
 
-Импорты: `__future__`, `docx.opc.constants`, `docx.oxml`, `opendoc_formats.anatomy`, `opendoc_formats.ooxml.package`, `opendoc_formats.support.cancellation`, `opendoc_model`, `opendoc_model.diagnostics`, `typing`
+Импорты: `__future__`, `docx.opc.constants`, `docx.oxml`, `opendoc_formats.anatomy`, `opendoc_formats.ooxml.docx_profile`, `opendoc_formats.ooxml.package`, `opendoc_formats.support.cancellation`, `opendoc_model`, `opendoc_model.diagnostics`, `typing`
+
+Тесты: [test_docx_defaults.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_defaults.py#L1)
+
+## src/opendoc_formats/ooxml/docx_profile.py
+
+DOCX source evidence is private format data, not a Model extension envelope.
+
+- `matches_profile(state: object, key: str) -> TypeGuard[dict[str, Any]]` — [строка 6](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_profile.py#L6)
+
+Импорты: `typing`
 
 Тесты: [test_docx_defaults.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_defaults.py#L1)
 
@@ -738,16 +917,16 @@ Preserve absent Word defaults/settings without inventing template declarations.
 
 Word-observed visible w:t text; raw native snapshots keep their original strings.
 
-- `visible_text(node: Any, root: Any=None) -> str` — [строка 15](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_whitespace.py#L15)
-- `source_text_profile(element: Any, text: str) -> dict[str, Any] | None` — [строка 33](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_whitespace.py#L33)
-- `write_text_profile(run: Any, text: str, properties: Any, report: Any, location: str) -> bool` — [строка 60](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_whitespace.py#L60)
+- `visible_text(node: Any, root: Any=None) -> str` — [строка 16](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_whitespace.py#L16)
+- `source_text_profile(element: Any, text: str) -> dict[str, Any] | None` — [строка 34](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_whitespace.py#L34)
+- `write_text_profile(run: Any, text: str, properties: Any, report: Any, location: str) -> bool` — [строка 61](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_whitespace.py#L61)
 - `run_text(element: Any, root: Any=None) -> str` — [строка 85](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_whitespace.py#L85)
 - `paragraph_text(paragraph: Any) -> str` — [строка 104](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_whitespace.py#L104)
 - `paragraph_element_text(paragraph: Any, root: Any=None) -> str` — [строка 109](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/docx_whitespace.py#L109)
 
-Импорты: `__future__`, `docx.oxml`, `opendoc_formats.support.cancellation`, `opendoc_model`, `typing`
+Импорты: `__future__`, `docx.oxml`, `opendoc_formats.ooxml.docx_profile`, `opendoc_formats.support.cancellation`, `opendoc_model`, `typing`
 
-Тесты: [test_docx_whitespace.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_whitespace.py#L1)
+Тесты: [test_docx_defaults.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_defaults.py#L1), [test_docx_whitespace.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_whitespace.py#L1)
 
 ## src/opendoc_formats/ooxml/group_geometry.py
 
@@ -826,14 +1005,14 @@ Reusable helpers for importing and restoring OOXML package topology.
 
 Source DOCX page declarations and explicit edits, without treating defaults as evidence.
 
-- `values(section: Section) -> dict[str, float | None]` — [строка 22](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/page_geometry.py#L22)
-- `source_geometry(native: Any, page: PageSettings, properties: dict[str, Any], *, section_present: bool) -> dict[str, Any]` — [строка 27](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/page_geometry.py#L27)
+- `values(section: Section) -> dict[str, float | None]` — [строка 23](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/page_geometry.py#L23)
+- `source_geometry(native: Any, page: PageSettings, properties: dict[str, Any], *, section_present: bool) -> dict[str, Any]` — [строка 28](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/page_geometry.py#L28)
 - `unresolved(section: Section) -> list[str]` — [строка 76](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/page_geometry.py#L76)
 - `restore_geometry(native: Any, section: Section, *, limits: Any=None) -> None` — [строка 84](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/ooxml/page_geometry.py#L84)
 
-Импорты: `__future__`, `docx.oxml`, `lxml`, `opendoc_formats.anatomy`, `opendoc_formats.errors`, `opendoc_formats.support.cancellation`, `opendoc_model`, `typing`
+Импорты: `__future__`, `docx.oxml`, `lxml`, `opendoc_formats.anatomy`, `opendoc_formats.errors`, `opendoc_formats.ooxml.docx_profile`, `opendoc_formats.support.cancellation`, `opendoc_model`, `typing`
 
-Тесты: [test_docx_page_geometry.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_page_geometry.py#L1)
+Тесты: [test_docx_defaults.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_defaults.py#L1), [test_docx_page_geometry.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_docx_page_geometry.py#L1)
 
 ## src/opendoc_formats/ooxml/paragraph_flow.py
 
@@ -1135,17 +1314,29 @@ Public, bounded PDF page access without exposing the optional rendering engine.
 
 Тесты: [test_format_audit.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_format_audit.py#L1), [test_office_access.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_office_access.py#L1), [test_pdf_access.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_access.py#L1), [test_pdf_placements.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_placements.py#L1), [test_pdf_text_spans.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_pdf_text_spans.py#L1), [test_text_layout_consumer.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/native/test_text_layout_consumer.py#L1), [test_pdf_layout_bindings.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_layout_bindings.py#L1), [test_pdf_layout_budget.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_layout_budget.py#L1), [test_pdf_paint_matching.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_paint_matching.py#L1), [test_pdf_text_layout.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/readers/test_pdf_text_layout.py#L1), [test_anatomy.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/test_anatomy.py#L1), [test_pdf_resource_fonts.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_resource_fonts.py#L1)
 
+## src/opendoc_formats/pdf_font_coordinates.py
+
+Explicit coordinate changes in verified fixed PDF pages.
+
+- `with_pdf_font_coordinates(model: od.DocumentModel, resource_id: str, coordinates: Mapping[str, float], *, frames: PageFrames | None=None, linked_frames: Links | None=None, limits: od.DocumentLimits | None=None, cancelled: Callable[[], bool] | None=None) -> od.DocumentModel` — [строка 247](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/pdf_font_coordinates.py#L247)
+
+Импорты: `__future__`, `collections.abc`, `opendoc_formats.fonts.cff2_instance`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.readers.pdf_model`, `opendoc_formats.support.artifacts`, `opendoc_formats.support.cancellation`, `opendoc_formats.writers.pdf_fixed_flow`, `opendoc_formats.writers.pdf_fixed_frames`, `opendoc_formats.writers.pdf_fixed_paints`, `opendoc_formats.writers.pdf_fixed_wrap`, `opendoc_formats.writers.pdf_neutral`, `opendoc_formats.writers.pdf_writer`, `typing`
+
+Тесты: [test_pdf_frame_wrap.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_frame_wrap.py#L1), [test_pdf_linked_frames.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_linked_frames.py#L1), [test_pdf_neutral_cff.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_neutral_cff.py#L1)
+
 ## src/opendoc_formats/pdf_graphics.py
 
 Validate adapter-owned native PDF paint evidence before a target projection.
 
-- `finite_number(value: Any) -> float` — [строка 9](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/pdf_graphics.py#L9)
-- `paint_clips(evidence: dict, sequence: int, kinds: set[str], *, compositing: bool=False) -> tuple[dict, list[dict]]` — [строка 15](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/pdf_graphics.py#L15)
-- `rectangle_points(clip: dict) -> list[tuple[float, float]] | None` — [строка 75](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/pdf_graphics.py#L75)
-- `axis_rectangle(points: list[tuple[float, float]], *, tolerance: float=0.0001) -> list[float] | None` — [строка 84](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/pdf_graphics.py#L84)
-- `contains(bounds: list[float], inner: list[float]) -> bool` — [строка 103](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/pdf_graphics.py#L103)
+- `glyph_digest(glyphs: Any) -> str` — [строка 11](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/pdf_graphics.py#L11)
+- `text_group_candidate(evidence: Any) -> bool` — [строка 21](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/pdf_graphics.py#L21)
+- `finite_number(value: Any) -> float` — [строка 36](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/pdf_graphics.py#L36)
+- `paint_clips(evidence: dict[str, Any], sequence: int, kinds: set[str], *, compositing: bool=False) -> tuple[dict[str, Any], list[dict[str, Any]]]` — [строка 42](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/pdf_graphics.py#L42)
+- `rectangle_points(clip: dict[str, Any]) -> list[tuple[float, float]] | None` — [строка 103](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/pdf_graphics.py#L103)
+- `axis_rectangle(points: list[tuple[float, float]], *, tolerance: float=0.0001) -> list[float] | None` — [строка 112](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/pdf_graphics.py#L112)
+- `contains(bounds: list[float], inner: list[float]) -> bool` — [строка 131](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/pdf_graphics.py#L131)
 
-Импорты: `__future__`, `typing`
+Импорты: `__future__`, `opendoc_formats.support.cancellation`, `typing`
 
 ## src/opendoc_formats/pdf_outline.py
 
@@ -1609,6 +1800,8 @@ Preserve embedded PDF font programs as bounded public Model resources.
 - `content_size(self) -> tuple[float, float]` — [строка 110](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/readers/pdf_geometry.py#L110)
 - `PdfGeometryDocument` — [строка 118](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/readers/pdf_geometry.py#L118)
 - `extract_pdf_geometry(path: str | Path, *, exclude_interactions: bool=False, cancelled: Callable[[], bool] | None=None) -> PdfGeometryDocument` — [строка 126](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/readers/pdf_geometry.py#L126)
+- `measured_spans(raw: dict[str, Any]) -> list[dict[str, Any]]` — [строка 518](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/readers/pdf_geometry.py#L518)
+- `script_spans(raw: dict[str, Any]) -> list[dict[str, Any]] | None` — [строка 527](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/readers/pdf_geometry.py#L527)
 
 Импорты: `__future__`, `bisect`, `collections.abc`, `dataclasses`, `opendoc_formats.errors`, `opendoc_formats.readers.pdf_content`, `opendoc_formats.support.cancellation`, `opendoc_model`, `pathlib`, `statistics`, `typing`
 
@@ -1663,9 +1856,9 @@ Extract raster images and vector drawings from PDF pages.
 
 Finite PDF interaction profile; actions are inert data, never executed.
 
-- `attach_pdf_interactions(model: DocumentModel, source: str | Path, *, limits: DocumentLimits | None=None, cancelled: Callable[[], bool] | None=None) -> None` — [строка 69](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/readers/pdf_interactive.py#L69)
+- `attach_pdf_interactions(model: DocumentModel, source: str | Path, *, limits: DocumentLimits | None=None, cancelled: Callable[[], bool] | None=None) -> None` — [строка 70](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/readers/pdf_interactive.py#L70)
 
-Импорты: `__future__`, `collections.abc`, `opendoc_formats.pdf_graphics`, `opendoc_formats.pdf_outline`, `opendoc_formats.pdf_page_geometry`, `opendoc_formats.readers.pdf_fields`, `opendoc_formats.support.cancellation`, `opendoc_model`, `pathlib`, `typing`
+Импорты: `__future__`, `collections.abc`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_fixed`, `opendoc_formats.native.pdf_structure`, `opendoc_formats.pdf_graphics`, `opendoc_formats.pdf_outline`, `opendoc_formats.pdf_page_geometry`, `opendoc_formats.readers.pdf_fields`, `opendoc_formats.support.cancellation`, `opendoc_model`, `pathlib`, `typing`
 
 ## src/opendoc_formats/readers/pdf_layout.py
 
@@ -1730,7 +1923,7 @@ PDF → модель OpenDoc: геометрия, семантические б�
 
 PDF paint evidence, independent of semantic reading order and Word layout.
 
-- `attach_text_paint(document: DocumentModel, path: str | Path, *, limits: DocumentLimits | None, cancelled: Callable[[], bool] | None=None) -> None` — [строка 51](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/readers/pdf_paint.py#L51)
+- `attach_text_paint(document: DocumentModel, path: str | Path, *, limits: DocumentLimits | None, cancelled: Callable[[], bool] | None=None) -> None` — [строка 52](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/readers/pdf_paint.py#L52)
 
 Импорты: `__future__`, `collections`, `collections.abc`, `opendoc_formats.errors`, `opendoc_formats.native.pdf_text`, `opendoc_formats.pdf`, `opendoc_formats.pdf_graphics`, `opendoc_formats.readers.pdf_content`, `opendoc_formats.readers.pdf_font_bindings`, `opendoc_formats.readers.pdf_graphics_state`, `opendoc_formats.readers.pdf_image_clips`, `opendoc_formats.readers.pdf_images`, `opendoc_formats.support.cancellation`, `opendoc_model`, `pathlib`, `typing`
 
@@ -2505,6 +2698,8 @@ Shared font preflight for model exporters.
 
 Импорты: `__future__`, `opendoc_formats.fonts`, `opendoc_formats.fonts.resolver`, `opendoc_formats.support.cancellation`, `opendoc_model`, `opendoc_model.diagnostics`, `opendoc_model.document_model`, `opendoc_model.limits`
 
+Тесты: [test_docx_font_inheritance.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_docx_font_inheritance.py#L1)
+
 ## src/opendoc_formats/writers/html_borders.py
 
 Bounded visual projection of common table borders to static CSS.
@@ -2687,6 +2882,73 @@ Keep supported PDF path objects as separate, positioned Word SVG pictures.
 
 Импорты: `__future__`, `dataclasses`, `opendoc_formats.support.cancellation`, `opendoc_formats.writers.pdf_docx_graphics`, `opendoc_formats.writers.pdf_vectors`, `opendoc_model`, `xml.etree`
 
+## src/opendoc_formats/writers/pdf_fixed_cmap.py
+
+Finite horizontal PDF CMaps. Never run or forward a source PostScript program.
+
+- `emit(mapping: dict[int, int | str], *, cid: bool) -> bytes` — [строка 13](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_cmap.py#L13)
+- `install(pdf: Any, xref: int, program: bytes, unicode_map: bytes, encoding: bytes, budget: SyntaxBudget) -> None` — [строка 35](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_cmap.py#L35)
+
+Импорты: `__future__`, `opendoc_formats.fonts.fixed_cff`, `opendoc_formats.fonts.sfnt_ligatures`, `opendoc_formats.native.pdf_fixed_cmap`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.support.cancellation`, `typing`
+
+## src/opendoc_formats/writers/pdf_fixed_flow.py
+
+Plan explicit forward flow through occupied and empty PDF frames.
+
+- `Layout` — [строка 21](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_flow.py#L21)
+- `Row` — [строка 32](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_flow.py#L32)
+- `FrameCursor` — [строка 49](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_flow.py#L49)
+- `take(self, trace: dict[str, Any]) -> tuple[Row, float, float, float] | None` — [строка 56](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_flow.py#L56)
+- `plan(baseline_pdf: Any, target: Any, pages: list[Any], layouts: list[Layout], supplied: dict[int, list[Shape]], links: Links, budget: SyntaxBudget, fonts: list[dict[Embedded | str, str]]) -> list[tuple[int, int]]` — [строка 214](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_flow.py#L214)
+- `verify_chain(before: Any, after: Any, layouts: list[Layout], chain: list[tuple[int, int]]) -> None` — [строка 377](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_flow.py#L377)
+
+Импорты: `__future__`, `collections.abc`, `dataclasses`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.pdf_graphics`, `opendoc_formats.support.cancellation`, `opendoc_formats.writers.pdf_fixed_frames`, `opendoc_formats.writers.pdf_fixed_paints`, `opendoc_formats.writers.pdf_fixed_wrap`, `typing`
+
+## src/opendoc_formats/writers/pdf_fixed_frames.py
+
+Bound horizontal PDF edits using original geometry, before new glyphs can cross a gutter.
+
+- `checked_frames(pages: list[Any], frames: PageFrames | None) -> dict[int, list[Shape]]` — [строка 18](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_frames.py#L18)
+- `Contour` — [строка 135](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_frames.py#L135)
+- `interval(self, top: float, bottom: float) -> tuple[float, float]` — [строка 145](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_frames.py#L145)
+- `Polygon` — [строка 182](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_frames.py#L182)
+- `interval(self, top: float, bottom: float) -> tuple[float, float]` — [строка 186](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_frames.py#L186)
+- `Region` — [строка 225](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_frames.py#L225)
+- `line_interval(shape: Shape | Region, top: float, bottom: float) -> tuple[float, float]` — [строка 230](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_frames.py#L230)
+- `outline_bands(items: list[Any], width: float) -> Shape` — [строка 287](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_frames.py#L287)
+- `Branches` — [строка 490](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_frames.py#L490)
+- `select(self, x: float, y: float) -> Shape` — [строка 494](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_frames.py#L494)
+- `CurvedBranches` — [строка 560](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_frames.py#L560)
+- `select(self, x: float, y: float) -> Contour | Shape` — [строка 569](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_frames.py#L569)
+- `frame_outline(items: list[Any], width: float, *, miter: bool=True) -> Shape | Contour | Polygon | Branches | CurvedBranches` — [строка 689](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_frames.py#L689)
+- `line_frames(page: Any, changed: set[int], supplied: list[Shape], operations: list[tuple[Any, ...]]) -> tuple[dict[int, Region], dict[int, frozenset[int]]]` — [строка 869](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_frames.py#L869)
+
+Импорты: `__future__`, `collections.abc`, `dataclasses`, `math`, `opendoc_formats.pdf_graphics`, `opendoc_formats.support.cancellation`, `typing`
+
+Тесты: [test_pdf_frame_wrap.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_frame_wrap.py#L1)
+
+## src/opendoc_formats/writers/pdf_fixed_paints.py
+
+Compare a closed subset of PDF paint operations, without executing source content.
+
+- `stroke_dashes(value: str, expected: tuple[tuple[float, ...], float]) -> str | None` — [строка 16](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_paints.py#L16)
+- `text_stream(operation: tuple[Any, ...], resource: str) -> bytes` — [строка 33](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_paints.py#L33)
+- `show(page: Any, operation: tuple[Any, ...], resource: str) -> None` — [строка 51](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_paints.py#L51)
+
+Импорты: `__future__`, `decimal`, `opendoc_formats.native.pdf_fixed_paints`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.pdf_graphics`, `typing`
+
+Тесты: [test_pdf_frame_wrap.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_frame_wrap.py#L1), [test_pdf_neutral.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_neutral.py#L1)
+
+## src/opendoc_formats/writers/pdf_fixed_wrap.py
+
+Wrap measured horizontal Type 0 text at preserved space glyphs.
+
+- `wrap_page(page: Any, operations: list[tuple[Any, ...]], aliases: dict[int, str], frames: dict[int, Region], planned: dict[int, list[tuple[Any, ...]]] | None=None, fonts: dict[Embedded | str, str] | None=None) -> list[int]` — [строка 92](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_fixed_wrap.py#L92)
+
+Импорты: `__future__`, `collections.abc`, `opendoc_formats.support.cancellation`, `opendoc_formats.writers.pdf_fixed_frames`, `opendoc_formats.writers.pdf_fixed_paints`, `typing`
+
+Тесты: [test_pdf_neutral_cff.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_neutral_cff.py#L1)
+
 ## src/opendoc_formats/writers/pdf_flow.py
 
 Reserve inline image space and capture its actual Story page position.
@@ -2724,6 +2986,16 @@ Translate verified PDF vector occurrences into native editable scene groups.
 
 Импорты: `__future__`, `copy`, `dataclasses`, `opendoc_formats.ooxml.group_geometry`, `opendoc_formats.support.cancellation`, `opendoc_formats.writers.pdf_vectors`, `opendoc_model`
 
+## src/opendoc_formats/writers/pdf_neutral.py
+
+Rebuild fixed RGB pages only when their original paint programs can be proved.
+
+- `rebuild(model: od.DocumentModel, integration: Any, limits: od.DocumentLimits, metadata: dict[str, Any]) -> tuple[bytes, int, int]` — [строка 323](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_neutral.py#L323)
+
+Импорты: `__future__`, `dataclasses`, `decimal`, `opendoc_formats.fonts.fixed_cff`, `opendoc_formats.native.pdf_fixed`, `opendoc_formats.native.pdf_structure`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.native.sfnt`, `opendoc_formats.pdf_graphics`, `opendoc_formats.pdf_page_geometry`, `opendoc_formats.readers.pdf_font_bindings`, `opendoc_formats.readers.pdf_geometry`, `opendoc_formats.readers.pdf_graphics_state`, `opendoc_formats.readers.pdf_paint`, `opendoc_formats.readers.pdf_styles`, `opendoc_formats.support.cancellation`, `opendoc_formats.writers`, `opendoc_formats.writers.pdf_fixed_frames`, `opendoc_formats.writers.pdf_fixed_paints`, `opendoc_formats.writers.pdf_structure`, `opendoc_formats.writers.pdf_vectors`, `typing`
+
+Тесты: [test_pdf_neutral.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_neutral.py#L1)
+
 ## src/opendoc_formats/writers/pdf_outline.py
 
 Write shared outline hierarchy with explicit page and anchor destination maps.
@@ -2760,6 +3032,15 @@ Resolve authoritative SDK scopes into a private native-evidence projection.
 - `project_scopes(document: DocumentModel, section: Section, *, limits: DocumentLimits | None) -> dict` — [строка 24](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_scope_projection.py#L24)
 
 Импорты: `__future__`, `copy`, `opendoc_formats.readers.pdf_scopes`, `opendoc_formats.support.cancellation`, `opendoc_model`
+
+## src/opendoc_formats/writers/pdf_structure.py
+
+Emit validated structure elements with fresh page and object references.
+
+- `join_text(page: Any, operations: list[tuple[Any, ...]]) -> None` — [строка 82](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_structure.py#L82)
+- `install(target: Any, tree: Structure) -> None` — [строка 96](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_structure.py#L96)
+
+Импорты: `decimal`, `opendoc_formats.native.pdf_structure`, `opendoc_formats.native.pdf_syntax`, `opendoc_formats.support.cancellation`, `typing`
 
 ## src/opendoc_formats/writers/pdf_text_verify.py
 
@@ -2813,8 +3094,8 @@ Restore unambiguous ligature text in PDFs generated by the Story backend.
 Bounded native PDF paths, separated from raster HTML resources.
 
 - `PdfVector` — [строка 20](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_vectors.py#L20)
-- `prepare_vectors(document: DocumentModel, report: ConversionReport, cancelled: Callable[[], bool], mapping: Any=None) -> tuple[DocumentModel, list[list[PdfVector]]]` — [строка 115](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_vectors.py#L115)
-- `draw_vectors(page: Any, vectors: list[PdfVector], cancelled: Callable[[], bool]) -> None` — [строка 201](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_vectors.py#L201)
+- `prepare_vectors(document: DocumentModel, report: ConversionReport, cancelled: Callable[[], bool], mapping: Any=None, *, guarded: set[str] | None=None) -> tuple[DocumentModel, list[list[PdfVector]]]` — [строка 115](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_vectors.py#L115)
+- `draw_vectors(page: Any, vectors: list[PdfVector], cancelled: Callable[[], bool]) -> None` — [строка 208](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_vectors.py#L208)
 
 Импорты: `__future__`, `dataclasses`, `opendoc_model`, `opendoc_model.color`, `opendoc_model.diagnostics`, `typing`
 
@@ -2822,9 +3103,9 @@ Bounded native PDF paths, separated from raster HTML resources.
 
 Экспорт DocumentModel в PDF через встроенный HTML-layout PyMuPDF.
 
-- `write_pdf_model(document: DocumentModel, output_path: str | Path, *, cancelled: Callable[[], bool] | None=None, limits: DocumentLimits | None=None) -> ConversionReport` — [строка 26](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_writer.py#L26)
+- `write_pdf_model(document: DocumentModel, output_path: str | Path, *, cancelled: Callable[[], bool] | None=None, limits: DocumentLimits | None=None) -> ConversionReport` — [строка 27](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/writers/pdf_writer.py#L27)
 
-Импорты: `__future__`, `dataclasses`, `opendoc_formats.errors`, `opendoc_formats.fonts.embedding`, `opendoc_formats.fonts.html_embedding`, `opendoc_formats.fonts.resource_fonts`, `opendoc_formats.pdf_page_geometry`, `opendoc_formats.support.artifacts`, `opendoc_formats.support.cancellation`, `opendoc_formats.support.io`, `opendoc_formats.support.object_mapping`, `opendoc_formats.writers.color_inheritance`, `opendoc_formats.writers.color_preflight`, `opendoc_formats.writers.font_preflight`, `opendoc_formats.writers.html_writer`, `opendoc_formats.writers.pdf_flow`, `opendoc_formats.writers.pdf_interactive`, `opendoc_formats.writers.pdf_outline`, `opendoc_formats.writers.pdf_rasters`, `opendoc_formats.writers.pdf_resources`, `opendoc_formats.writers.pdf_text_verify`, `opendoc_formats.writers.pdf_unicode`, `opendoc_formats.writers.pdf_vectors`, `opendoc_formats.writers.stages`, `opendoc_model`, `opendoc_model.diagnostics`, `opendoc_model.document_model`, `pathlib`, `typing`
+Импорты: `__future__`, `contextlib`, `dataclasses`, `opendoc_formats.errors`, `opendoc_formats.fonts.embedding`, `opendoc_formats.fonts.html_embedding`, `opendoc_formats.fonts.resource_fonts`, `opendoc_formats.pdf_graphics`, `opendoc_formats.pdf_page_geometry`, `opendoc_formats.support.artifacts`, `opendoc_formats.support.cancellation`, `opendoc_formats.support.io`, `opendoc_formats.support.object_mapping`, `opendoc_formats.writers.color_inheritance`, `opendoc_formats.writers.color_preflight`, `opendoc_formats.writers.font_preflight`, `opendoc_formats.writers.html_writer`, `opendoc_formats.writers.pdf_flow`, `opendoc_formats.writers.pdf_interactive`, `opendoc_formats.writers.pdf_neutral`, `opendoc_formats.writers.pdf_outline`, `opendoc_formats.writers.pdf_rasters`, `opendoc_formats.writers.pdf_resources`, `opendoc_formats.writers.pdf_text_verify`, `opendoc_formats.writers.pdf_unicode`, `opendoc_formats.writers.pdf_vectors`, `opendoc_formats.writers.stages`, `opendoc_model`, `opendoc_model.diagnostics`, `opendoc_model.document_model`, `pathlib`, `typing`
 
 Тесты: [test_pdf_flow_pagination.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_flow_pagination.py#L1), [test_pdf_raster_roundtrip.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_raster_roundtrip.py#L1), [test_pdf_resource_fonts.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_resource_fonts.py#L1), [test_pdf_resources.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_resources.py#L1), [test_pdf_vectors.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_vectors.py#L1), [test_pdf_writer.py](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/tests/writers/test_pdf_writer.py#L1)
 

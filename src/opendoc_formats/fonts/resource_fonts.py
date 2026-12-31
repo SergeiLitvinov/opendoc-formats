@@ -7,12 +7,14 @@ import re
 from contextlib import contextmanager
 from dataclasses import replace
 from io import BytesIO
+from pathlib import Path
 from typing import Any, Iterator
 
 from opendoc_model import (
     ArtifactLimitError,
     DocumentLimits,
     DocumentModel,
+    FontReference,
     IssueSeverity,
     ResourceKind,
     TextStyle,
@@ -66,6 +68,8 @@ class ResourceFontResolver(FontResolver):
     def __init__(self, embedded: FontResolver, aliases: dict[str, str], system: FontResolver,
                  native_names: dict[str, str], bindings: dict[tuple[str, bool, bool], FontFace], *, strict: bool,
                  resource_faces: dict[str, FontFace] | None = None, ambiguous: set[str] | None = None,
+                 resource_names: dict[str, set[str]] | None = None,
+                 word_slots: set[Path] | None = None,
                  report: Any = None, limits: DocumentLimits | None = None) -> None:
         super().__init__(system.faces)
         self.embedded = embedded
@@ -77,6 +81,15 @@ class ResourceFontResolver(FontResolver):
         self.ambiguous = ambiguous or set()
         self.report = report
         self.limits = limits
+        self.resource_names = resource_names or {}
+        self.word_slots = word_slots or set()
+
+    def inherits_face(self, reference: FontReference, origin: TextStyle, effective: TextStyle) -> bool:
+        if super().inherits_face(reference, origin, effective):
+            return True
+        if bool(origin.bold) != bool(effective.bold) or bool(origin.italic) != bool(effective.italic):
+            return False
+        return _plain_name(effective.font_family or '') in self.resource_names.get(reference.resource_id, set())
 
     def resolve_style(self, style: TextStyle, text: str = '') -> FontResolution:
         reference = get_font_reference(style, limits=self.limits)
@@ -88,8 +101,14 @@ class ResourceFontResolver(FontResolver):
             return FontResolution(style.font_family or '', style.font_family or '', None, False, 1.0,
                                   tuple(sorted(set(text))), False)
         resolution = FontResolver([face]).resolve(face.family, text, bold=bool(style.bold), italic=bool(style.italic))
-        return replace(resolution, requested=style.font_family or face.family,
-                       resolved=self.native_names.get(str(face.path), face.family))
+        requested = style.font_family or face.family
+        native = self.native_names.get(str(face.path), face.family)
+        if face.path in self.word_slots:
+            if _plain_name(requested) == _plain_name(face.family):
+                native = requested
+            elif _plain_name(requested) not in self.resource_names.get(reference.resource_id, set()):
+                return replace(resolution, requested=requested, resolved=native, exact=False)
+        return replace(resolution, requested=requested, resolved=native)
 
     def resolve(self, family: str, text: str = '', *, bold: bool = False, italic: bool = False) -> FontResolution:
         actual = self.aliases.get(_plain_name(family), family)
@@ -100,8 +119,16 @@ class ResourceFontResolver(FontResolver):
         bound = self.bindings.get((_plain_name(family), bold, italic))
         registry = FontResolver([bound]) if bound else self.embedded
         resolution = registry.resolve(bound.family if bound else actual, text, bold=bold, italic=italic)
-        if resolution.exact and (self.strict or (not resolution.missing_glyphs and resolution.embeddable)):
+        variant_matches = bound is not None or any(
+            face.path == resolution.path and (face.weight >= 600) == bold and face.italic == italic
+            for face in cancellable_items(registry.faces))
+        if resolution.exact and (self.strict or (variant_matches and not resolution.missing_glyphs and resolution.embeddable)):
             native = self.native_names.get(str(resolution.path), resolution.resolved)
+            # Word can store Courier New under the Courier slot. Keep an
+            # explicit program family when the request did not select that slot.
+            if (resolution.path in self.word_slots and bound is None
+                    and _plain_name(family) == _plain_name(resolution.resolved)):
+                native = family
             return replace(resolution, requested=family, resolved=native)
         return super().resolve(actual, text, bold=bold, italic=italic)
 
@@ -135,6 +162,8 @@ def document_font_resolver(document: DocumentModel, report: Any, *,
         bindings = {}
         variants = {}
         resource_faces = {}
+        resource_names = {}
+        word_slots = set()
         pdf = target in {'pdf', 'html'} or document.metadata.get('pdf_docx_layout') is not None
         for index, resource in enumerate(fonts):
             checkpoint()
@@ -161,8 +190,13 @@ def document_font_resolver(document: DocumentModel, report: Any, *,
                 variants.setdefault(key, set()).add(digest)
                 resource_faces[resource.id] = face
                 native = resource.properties.get('docx_font_family')
+                resource_names[resource.id] = {_plain_name(name) for name in names}
+                if isinstance(native, str):
+                    resource_names[resource.id].add(_plain_name(native))
                 if pdf or not isinstance(native, str):
                     native = 'ODF Embedded ' + digest[:12]
+                else:
+                    word_slots.add(path)
                 if isinstance(native, str):
                     native_names[str(path)] = native
                     aliases[_plain_name(native)] = family
@@ -178,7 +212,8 @@ def document_font_resolver(document: DocumentModel, report: Any, *,
         ambiguous = {face.family for face in cancellable_items(faces)
                      if pdf and len(variants[(face.normalized_family, face.weight, face.italic)]) > 1}
         yield ResourceFontResolver(FontResolver(faces), aliases, system, native_names, bindings, strict=pdf,
-                                   resource_faces=resource_faces, ambiguous=ambiguous, report=report, limits=limits)
+                                   resource_faces=resource_faces, ambiguous=ambiguous, resource_names=resource_names,
+                                   word_slots=word_slots, report=report, limits=limits)
 
 
 def check_resource_font_usages(document: DocumentModel, paths: frozenset[str], report: Any, *,

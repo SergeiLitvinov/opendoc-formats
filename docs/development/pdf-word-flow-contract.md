@@ -2,7 +2,7 @@
 
 Статус: реализован конечный профиль `pdf-semantic-flow-v1`. Владелец — OpenDoc
 Formats. Общие типы документа, FONT references, JSON и валидация принадлежат
-`opendoc-model==0.1.0` (импорт `opendoc_model`); новых типов или codec в Formats нет.
+`opendoc-model==0.1.2` (импорт `opendoc_model`); новых типов или codec в Formats нет.
 
 ## Публичный интерфейс
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Callable
 from typing import Any
 
 from opendoc_formats.errors import InvalidDocumentError, ResourceLimitError, UnsupportedDocumentError
@@ -64,13 +65,16 @@ def _plan(encoding: Any, parameters: Any, location: str, budget: SyntaxBudget) -
 
 def decode(raw: memoryview, encoding: Any, parameters: Any, *, source_start: int, part_limit: int,
            byte_limit: int, location: str, budget: SyntaxBudget,
-           expected: int | None = None) -> tuple[bytearray, dict[str, Any]]:
+           expected: int | None = None,
+           charge_output: Callable[[int], None] | None = None) -> tuple[bytearray, dict[str, Any]]:
     plan = _plan(encoding, parameters, location, budget)
     if not plan:
         if len(raw) > part_limit or len(raw) > byte_limit:
             raise ResourceLimitError(location+'raw decoded stream exceeds byte budget')
         if expected is not None and len(raw) != expected:
             raise InvalidDocumentError(location+'raw stream length disagrees with declared decoded size')
+        if charge_output is not None:
+            charge_output(len(raw))
         return bytearray(raw), {'filter': None, 'filter_chain': [], 'decode_stages': [],
                                 'decode_work_bytes': len(raw), 'predictor': 1}
     final_work = expected
@@ -111,6 +115,8 @@ def decode(raw: memoryview, encoding: Any, parameters: Any, *, source_start: int
                 first_eod = {'encoded_data_end': source_start+consumed, 'trailing_encoded_bytes': len(current)-consumed}
         stage_work = len(output)
         work += stage_work
+        if charge_output is not None:
+            charge_output(stage_work)
         if predictor == 2:
             undo_tiff(output, options.get('Colors', 1), options.get('BitsPerComponent', 8), options.get('Columns', 1), here)
         elif predictor >= 10:

@@ -1,0 +1,1724 @@
+{
+  "sources": [
+    {
+      "repo": "Hopding/pdf-lib",
+      "commit": "93dd36e85aa659a3bca09867d2d8fac172501fbe",
+      "unique": 52,
+      "inventory": "5bcd4c0d45a0aac46d6108b318cd86151b25699dcc49af89a1f8a6fd12582cf4"
+    },
+    {
+      "repo": "LibrePDF/OpenPDF",
+      "commit": "7f4ef30fb50c3c028bb89becfdc2a629f1d4c500",
+      "unique": 59,
+      "inventory": "bcb9b7cd7d9eeff458f1de044c089a0cf62dba8d49d99d0840f10811d4c39863"
+    },
+    {
+      "repo": "MatthiasValvekens/pyHanko",
+      "commit": "47f11da1c3258b38663291ba14bd35a08b5093fc",
+      "unique": 134,
+      "inventory": "8a926f2e1a3a02948756eb45149aa88fa8dc66f2d85cffbdc6c57cde1ad091cc"
+    },
+    {
+      "repo": "apache/pdfbox",
+      "commit": "eefcdc9933d2ea12b1dddd8dd6f1128ed3c82012",
+      "unique": 171,
+      "inventory": "2ac90a14e3f0aaf2eb21089e55bb4a44c3f691299045bba19732f7b8f88ec0e8"
+    },
+    {
+      "repo": "chromium/pdfium",
+      "commit": "a84323421e94f484faca52dd9d027934eba42ab8",
+      "unique": 292,
+      "inventory": "d0010cd264cfdf3cb785b024c7f8bc06075f465bdfe1c6e9aad3796f350b3070"
+    },
+    {
+      "repo": "esig/dss",
+      "commit": "83af6c8bab2ea6882ed4901d5cdcb6893b53c8f7",
+      "unique": 269,
+      "inventory": "8a4648ba3c11b008cbe9565471ac1105d82645d528a04666936b95f03b79e79f"
+    },
+    {
+      "repo": "itext/itext-java",
+      "commit": "4d1af1f34275b3e690d27b630363a8374db40cf9",
+      "unique": 6932,
+      "inventory": "35f4a0eb0b6dcab51b888ce234b4cbce73f01ecb2bcf102408d565feb79065ff"
+    },
+    {
+      "repo": "jsvine/pdfplumber",
+      "commit": "af4c1b149d736e876197c345a6b0378d17b3d189",
+      "unique": 79,
+      "inventory": "85a65deab1509c47fe1f4eb31f9171317bb003373bccc3d290c1dd9e0d4df544"
+    },
+    {
+      "repo": "mozilla/pdf.js",
+      "commit": "3bba5bd731de1f1a09692e3ed7e6ad40a08a6338",
+      "unique": 1134,
+      "inventory": "7f5b619fec9e4bf27d8a3b0b826305155f362a4febdadfe8c4c3ce166ee30d84"
+    },
+    {
+      "repo": "pdf-association/pdf20examples",
+      "commit": "c20f2c17bfcc4baab7cfe62e70fae64caf14d5fa",
+      "unique": 7,
+      "inventory": "d64185ac2dfd4ccdef1a933089f3773a24de70f19ad8d6a17aedd4d98e28105c"
+    },
+    {
+      "repo": "pdf-rs/pdf",
+      "commit": "bfb1525e789e18123cf0adff961636e43ed529ed",
+      "unique": 52,
+      "inventory": "5c323cfd838695733125db2d21186abf2206a3d256896e92df9e9327d7deeee8"
+    },
+    {
+      "repo": "pdfarranger/pdfarranger",
+      "commit": "086de613894ad0ba34826719e4c6f8493f9b90df",
+      "unique": 45,
+      "inventory": "898e73a7676c10b41b5a499dfd9f7985a038a64b2637ac57676ce5067886ff81"
+    },
+    {
+      "repo": "pdfcpu/pdfcpu",
+      "commit": "a21a372de6864eccd9e554df63c7950dfd1a4b47",
+      "unique": 506,
+      "inventory": "2b05c8a8bbd00a2f6e0d13da7942769575bc4d8020343d857d4535d51dbffce0"
+    },
+    {
+      "repo": "pdfminer/pdfminer.six",
+      "commit": "0bd92531dde2a51931503ddfacf26d8c529c0b63",
+      "unique": 56,
+      "inventory": "3cd1bb5f58008ee999df05710d2ce61d018c394a45d06970ee1a51529e9bf9b4"
+    },
+    {
+      "repo": "py-pdf/pypdf",
+      "commit": "ddd260d3e69b786ca80c6d3d367c993cb676e729",
+      "unique": 75,
+      "inventory": "e95c07ca16472f724726d3c27764e3b29f85b24ff9a70f27b384fd1df131493b"
+    },
+    {
+      "repo": "py-pdf/sample-files",
+      "commit": "ef81aaf7595f8662f063375a9cd5cb6671ffb295",
+      "unique": 41,
+      "inventory": "c8d1bcc625383ede4d7afebc2b18f528fdf792cea1b15cde843b4fc6918e6f9e"
+    },
+    {
+      "repo": "pymupdf/PyMuPDF",
+      "commit": "cd8be6339b0ae51cb83c128098bcb15de0ac4f5e",
+      "unique": 197,
+      "inventory": "bc56155771a8c3833dc11894d2cec5ace6f3df9ed3a13ec0ce1f74ae5887a46d"
+    },
+    {
+      "repo": "qpdf/qpdf",
+      "commit": "5ff75f866cd8a23149c78d445920f35d957603f4",
+      "unique": 703,
+      "inventory": "2507f57cdf2ac1acbbbc562c97ddca7ee6e9c7798812ff79da6b28cff5b0cab3"
+    },
+    {
+      "repo": "veraPDF/veraPDF-corpus",
+      "commit": "bb75f4f0073d9350dfd058c0162a367e6fadf25e",
+      "unique": 2906,
+      "inventory": "58a0f31c0ab96e5ee9e671983569bd4214b4a64c3563e583fed5271be009d36d"
+    }
+  ],
+  "new_unique": 13646,
+  "screened": [
+    {
+      "repo": "Hopding/pdf-lib",
+      "path": "assets/pdfs/invalid_root_ref.pdf",
+      "sha256": "bc0d5ec68433277d36aea4d80c3f8a97a85672b3ded52696118f69623f9a5114",
+      "primary": [
+        150906,
+        149848
+      ],
+      "supplements": {
+        "149496": [
+          150906
+        ]
+      },
+      "unmatched": [
+        8020
+      ],
+      "status": "unmatched-footer"
+    },
+    {
+      "repo": "Hopding/pdf-lib",
+      "path": "assets/pdfs/bixby_guide.pdf",
+      "sha256": "e2d40621ce01aa717f6057d5e2e48ff2c0a02958d9c723a960f3fd7a8dc137e7",
+      "primary": [
+        23945391,
+        116,
+        22819020
+      ],
+      "supplements": {
+        "5762": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "LibrePDF/OpenPDF",
+      "path": "openpdf-core/src/test/resources/openpdf_bug_test.pdf",
+      "sha256": "e194471e46c8e8325db078d0bb58eae9ee0902f9966c1ff8948f0b98e664b82c",
+      "primary": [
+        401262,
+        400144
+      ],
+      "supplements": {
+        "399786": [
+          401262
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "apache/pdfbox",
+      "path": "pdfbox/src/test/resources/input/merge/PDFBOX-4417-001031.pdf",
+      "sha256": "068bd51d5c74ad032d97a0ccf7964a92c48e19c3b51a87929f35c11018322ad6",
+      "primary": [
+        53151,
+        46221
+      ],
+      "supplements": {
+        "7551": [
+          53151
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "apache/pdfbox",
+      "path": "pdfbox/src/test/resources/input/rendering/test-landscape2.pdf",
+      "sha256": "1c37c29237d4ba247acbe155f7a1957ffe55b0e2795d25fe0a7c2e4f9158669d",
+      "primary": [
+        116,
+        9943
+      ],
+      "supplements": {
+        "688": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "apache/pdfbox",
+      "path": "pdfbox/src/test/resources/input/hello3.pdf",
+      "sha256": "2b4aa9b63f3eed9a5e544b10bc677fcf70e1baaa62651e786a9d22d5dec860b2",
+      "primary": [
+        116,
+        29911
+      ],
+      "supplements": {
+        "776": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "apache/pdfbox",
+      "path": "pdfbox/src/test/resources/org/apache/pdfbox/pdmodel/test_pagelabels.pdf",
+      "sha256": "2b51d7edd5fef7569b0bb611da78af31ea820bc2a243e05d59c53a3a2e8f31d5",
+      "primary": [
+        289517,
+        289057,
+        284538,
+        258477,
+        116,
+        6269
+      ],
+      "supplements": {
+        "284722": [
+          289517
+        ],
+        "6894": [
+          284538
+        ],
+        "768": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "apache/pdfbox",
+      "path": "pdfbox/src/test/resources/input/merge/PDFBOX-5762-722238.pdf",
+      "sha256": "3b92a366939b3bcc0193c16e5f4d33c6ad3cb89417129a6d37a7d40e9aa8cb28",
+      "primary": [
+        116,
+        32764
+      ],
+      "supplements": {
+        "1130": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "apache/pdfbox",
+      "path": "pdfbox/src/test/resources/input/merge/PDFBOX-5809-509329.pdf",
+      "sha256": "4416dd00c8ebd9abce47c7465f8efbba4a7b289d2a097f09990b95af0409102f",
+      "primary": [
+        116,
+        41498
+      ],
+      "supplements": {
+        "1349": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "apache/pdfbox",
+      "path": "tools/src/test/resources/org/apache/pdfbox/testPDFPackage.pdf",
+      "sha256": "9676f28b3a11d339309f5d18eb1aaf51458c3cbf422183650d577b74bd8e823c",
+      "primary": [
+        116,
+        91121
+      ],
+      "supplements": {
+        "1142": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "apache/pdfbox",
+      "path": "pdfbox/src/test/resources/input/merge/PDFBOX-4417-054080.pdf",
+      "sha256": "97664b7ee67fbd45e7cb660f5cd5dc9ff033f84ba6352c89499ad2bdb272bcb2",
+      "primary": [
+        116,
+        43505
+      ],
+      "supplements": {
+        "1107": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "apache/pdfbox",
+      "path": "pdfbox/src/test/resources/input/merge/PDFBOX-5792-240045.pdf",
+      "sha256": "aa34c5ebc43b47240901f651f20b28601a586e1c560d0297fc2313154ae8a349",
+      "primary": [
+        116,
+        38915
+      ],
+      "supplements": {
+        "1155": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "apache/pdfbox",
+      "path": "pdfbox/src/test/resources/input/sampleForSpec.pdf",
+      "sha256": "bef74b4a96b426b56a87e7646d6e7b4e03e20793226df95af40d31ec68dfa8ec",
+      "primary": [
+        116,
+        8686
+      ],
+      "supplements": {
+        "712": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "apache/pdfbox",
+      "path": "pdfbox/src/test/resources/input/PDFBOX-4531-bidi-ligature-2.pdf",
+      "sha256": "cf4d80ac8466d07678de7651d63fda747a34b600c57fb4a8eb8faf9d612465ae",
+      "primary": [
+        40058,
+        38972
+      ],
+      "supplements": {
+        "549": [
+          40058
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "apache/pdfbox",
+      "path": "pdfbox/src/test/resources/org/apache/pdfbox/pdmodel/documentinterchange/logicalstructure/PDFBOX-6261-085992.pdf",
+      "sha256": "d924bd1d3887c77102e4f7a22b70d737de8a80d34ccc809a78947c8449f72137",
+      "primary": [
+        19182,
+        18976,
+        116,
+        12944
+      ],
+      "supplements": {
+        "13882": [
+          19182
+        ],
+        "722": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "chromium/pdfium",
+      "path": "testing/resources/pixel/bug_332462378.pdf",
+      "sha256": "02e46426930117555b9cd498bc1c00a813d176500e2c96021fc31e73d4809411",
+      "primary": [
+        1575,
+        1187,
+        911
+      ],
+      "supplements": {
+        "1391": [
+          1575
+        ],
+        "711": [
+          1187
+        ]
+      },
+      "dictionary_only": "pdf:byte=1534: filter[0]=ASCIIHexDecode: missing ASCIIHexDecode EOD",
+      "status": "distinct"
+    },
+    {
+      "repo": "chromium/pdfium",
+      "path": "testing/resources/bug_1324503.pdf",
+      "sha256": "0d7c59cefb783852326e7307e48427572a5c6c5ec0a1c8fed1b965e52e3962e0",
+      "primary": [
+        151
+      ],
+      "supplements": {},
+      "unmatched": [
+        45
+      ],
+      "dictionary_only": "pdf:byte=151: /XRefStm must be a direct nonnegative integer",
+      "status": "unresolved",
+      "native": "pdf:byte=151: /XRefStm must be a direct nonnegative integer"
+    },
+    {
+      "repo": "chromium/pdfium",
+      "path": "testing/resources/pixel/bug_335309995.pdf",
+      "sha256": "11a5bd52307681c616ac5729c97e0077b44462998ebfb6d4e77ba1a2e5ecb682",
+      "primary": [
+        1428,
+        1312,
+        847
+      ],
+      "supplements": {
+        "1171": [
+          1428,
+          1312
+        ]
+      },
+      "dictionary_only": "pdf:byte=1283: filter[0]=ASCIIHexDecode: missing ASCIIHexDecode EOD",
+      "status": "shared-supplement"
+    },
+    {
+      "repo": "chromium/pdfium",
+      "path": "testing/resources/embedded_images.pdf",
+      "sha256": "13e3286f1fa7af8e762eaf013ef3f7ab4822776062fcec9a12c3f34aeb8982c2",
+      "independent": "unresolved",
+      "dictionary_only": "pdf:source: startxref outside source",
+      "status": "unresolved",
+      "native": "pdf:source: startxref outside source"
+    },
+    {
+      "repo": "chromium/pdfium",
+      "path": "testing/resources/pixel/bug_1484283.pdf",
+      "sha256": "2ee04df5f1992df9b261b15e2f8b9d5cc235c7c9c271352d82bae4974ec71cde",
+      "primary": [
+        1243,
+        466
+      ],
+      "supplements": {
+        "1036": [
+          1243
+        ]
+      },
+      "dictionary_only": "pdf:byte=1178: filter[0]=ASCIIHexDecode: missing ASCIIHexDecode EOD",
+      "status": "distinct"
+    },
+    {
+      "repo": "chromium/pdfium",
+      "path": "testing/resources/pixel/bug_2122.pdf",
+      "sha256": "645476e22fcf53a1d84503dbedd362c7fedf0bf0f95da512eeb64707c20f31f4",
+      "primary": [
+        942,
+        666
+      ],
+      "supplements": {
+        "466": [
+          942
+        ]
+      },
+      "dictionary_only": "pdf:byte=577: filter[0]=ASCIIHexDecode: missing ASCIIHexDecode EOD",
+      "status": "distinct"
+    },
+    {
+      "repo": "chromium/pdfium",
+      "path": "testing/resources/bug_717.pdf",
+      "sha256": "686c9099652d21554f206607aa6b3a03bd5e9a4bf6276ffd2763018c3b9d55f2",
+      "primary": [
+        79764,
+        79228
+      ],
+      "supplements": {
+        "78954": [
+          79764
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/dss-818/Signature-P-IT_ADO-1 (HASH_FAILURE) (ECDSA).pdf",
+      "sha256": "00e823c824bb11f0e6c4bfe8674813474c9ccec2c190a79109bf857861e44fec",
+      "primary": [
+        196051,
+        160431,
+        158833
+      ],
+      "supplements": {
+        "195684": [
+          196051
+        ],
+        "158407": [
+          160431
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/modified_after_signature.pdf",
+      "sha256": "0e41604c8a394bb2cb7aa402cfa6433ce64e49746668b406764561bfc34fdbcf",
+      "primary": [
+        773405,
+        640648,
+        573740,
+        570580
+      ],
+      "supplements": {
+        "570005": [
+          573740
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/Signature-P-BG_BOR-2.pdf",
+      "sha256": "1804be7abc5cf9a7d8c90c12c84217be78beb6c4e8e69516a0f36ec6af1aabf9",
+      "primary": [
+        56555,
+        44373,
+        7503,
+        6467
+      ],
+      "supplements": {
+        "6141": [
+          7503
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/PAdES-LT.pdf",
+      "sha256": "1e1ec1d354526bd37d9e10f7d130d17449eb1cf184d8c9d3248444865c57d8cb",
+      "primary": [
+        319706,
+        313668,
+        239007,
+        226424,
+        205949,
+        161762,
+        91814,
+        91198
+      ],
+      "supplements": {
+        "90909": [
+          91814
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/pades-multiple-pages-annots-overlap.pdf",
+      "sha256": "286bf402ecf7ac7c055dfc008e5b5d6695945f12d4c9f24a81c13e7570741e17",
+      "primary": [
+        1327814,
+        1321701,
+        431650,
+        413101,
+        394778,
+        371295
+      ],
+      "supplements": {
+        "368725": [
+          413101,
+          394778
+        ]
+      },
+      "status": "shared-supplement",
+      "prefix": {
+        "end": 394963,
+        "primary": 394778,
+        "edges": 4112,
+        "sha256": "03d01c8657b666638317d808aaae2cc01e76cc7b8dc13d711fadd66ac42c2c4d",
+        "moved": 0,
+        "changed": 0,
+        "transitive": 0,
+        "targets": 0,
+        "historical_edges": 4112
+      },
+      "full_stop": "unconfirmed-footer"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/PAdESWithCrossCertificateOCSP.pdf",
+      "sha256": "3ee22cb3fb95df6d9e96a3f7ab914b33ad2af8016d7fc05a9cb3266efb0878e2",
+      "primary": [
+        134790,
+        47006,
+        46169
+      ],
+      "supplements": {
+        "45842": [
+          47006
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/Signature-P-BG_BOR-1.pdf",
+      "sha256": "4076a53bdfd03330d171ae34031ee7d7d07381ec36801adb9c42803281f987ef",
+      "primary": [
+        44460,
+        7503,
+        6467
+      ],
+      "supplements": {
+        "6141": [
+          7503
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-cookbook/src/main/resources/sample_document_mra.pdf",
+      "sha256": "427e295158a90f0af55b920d0a4f98a66504a2aebbe811624aa49d153cbaf7fa",
+      "primary": [
+        89968,
+        50533,
+        11544,
+        10507
+      ],
+      "supplements": {
+        "10166": [
+          11544
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/Signature-P-FR_CS-5.pdf",
+      "sha256": "4e98c47ebacf027e1217b1e1ee3d168481b9cda15e55887f2e7808605940f27f",
+      "primary": [
+        188393,
+        166704,
+        160037,
+        138143,
+        125320,
+        83239,
+        82703
+      ],
+      "supplements": {
+        "188121": [
+          188393
+        ],
+        "166413": [
+          166704
+        ],
+        "159766": [
+          160037
+        ],
+        "137812": [
+          138143
+        ],
+        "125028": [
+          125320
+        ],
+        "82430": [
+          83239
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/pdf-structtreeroot-changes.pdf",
+      "sha256": "65ad94c1419966247feb801b281dfd8158a2455223caf0abc5463a7d1507a0d3",
+      "primary": [
+        57745,
+        35203,
+        13007,
+        12391
+      ],
+      "supplements": {
+        "57350": [
+          57745
+        ],
+        "34808": [
+          35203
+        ],
+        "12107": [
+          13007
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-asic-cades/src/test/resources/signable/\u00e9\u00e1\u00e9\u00ef\u00fa\u221ahat\u00e1rozat.pdf",
+      "sha256": "69bdf918ea159bc844474f9b89e9b1b2ac5e7e44f2c3ea8f30117b2db8baaeb5",
+      "primary": [
+        34229,
+        33112
+      ],
+      "supplements": {
+        "32768": [
+          34229
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/dss-2554/certified-no-change-permitted.pdf",
+      "sha256": "6f56b8bc104f6235295e36997defffafad8d004a92b1546596d231f6ec7708a0",
+      "primary": [
+        413236,
+        394778,
+        371295
+      ],
+      "supplements": {
+        "368725": [
+          413236,
+          394778
+        ]
+      },
+      "status": "shared-supplement",
+      "prefix": {
+        "end": 394963,
+        "primary": 394778,
+        "edges": 4112,
+        "sha256": "03d01c8657b666638317d808aaae2cc01e76cc7b8dc13d711fadd66ac42c2c4d",
+        "moved": 0,
+        "changed": 0,
+        "transitive": 0,
+        "targets": 0,
+        "historical_edges": 4112
+      },
+      "full_stop": "unconfirmed-footer"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/Signature-P-HU_NET-2.pdf",
+      "sha256": "8cb53462778985e67002427d5f4a61128b1752c622ba961f734e141679ba0879",
+      "primary": [
+        265983,
+        82505,
+        81949
+      ],
+      "supplements": {
+        "81674": [
+          82505
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/TEST2_signed_with_zero_policy_hash.pdf",
+      "sha256": "935a8df9b513f2df28ac1e86d118c3a4e784471954ea61b92e89c2b0e9aad466",
+      "primary": [
+        159126,
+        147237,
+        81794,
+        81278
+      ],
+      "supplements": {
+        "81009": [
+          81794
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/retrieved-modified_after_signature.pdf",
+      "sha256": "9734acb5dfda8f19005b479945be93504da72c91cd917f901df6702ffbec6b98",
+      "primary": [
+        573740,
+        570580
+      ],
+      "supplements": {
+        "570005": [
+          573740
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/DSS-2155.pdf",
+      "sha256": "a36edb723c093746298d0ec9dbd51630546428bebd0b3c87aba28536613cc822",
+      "primary": [
+        209042,
+        185158,
+        184621
+      ],
+      "supplements": {
+        "184347": [
+          185158
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/timestamped_and_signed.pdf",
+      "sha256": "b2ccfa6916d129faf486cad9ab3c2cb4333882792f950b12b891b7d0edb0b29b",
+      "primary": [
+        70995,
+        31562,
+        11544,
+        10507
+      ],
+      "supplements": {
+        "10166": [
+          11544
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/pades-enveloping-empty-bytes-cms.pdf",
+      "sha256": "b32b8e6938af4cfa8353186f287778b55e403c699f22b481d8e3e373440545f5",
+      "primary": [
+        174320,
+        160619,
+        94921,
+        93164
+      ],
+      "supplements": {
+        "92738": [
+          160619,
+          94921
+        ]
+      },
+      "status": "shared-supplement",
+      "prefix": {
+        "end": 95100,
+        "primary": 94921,
+        "edges": 184,
+        "sha256": "b4ad5a4787357a001346540890e018c07afa74df660e5cb01a463f682562c21d",
+        "moved": 0,
+        "changed": 0,
+        "transitive": 0,
+        "targets": 0,
+        "historical_edges": 184
+      },
+      "full_stop": "unconfirmed-footer"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/belgian_pki_multiple_ocsps_lt.pdf",
+      "sha256": "d58f7b468b5ccc6cc15f8dd7bdd2bb79648df67dcb1ee01b2532411c9aa8eb1b",
+      "primary": [
+        131109,
+        110325,
+        2628,
+        2133
+      ],
+      "supplements": {
+        "1866": [
+          2628
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-asic-xades/src/test/resources/bdoc-spec21.pdf",
+      "sha256": "dd3975a082d2bce016a26748f5579657a200ff7d9e497454ae2f643c4cf5215b",
+      "primary": [
+        595642,
+        564479
+      ],
+      "supplements": {
+        "561181": [
+          595642
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-cookbook/src/test/resources/snippets/25sigs.pdf",
+      "sha256": "debef5ff21d254ea5bed5cdb839a021eb51e72eed72e9498c84ad9cf3454d6f6",
+      "primary": [
+        958244,
+        940869,
+        914873,
+        898418,
+        872439,
+        856872,
+        830907,
+        816196,
+        790248,
+        776361,
+        750429,
+        737334,
+        711416,
+        699081,
+        673162,
+        659780,
+        633895,
+        623120,
+        597255,
+        587136,
+        561283,
+        551788,
+        525951,
+        517048,
+        491227,
+        482885,
+        457079,
+        449263,
+        423476,
+        416157,
+        390385,
+        383529,
+        357773,
+        351350,
+        325611,
+        319587,
+        293862,
+        288208,
+        262505,
+        257185,
+        231493,
+        226478,
+        200744,
+        189954,
+        164092,
+        147451,
+        126960,
+        100980,
+        64992,
+        62234
+      ],
+      "supplements": {
+        "61746": [
+          64992
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/belgian_pki_multiple_ocsps.pdf",
+      "sha256": "e33f69e3407a456e0884a0b4bdbf35a0e66521ebba16e6b6f3c0495e802e1d72",
+      "primary": [
+        170488,
+        131109,
+        110325,
+        2628,
+        2133
+      ],
+      "supplements": {
+        "1866": [
+          2628
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "itext/itext-java",
+      "path": "kernel/src/test/resources/com/itextpdf/kernel/utils/PdfMergerTest/pdf_open_parameters.pdf",
+      "sha256": "12fc6bd0d8f2d0de1ef358319987b78c2767bc506e02cb70f7eb4f64e6101a98",
+      "primary": [
+        116,
+        118961
+      ],
+      "supplements": {
+        "1792": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "itext/itext-java",
+      "path": "kernel/src/test/resources/com/itextpdf/kernel/pdf/PdfReaderTest/stationery.pdf",
+      "sha256": "2d1cb77976506f7913719d2aedd6780b663e207233223441762fde8c87cf59e7",
+      "primary": [
+        262474,
+        257707,
+        252771,
+        245930,
+        245232
+      ],
+      "supplements": {
+        "244927": [
+          245930
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "itext/itext-java",
+      "path": "kernel/src/test/resources/com/itextpdf/kernel/pdf/PageResizerTest/gradient.pdf",
+      "sha256": "57de9d7bf83cba3a400a85e3bef326b055b95aa5b6608c432abd6eaf1f79849f",
+      "primary": [
+        17633,
+        16356
+      ],
+      "supplements": {
+        "15977": [
+          17633
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "itext/itext-java",
+      "path": "kernel/src/test/resources/com/itextpdf/kernel/utils/PdfMergerTest/tableWithEmptyTd.pdf",
+      "sha256": "61da82b4f9a2cdadf0a2ef2ba6a3bdff17d1c41af186efc809a6066ec83dca97",
+      "primary": [
+        158840,
+        156681
+      ],
+      "supplements": {
+        "156256": [
+          158840
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "itext/itext-java",
+      "path": "kernel/src/test/resources/com/itextpdf/kernel/utils/PdfMergerTest/emptyTrTable.pdf",
+      "sha256": "6e02a54a185a0f33c3e559517bb57d66f3799bf044d066afddd91ff81645ed31",
+      "primary": [
+        164878,
+        164429,
+        158840,
+        156681
+      ],
+      "supplements": {
+        "159269": [
+          164878
+        ],
+        "156256": [
+          158840
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "itext/itext-java",
+      "path": "kernel/src/test/resources/com/itextpdf/kernel/parser/BidiTextExtractionTest/in05.pdf",
+      "sha256": "9f329ab599e791e7b5c1a8f7a9810d3c9668750f365f6657e6da87f79e0dcdaf",
+      "primary": [
+        116,
+        18252
+      ],
+      "supplements": {
+        "852": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "itext/itext-java",
+      "path": "kernel/src/test/resources/com/itextpdf/kernel/utils/PdfMergerTest/emptySingleTrTable.pdf",
+      "sha256": "d8474c7e9698f514c6d99676f929d328753ef6ecad1a6ab47a5ea5579cb27443",
+      "primary": [
+        170755,
+        170305,
+        164878,
+        164429,
+        158840,
+        156681
+      ],
+      "supplements": {
+        "165356": [
+          170755
+        ],
+        "159269": [
+          164878
+        ],
+        "156256": [
+          158840
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "itext/itext-java",
+      "path": "kernel/src/test/resources/com/itextpdf/kernel/utils/PdfMergerTest/trInsideTdTable.pdf",
+      "sha256": "e50f6b1ce0976a40341ff066b460753b85c2ba2c8857894ff96b0a9af9f998d1",
+      "primary": [
+        167648,
+        166445,
+        158840,
+        156681
+      ],
+      "supplements": {
+        "159515": [
+          167648
+        ],
+        "156256": [
+          158840
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "jsvine/pdfplumber",
+      "path": "tests/pdfs/word365_structure.pdf",
+      "sha256": "3301c8da647514abf8fa145470bd0367daa3d8b0a1e7281f1c6850b50889ee53",
+      "primary": [
+        99074,
+        97077
+      ],
+      "supplements": {
+        "96623": [
+          99074
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "jsvine/pdfplumber",
+      "path": "examples/pdfs/ag-energy-round-up-2017-02-24.pdf",
+      "sha256": "4b9774416291f79421a85fac7ecbb8bf2bc625df9a7207d9dcd3ba845f3146fb",
+      "primary": [
+        50739,
+        32101
+      ],
+      "supplements": {
+        "30148": [
+          50739
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "jsvine/pdfplumber",
+      "path": "tests/pdfs/image_structure.pdf",
+      "sha256": "ce664b97ca3f765ad6a82352c2555cbfcd687d554722341413d633178164fad4",
+      "primary": [
+        45787,
+        45110
+      ],
+      "supplements": {
+        "44812": [
+          45787
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "jsvine/pdfplumber",
+      "path": "tests/pdfs/chelsea_pdta.pdf",
+      "sha256": "e9823b5527fed648c9b4a891b0c018d75a4acfa3697f9bfa91b2f8e5097579e0",
+      "primary": [
+        2942666,
+        2906481,
+        116,
+        2799291
+      ],
+      "supplements": {
+        "3054": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "jsvine/pdfplumber",
+      "path": "examples/pdfs/ca-warn-report.pdf",
+      "sha256": "f52f80bd057313c8abec2e854c65c4d96658e72744c836e81d3048d8a5861046",
+      "primary": [
+        478436,
+        281175
+      ],
+      "supplements": {
+        "263519": [
+          478436
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "mozilla/pdf.js",
+      "path": "test/pdfs/issue20324.pdf",
+      "sha256": "033cbfb8667324b4d23be0e2debcd74747caf80ab22672a945b76124bad8b733",
+      "primary": [
+        116,
+        10045
+      ],
+      "supplements": {
+        "692": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "mozilla/pdf.js",
+      "path": "test/pdfs/issue17147.pdf",
+      "sha256": "03dc20f6e920cb6c192175b52bf3ad1577838cbbc30dfd01e9edbfd43abe36b3",
+      "independent": "unresolved",
+      "dictionary_only": "pdf:byte=45022: xref pointer does not point to a token",
+      "status": "unresolved",
+      "native": "pdf:byte=45022: xref pointer does not point to a token"
+    },
+    {
+      "repo": "mozilla/pdf.js",
+      "path": "test/pdfs/issue12706.pdf",
+      "sha256": "2349411ebaaf6eb2e226448756988ca7e997e8216a2101040d68bcfbd5046ddf",
+      "primary": [
+        47626,
+        47389,
+        42001,
+        40794,
+        116,
+        21695
+      ],
+      "supplements": {
+        "42183": [
+          47626
+        ],
+        "22573": [
+          42001
+        ],
+        "867": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "mozilla/pdf.js",
+      "path": "test/pdfs/issue11656.pdf",
+      "sha256": "73a430a80708d8574d11e66dab26937bcbbfc1a167470e59020611ec739639fa",
+      "primary": [
+        28112,
+        27155
+      ],
+      "supplements": {
+        "26822": [
+          28112
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "mozilla/pdf.js",
+      "path": "test/pdfs/bug2014080.pdf",
+      "sha256": "760e55b16d2005afe0c02cfc0f83bf52f7a08ca48191b3e3defde898ecf10142",
+      "primary": [
+        33146,
+        31189
+      ],
+      "supplements": {
+        "30758": [
+          33146
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "mozilla/pdf.js",
+      "path": "test/pdfs/prefilled_f1040.pdf",
+      "sha256": "899edb271684d2451337e225268003324a583a7d3429e23efd69f1654adf9bf9",
+      "primary": [
+        306161,
+        305441,
+        301927,
+        299157,
+        298692,
+        280705,
+        275215,
+        116,
+        182958
+      ],
+      "supplements": {
+        "298983": [
+          299157
+        ],
+        "214413": [
+          280705
+        ],
+        "6774": [
+          116
+        ]
+      },
+      "dictionary_only": "pdf:byte=299127: xref Index range outside Size or empty",
+      "status": "distinct"
+    },
+    {
+      "repo": "mozilla/pdf.js",
+      "path": "test/pdfs/issue15367.pdf",
+      "sha256": "8d8f482704866e72a3653ddfa34436c572d31ed0300716dbba348b45f1b1c35e",
+      "primary": [
+        41587,
+        35595,
+        34758
+      ],
+      "supplements": {
+        "34436": [
+          35595
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "mozilla/pdf.js",
+      "path": "test/pdfs/issue10301.pdf",
+      "sha256": "8f0824799c19c3385b90dadd2f0a58494b245962e8a62e9f36f559b01cb2e572",
+      "primary": [
+        31186,
+        30170
+      ],
+      "supplements": {
+        "29836": [
+          31186
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "mozilla/pdf.js",
+      "path": "test/pdfs/issue21126.pdf",
+      "sha256": "94c7c9bb8dc75f51bda39f4672c610020d686f8fbf229956b32b1c0f5d1ddcc0",
+      "primary": [
+        15151,
+        14626
+      ],
+      "supplements": {
+        "14488": [
+          15151
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "mozilla/pdf.js",
+      "path": "test/pdfs/issue16263.pdf",
+      "sha256": "99548e25da254ed0114c31b84f92cf3dc71d458da66648a777b8fd21ff14f062",
+      "primary": [
+        57943,
+        56386
+      ],
+      "supplements": {
+        "55994": [
+          57943
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "mozilla/pdf.js",
+      "path": "test/pdfs/annotation-border-styles.pdf",
+      "sha256": "ba3a3c67030f9be2ad2c1989b78ec302501f71cecb4e5ebf193f6ce9ca51ff56",
+      "primary": [
+        89371,
+        84248,
+        83592
+      ],
+      "supplements": {
+        "83304": [
+          84248
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "mozilla/pdf.js",
+      "path": "test/pdfs/bug1937438_from_word.pdf",
+      "sha256": "e03f741a8d0f6b6bbc811b39616f28d09ffb5098ab0f9ea89a0dfbd3f22e51b9",
+      "primary": [
+        46106,
+        45069
+      ],
+      "supplements": {
+        "44719": [
+          46106
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "pdf-rs/pdf",
+      "path": "files/ep.pdf",
+      "sha256": "4604894099abfeefe342237696d65b516ffb792e11d3bd032dd891241abde784",
+      "primary": [
+        573333,
+        524030
+      ],
+      "supplements": {
+        "518532": [
+          573333
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "pdfcpu/pdfcpu",
+      "path": "pkg/testdata/signatures/ETSI.CAdES.detached/testPAdES_BLT.pdf",
+      "sha256": "2f9949e81b59ee8ecb3e300d4b1b8607b84a3dab6042a696ad1ea37c3e3e4847",
+      "primary": [
+        81423,
+        50082,
+        28701,
+        28085
+      ],
+      "supplements": {
+        "27800": [
+          28701
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "pdfcpu/pdfcpu",
+      "path": "pkg/testdata/signatures/ETSI.CAdES.detached/testPAdES_BB.pdf",
+      "sha256": "56d0cefb1260cef5266a9edca19be92373572b6d10f7065258772b65ff6f34d8",
+      "primary": [
+        50082,
+        28701,
+        28085
+      ],
+      "supplements": {
+        "27800": [
+          28701
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "pdfcpu/pdfcpu",
+      "path": "pkg/testdata/signatures/ETSI.CAdES.detached/testPAdES_BT.pdf",
+      "sha256": "7ca643580de1b239e14eb4e290bf62f1a3fac6212892ddc82720ef18f6a75fa7",
+      "primary": [
+        50082,
+        28701,
+        28085
+      ],
+      "supplements": {
+        "27800": [
+          28701
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "pdfcpu/pdfcpu",
+      "path": "pkg/testdata/signatures/ETSI.CAdES.detached/testPAdES_BLTA.pdf",
+      "sha256": "b27bbf34dab79fdb0e2386d8465e98f32bfcb928d8d35a9e7c8f4edf8d5a37d3",
+      "primary": [
+        103036,
+        81421,
+        50082,
+        28701,
+        28085
+      ],
+      "supplements": {
+        "27800": [
+          28701
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "pdfminer/pdfminer.six",
+      "path": "samples/simple4.pdf",
+      "sha256": "136c8a6a67c4a9b079b0c7acbe2065c3a23a9b041c3f0679a960c0d6ced79cba",
+      "primary": [
+        33119,
+        32383
+      ],
+      "supplements": {
+        "32081": [
+          33119
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "pdfminer/pdfminer.six",
+      "path": "samples/contrib/issue-449-vertical.pdf",
+      "sha256": "367162446c632943a339c5ec4c4c4d8c424ddf3ba020a239188f746b58db9b30",
+      "primary": [
+        34327,
+        33571
+      ],
+      "supplements": {
+        "33267": [
+          34327
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "pdfminer/pdfminer.six",
+      "path": "samples/contrib/issue-449-horizontal.pdf",
+      "sha256": "51d417f5d119d50fc4798b860595402043bf505c1bd398f1e341d35073efed93",
+      "primary": [
+        34156,
+        33460
+      ],
+      "supplements": {
+        "33165": [
+          34156
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "py-pdf/pypdf",
+      "path": "resources/git.pdf",
+      "sha256": "5637e838b1406ebb3baf520c6c39bece90bff1f3a7d2a65ac4e2801bf53f3be3",
+      "primary": [
+        36156,
+        35479
+      ],
+      "supplements": {
+        "35181": [
+          36156
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "py-pdf/pypdf",
+      "path": "resources/GeoBase_NHNC1_Data_Model_UML_EN.pdf",
+      "sha256": "738c3bd4d56f3ffa5b88861c8c7b6b5c87ceee292fb9e6e8fa729c5f10288667",
+      "primary": [
+        360101,
+        346380
+      ],
+      "supplements": {
+        "344663": [
+          360101
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "pymupdf/PyMuPDF",
+      "path": "tests/resources/test_4423.pdf",
+      "sha256": "01e74c82d0597621b6a8e6fc2cc579f7fe82542962796bdb92f72171bd4b1444",
+      "primary": [
+        157724,
+        157160,
+        116,
+        9031
+      ],
+      "supplements": {
+        "9909": [
+          157724
+        ],
+        "684": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "pymupdf/PyMuPDF",
+      "path": "tests/resources/test_3848.pdf",
+      "sha256": "207635c97cd795d419a9e7ef9487902f68a3af3459d29f877b79d4fae3fedd7f",
+      "primary": [
+        660022,
+        116,
+        622074
+      ],
+      "supplements": {
+        "1327": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "pymupdf/PyMuPDF",
+      "path": "tests/resources/test_3070.pdf",
+      "sha256": "4615d1813f0ac3a9c6a383b0eb1e19874e80f34bd91696ab9f7a14cc557e749b",
+      "primary": [
+        54479,
+        53382
+      ],
+      "supplements": {
+        "53033": [
+          54479
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "pymupdf/PyMuPDF",
+      "path": "tests/resources/test-styled-table.pdf",
+      "sha256": "571e66e891a1d096031c70d0ced98fd612178d1db2f66185417a6d995e2fb8d3",
+      "primary": [
+        74545,
+        71306
+      ],
+      "supplements": {
+        "70733": [
+          74545
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "pymupdf/PyMuPDF",
+      "path": "tests/resources/test_natural.pdf",
+      "sha256": "58378b2f07bd3ae66c2084b363d91f2685d10511015c6c13179a58a58c55c75d",
+      "primary": [
+        1200126,
+        1185884
+      ],
+      "supplements": {
+        "1183843": [
+          1200126
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "pymupdf/PyMuPDF",
+      "path": "tests/resources/test_4114.pdf",
+      "sha256": "6670cc3cffaef14769a69abb4a5833ce64c2074b81390889bf68a7ee50c268ab",
+      "primary": [
+        106799,
+        106353,
+        116,
+        78832
+      ],
+      "supplements": {
+        "106627": [
+          106799
+        ],
+        "1868": [
+          116
+        ]
+      },
+      "dictionary_only": "pdf:byte=106769: xref Index range outside Size or empty",
+      "status": "distinct"
+    },
+    {
+      "repo": "pymupdf/PyMuPDF",
+      "path": "tests/resources/test_3727.pdf",
+      "sha256": "7dd8613d5c7c4b8538b67c3f6ffcfc90f18187c220eb4c4fa0b2b85c1424609a",
+      "primary": [
+        116,
+        1949258
+      ],
+      "supplements": {
+        "3379": [
+          116
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "pymupdf/PyMuPDF",
+      "path": "tests/resources/test_3705.pdf",
+      "sha256": "b8757d9afa5c1d123463ebc9e1c3675e2af9966d5d2b402bd671580e0f99364c",
+      "primary": [
+        7653126,
+        7362359
+      ],
+      "supplements": {
+        "7324207": [
+          7653126
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "qpdf/qpdf",
+      "path": "qpdf/qtest/qpdf/good17.pdf",
+      "sha256": "7383ca2c3a1da7c0691e0b8a63ebee3c91b62041ee5a3433a69e721b6c48f190",
+      "primary": [
+        16928,
+        11301
+      ],
+      "supplements": {
+        "16358": [
+          16928
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "qpdf/qpdf",
+      "path": "qpdf/qtest/qpdf/hybrid-xref.pdf",
+      "sha256": "df1ae8b9cb2378aaeda6fdc11146dd37328737fd050941390d2c6bd188eea0e4",
+      "primary": [
+        16799,
+        11301
+      ],
+      "supplements": {
+        "16233": [
+          16799
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "qpdf/qpdf",
+      "path": "qpdf/qtest/qpdf/good18.pdf",
+      "sha256": "e6ea41e27e7ebbb0d89472e698d0cb16beefff768a584ea144ae650f8c4bbaa7",
+      "primary": [
+        16539,
+        11301
+      ],
+      "supplements": {
+        "16233": [
+          16539
+        ]
+      },
+      "status": "distinct"
+    },
+    {
+      "repo": "veraPDF/veraPDF-corpus",
+      "path": "Isartor test files/doc/Isartor test suite manual.pdf",
+      "sha256": "f93735e19e367dc28af32899384577828693ec48926dc51a3a17abb2f8ea6053",
+      "primary": [
+        116,
+        235757
+      ],
+      "supplements": {
+        "1918": [
+          116
+        ]
+      },
+      "status": "distinct"
+    }
+  ]
+}

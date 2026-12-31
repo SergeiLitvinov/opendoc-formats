@@ -38,6 +38,8 @@ def main():
                 assert item.payload == source[value['offset']:value['end']]
         row = {'case': name, 'source_sha256': before, 'source_bytes': len(source),
                'declared_links': details['object_stream_extends_links'],
+               'revisions': details['object_stream_extends_revisions'],
+               'members': details['object_stream_extends_members'],
                'dag_valid': details['object_stream_extends_dag_valid'],
                'decoded_containers': details['decoded_object_streams'],
                'work_items': details['object_stream_extends_work_items']}
@@ -58,8 +60,8 @@ def main():
         'test_fixture_sha256': hashlib.sha256(Path('tests/native/test_pdf_extends.py').read_bytes()).hexdigest(),
         'consumer_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'current_fixture_sha256': hashlib.sha256(Path('tests/native/test_pdf_current_extends.py').read_bytes()).hexdigest(),
-        'limitations': ['No member inheritance, object ownership or active-body resolution',
-                        'Current collection declarations are separate from historical links; parameter contexts must agree',
+        'limitations': ['No member inheritance or document-wide active-body resolution',
+                        'Ownership requires a confirmed revision and a matching decoded view',
                         'Independent reader checks valid chain/replacement only; '
                         'damaged and hybrid use literal source assertions'],
     }, indent=2)+'\n', encoding='utf-8')

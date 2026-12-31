@@ -1,0 +1,32 @@
+[
+  {
+    "name": "itext-java-6bb3a9aed1",
+    "url": "https://raw.githubusercontent.com/itext/itext-java/4d1af1f34275b3e690d27b630363a8374db40cf9/kernel/src/test/resources/com/itextpdf/kernel/pdf/XrefStreamDocumentUpdatesTest/hybridReferenceDocument.pdf",
+    "sha256": "1c79a0c84179bbd5aa6b5498735e0ddfc2fbef51f3fdd410a761848d7bd880c0"
+  },
+  {
+    "name": "itext-java-5a27a85af5",
+    "url": "https://raw.githubusercontent.com/itext/itext-java/4d1af1f34275b3e690d27b630363a8374db40cf9/sign/src/test/resources/com/itextpdf/signatures/sign/SignatureAppearanceTest/cmp_signed_hybrid.pdf",
+    "sha256": "55d675d42affb65b0427e372352fb52e04148cb4f61370bb473e97bafae28a27"
+  },
+  {
+    "name": "itext-java-52325d8748",
+    "url": "https://raw.githubusercontent.com/itext/itext-java/4d1af1f34275b3e690d27b630363a8374db40cf9/sign/src/test/resources/com/itextpdf/signatures/sign/SignatureAppearanceTest/hybrid.pdf",
+    "sha256": "72db6547f334d93c4e4e63d3ea7f9ad2bc92300681ecbcb2dfedba97bcb4bb0d"
+  },
+  {
+    "name": "pyHanko-f08f0ffc26",
+    "url": "https://raw.githubusercontent.com/MatthiasValvekens/pyHanko/47f11da1c3258b38663291ba14bd35a08b5093fc/internal/common-test-utils/src/pyhanko_testing_commons/test_data/data/pdf/minimal-hybrid-xref-mswordstyle.pdf",
+    "sha256": "29dd43dae03397973f9c17c7a19338b683d85552bac0ec54a64b4e9909d9156d"
+  },
+  {
+    "name": "pyHanko-dd90b18c22",
+    "url": "https://raw.githubusercontent.com/MatthiasValvekens/pyHanko/47f11da1c3258b38663291ba14bd35a08b5093fc/internal/common-test-utils/src/pyhanko_testing_commons/test_data/data/pdf/minimal-hybrid-xref-weirdgen.pdf",
+    "sha256": "5174af9b604cebe0685a6e6c0b40ecd115f953dced09d1ba2846e7aced706253"
+  },
+  {
+    "name": "pyHanko-3ed9e09030",
+    "url": "https://raw.githubusercontent.com/MatthiasValvekens/pyHanko/47f11da1c3258b38663291ba14bd35a08b5093fc/internal/common-test-utils/src/pyhanko_testing_commons/test_data/data/pdf/minimal-hybrid-xref.pdf",
+    "sha256": "e48dcffaadac2573107d40364f707f48999c1376935cdddab04a893a1d644d75"
+  }
+]

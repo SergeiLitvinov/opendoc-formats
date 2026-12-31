@@ -12,7 +12,7 @@ author/date как текстовые metadata, абзацы и коммента
 простые буквенные акценты, группы и локальные textbf/textit/emph/underline/texttt,
 bfseries/itshape/normalfont. Заголовки section/subsection/subsubsection/paragraph/
 subparagraph/chapter становятся heading paragraphs. Itemize/enumerate задают
-вид и уровень списка. Reader использует ListItem закреплённого Model 0.1.0:
+вид и уровень списка. Reader использует ListItem закреплённого Model 0.1.2:
 continuation_of связывает продолжение с первым абзацем того же пункта, parent_id
 указывает родителя вложенного списка. Пустой/child-only пункт становится пустым
 Paragraph с ролью и якорем. Вне списка абзац остаётся без роли. Номера вычисляет

@@ -69,9 +69,17 @@ def test_changed_parameters_do_not_reuse_historical_decoded_members(field):
     source, _, _, _, old = revised(field, state='changed')
     details = dict(inspect(source).details)
     row, = details['compressed_object_current_links']
-    assert row['status'] == 'container-changed-from-decoded-parameters'
     assert row['current_parameters']['current_parameter_values'][field] == old+1
-    assert 'member_locator' not in row and not row['object_resolved']
+    assert not row['object_resolved']
+    if field == 'Length':
+        # The extra line break is legal trailing whitespace in the member.
+        assert row['status'] == 'matched-declared-member'
+        assert row['member_locator'] != details['compressed_object_links'][0]['member_locator']
+        assert row['decoded_range']['end'] == old+1
+    else:
+        assert row['status'] == 'container-changed-from-decoded-parameters'
+        assert 'member_locator' not in row
+        assert details['object_stream_revision_refusals'][0]['primary_xref'] == row['primary_xref']
     assert details['compressed_object_links'][0]['status'] == 'matched-declared-member'
 
 

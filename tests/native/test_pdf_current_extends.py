@@ -104,10 +104,16 @@ def test_current_compressed_roots_are_not_claimed_to_be_valid_containers(state, 
     assert details['object_stream_current_extends_dag_valid'] is None
 
 
-def test_deleted_compressed_users_leave_an_empty_current_projection():
-    details = dict(inspect(revised(state='no-users')[0]).details)
-    assert details['object_stream_extends_links'] and details['object_stream_current_extends_assessed']
-    assert details['object_stream_current_extends_roots'] == [] and details['object_stream_current_extends_links'] == []
+def test_deleted_compressed_users_leave_the_selected_collection_intact():
+    data, _, first, last, _ = revised(state='no-users')
+    details = dict(inspect(data).details)
+    assert details['object_stream_current_extends_roots'] == []
+    link, = details['object_stream_current_extends_links']
+    assert link['source_object'] == 4 and link['target_object'] == 5
+    active, = [r for r in details['object_stream_extends_revisions'] if r['scope'] == 'current']
+    assert active['source_revision_xref'] == active['target_revision_xref'] == first
+    assert active['primary_xref'] == last and active['ownership_proven']
+    assert not any(m['object_resolved'] for m in details['object_stream_extends_members'] if m['primary_xref'] == last)
 
 
 @pytest.mark.parametrize('hybrid', [False, True])
@@ -133,8 +139,7 @@ def test_current_projection_has_an_exact_shared_quota_for_both_parent_versions(q
             assert observed == baseline
             high = middle
     assert inspect(source, limits=replace(AnatomyLimits(), **{quota: high})).to_dict() == baseline
-    # The decoder receives min(part, remaining total); here the total quota is the binding byte budget.
-    with pytest.raises(ResourceLimitError, match='byte budget' if quota == 'max_total_bytes' else quota):
+    with pytest.raises(ResourceLimitError, match=quota):
         inspect(source, limits=replace(AnatomyLimits(), **{quota: high-1}))
 
 

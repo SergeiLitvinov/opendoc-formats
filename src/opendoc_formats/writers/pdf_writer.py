@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+from contextlib import ExitStack
 from dataclasses import replace
 from pathlib import Path
 from typing import Any, Callable
@@ -14,7 +15,7 @@ from opendoc_model.document_model import Block, DocumentModel, Formula, FormulaF
 
 from opendoc_formats.errors import OperationCancelledError
 from opendoc_formats.fonts.html_embedding import archived_font_stylesheet
-from opendoc_formats.fonts.resource_fonts import ResourceFontResolver, check_resource_font_usages, document_font_resolver
+from opendoc_formats.fonts.resource_fonts import check_resource_font_usages, document_font_resolver
 from opendoc_formats.support.cancellation import cancellation_scope, checkpoint
 from opendoc_formats.writers.color_preflight import preflight_colors
 from opendoc_formats.writers.font_preflight import prepare_fonts
@@ -34,11 +35,11 @@ def write_pdf_model(
         report.add(IssueSeverity.ERROR, 'cancelled', 'PDF export cancelled before preparation')
         return report
     with cancellation_scope(cancelled, 'PDF export', check_on_exit=False, inherit=True):
-        with document_font_resolver(document, report, limits=limits, target='pdf') as resolver:
-            return _write_pdf_model(document, output, report, resolver, limits=limits, cancelled=cancelled)
+        with ExitStack() as stack:
+            return _write_pdf_model(document, output, report, stack, limits=limits, cancelled=cancelled)
 
 
-def _write_pdf_model(document: DocumentModel, output: Path, report: ConversionReport, resolver: ResourceFontResolver, *,
+def _write_pdf_model(document: DocumentModel, output: Path, report: ConversionReport, stack: ExitStack, *,
                      cancelled: Callable[[], bool] | None, limits: DocumentLimits | None) -> ConversionReport:
 
     import pymupdf as fitz
@@ -61,14 +62,74 @@ def _write_pdf_model(document: DocumentModel, output: Path, report: ConversionRe
                     IssueSeverity.LOSS, record.issue.code, "Opaque source feature is not recreated by the PDF layout writer",
                     record.issue.location,
                 )
+    from opendoc_formats.pdf_graphics import text_group_candidate
     from opendoc_formats.writers.pdf_vectors import draw_vectors, prepare_vectors
 
+    guarded = set()
+    if integration:
+        for record in integration.preservation:
+            checkpoint()
+            issue = record.issue
+            if issue.code == 'pdf.vector-graphics-state' and isinstance(issue.measurement, dict):
+                identifier = issue.measurement.get('source_resource_id')
+                if isinstance(identifier, str):
+                    guarded.add(identifier)
+    grouped_text = False
+    for section in document.sections:
+        checkpoint()
+        if text_group_candidate(section.properties.get('pdf_graphics')):
+            grouped_text = True
+            break
+    tagged = integration and ('pdf_structure_digest' in integration.extra or any(
+        item.issue.reason == 'verified-StructTreeRoot' for item in integration.preservation))
+    if tagged or grouped_text or any(
+        r.media_type == 'application/pdf+vector' and r.properties.get('neutral_page_group_only') is True
+        for r in document.resources.values()
+    ):
+        from opendoc_formats.support.io import atomic_write_bytes
+        from opendoc_formats.writers.pdf_neutral import rebuild
+
+        try:
+            data, texts, groups = rebuild(document, integration, limits or DocumentLimits(), _pdf_metadata(document.metadata))
+        except (ArtifactLimitError, OperationCancelledError):
+            raise
+        except (ValueError, KeyError, TypeError, IndexError, AttributeError, RuntimeError, OverflowError):
+            # Keep the ordinary rejection / explicit visual surrogate contract.
+            if tagged:
+                report.add(IssueSeverity.ERROR, 'pdf.catalog', 'Cannot verify PDF structure tree', 'document')
+                return report
+            if grouped_text and not guarded:
+                report.add(IssueSeverity.ERROR, 'pdf-vector-unsupported', 'Unverified PDF text page group', 'document')
+                return report
+        else:
+            try:
+                atomic_write_bytes(output, data, before_replace=checkpoint)
+            except OSError as error:
+                report.add(IssueSeverity.ERROR, 'pdf-write', str(error))
+                return report
+            from opendoc_model import Image
+
+            images = [block.content[0] for section in document.sections for block in section.blocks
+                      if isinstance(block, Paragraph) and isinstance(block.content[0], Image)]
+            count = len(images)
+            commands = sum(len(document.resources[image.resource_id].properties['items']) for image in images)
+            report.metrics.update(pages=len(document.sections), sections=len(document.sections), images=count,
+                                  paragraphs=texts, resources=len(document.resources), tables=0, formulas=0,
+                                  pdf_vectors={'native': count, 'commands': commands},
+                                  pdf_neutral_page_groups=groups)
+            return report
+
     check_cancelled = cancelled or (lambda: False)
-    document, vectors = prepare_vectors(document, report, check_cancelled, mapping)
+    # Only reflow needs system fonts. The fixed path verifies and re-embeds
+    # every bound program itself, including standalone CFF.
+    resolver = stack.enter_context(document_font_resolver(document, report, limits=limits, target='pdf'))
+    document, vectors = prepare_vectors(document, report, check_cancelled, mapping, guarded=guarded)
     if not report.success:
         mapping_publication(report, 'rejected', code='pdf.write-rejected', reason='preparation-failed')
         return report
     prepared = PdfResourceStage(mapping=mapping).execute(document, StageContext(output, check_cancelled))
+    if prepared.report is None or not isinstance(prepared.value, DocumentModel):
+        raise TypeError('Expected PDF resource stage to return a document and report')
     report.issues.extend(prepared.report.issues)
     report.metrics.update(prepared.report.metrics)
     if not report.success:
@@ -141,6 +202,8 @@ def _write_pdf_model(document: DocumentModel, output: Path, report: ConversionRe
                 mapping_publication(report, 'rejected', code='pdf.text-rejected', reason='text-validation-failed')
                 return report
             if page_geometry is not None:
+                if not isinstance(source_page_id, str):
+                    raise ValueError('Missing PDF geometry page identifier')
                 used_geometry_ids.add(source_page_id)
                 if section_pdf.page_count != 1:
                     report.add(IssueSeverity.LOSS, "pdf.page-geometry-pagination",
@@ -165,8 +228,8 @@ def _write_pdf_model(document: DocumentModel, output: Path, report: ConversionRe
                                or (math.isclose(source_width, section.page.width.pt, abs_tol=0.01)
                                    and math.isclose(source_height, section.page.height.pt, abs_tol=0.01))))
                 outline_pages[source_page_id] = target.page_count, outline_origin, stable
-            for identifier, (number, position) in anchor_positions.items():
-                outline_anchors.setdefault(identifier, (target.page_count + number, position))
+            for identifier, (number, anchor_point) in anchor_positions.items():
+                outline_anchors.setdefault(identifier, (target.page_count + number, anchor_point))
             section_vectors = vectors[section_index] if section_index < len(vectors) else []
             if section_vectors and rasters[section_index]:
                 report.add(IssueSeverity.LOSS, "pdf-raster-compositing", "Source raster/vector paint order is not reconstructed",
@@ -517,12 +580,18 @@ def _report_mathml_fallback(blocks: list[Block], report: ConversionReport, locat
                     )
 
 
-def _set_metadata(document: Any, metadata: dict[str, Any]) -> None:
-    current = document.metadata
+def _pdf_metadata(metadata: dict[str, Any]) -> dict[str, str]:
+    current = {}
     for name in ("title", "author", "subject", "keywords", "creator", "producer"):
         value = metadata.get(name)
         if value is not None:
             current[name] = str(value)
+    return current
+
+
+def _set_metadata(document: Any, metadata: dict[str, Any]) -> None:
+    current = document.metadata
+    current.update(_pdf_metadata(metadata))
     current.setdefault("producer", "OpenDoc Formats / PyMuPDF")
     document.set_metadata(current)
 

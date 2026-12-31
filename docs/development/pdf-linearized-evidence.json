@@ -1,0 +1,3587 @@
+{
+  "cases": [
+    {
+      "name": "minimal-linearized",
+      "url": "https://raw.githubusercontent.com/qpdf/qpdf/5ff75f866cd8a23149c78d445920f35d957603f4/qpdf/qtest/qpdf/minimal-linearized.pdf",
+      "sha256": "75b49e60adac5dd53c07e01c20f488e86c81a12f402c3b1d5b2a5d3e1a7ca883",
+      "reference": {
+        "pages": 1,
+        "linearized": true,
+        "check": true,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 1288
+      },
+      "native": {
+        "bytes": 1288,
+        "poppler_optimized": true,
+        "poppler_diagnostics": 0,
+        "base_sha256": "75b49e60adac5dd53c07e01c20f488e86c81a12f402c3b1d5b2a5d3e1a7ca883",
+        "base_bytes": 1288,
+        "updates": 0,
+        "xref": [
+          "table",
+          "table"
+        ],
+        "parts": 1,
+        "decoded_sha256": "47150b8899355662389796608165e17b33f82c829b79e5f1338c09d5d3055345",
+        "pages": 1,
+        "tree": "matched",
+        "status": "partial",
+        "issues": [],
+        "page_issues": {},
+        "groups": 4,
+        "groups_with_errors": 0,
+        "optional": {},
+        "content_ranges": {
+          "whole-page": 1
+        },
+        "resources": {
+          "matched": 1
+        },
+        "fractions": {},
+        "loading_order": {
+          "not-applicable": 1
+        },
+        "resource_issues": {}
+      }
+    },
+    {
+      "name": "c-linearized",
+      "url": "https://raw.githubusercontent.com/qpdf/qpdf/5ff75f866cd8a23149c78d445920f35d957603f4/qpdf/qtest/qpdf/c-linearized.pdf",
+      "sha256": "135cee6bd018c06d40c8c46c4a0230b2799adb90f502e214a347b3855039a24e",
+      "reference": {
+        "pages": 30,
+        "linearized": true,
+        "check": true,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 11325
+      },
+      "native": {
+        "bytes": 11325,
+        "poppler_optimized": true,
+        "poppler_diagnostics": 0,
+        "base_sha256": "135cee6bd018c06d40c8c46c4a0230b2799adb90f502e214a347b3855039a24e",
+        "base_bytes": 11325,
+        "updates": 0,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "f98970db68c2fccb6452266f891a8d918b1c2e4ef5c5b870b4f507daf4b94a40",
+        "pages": 30,
+        "tree": "matched",
+        "status": "partial",
+        "issues": [],
+        "page_issues": {},
+        "groups": 5,
+        "groups_with_errors": 0,
+        "optional": {
+          "O": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "whole-page": 30
+        },
+        "resources": {
+          "matched": 1,
+          "partial": 29
+        },
+        "fractions": {
+          "matched": 29,
+          "unconfirmed": 29
+        },
+        "loading_order": {
+          "not-applicable": 30
+        },
+        "resource_issues": {}
+      }
+    },
+    {
+      "name": "lin-delete-and-reuse",
+      "url": "https://raw.githubusercontent.com/qpdf/qpdf/5ff75f866cd8a23149c78d445920f35d957603f4/qpdf/qtest/qpdf/lin-delete-and-reuse.pdf",
+      "sha256": "3b25f254badba0b073fb5df9918226e4c356a2e6f2c079807fae2529cd73218f",
+      "reference": {
+        "pages": 30,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 12284,
+        "base": {
+          "pages": 30,
+          "linearized": true,
+          "check": true,
+          "warnings": 0,
+          "first_page_shared": false,
+          "first_page_count": false
+        }
+      },
+      "native": {
+        "bytes": 13382,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "a99aa0b3042700fa312558c2af90039fd922e2ffc5c2ac1c1c40e28040034ebb",
+        "base_bytes": 12284,
+        "updates": 2,
+        "xref": [
+          "table",
+          "table"
+        ],
+        "parts": 1,
+        "decoded_sha256": "1e8ab99bd2cc142e75cd49c03e785435cf3f10312f65e3cdded6e5bf46afd975",
+        "pages": 30,
+        "tree": "matched",
+        "status": "partial",
+        "issues": [],
+        "page_issues": {},
+        "groups": 16,
+        "groups_with_errors": 0,
+        "optional": {
+          "O": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "whole-page": 30
+        },
+        "resources": {
+          "matched": 1,
+          "partial": 29
+        },
+        "fractions": {
+          "matched": 29,
+          "unconfirmed": 29
+        },
+        "loading_order": {
+          "not-applicable": 30
+        },
+        "resource_issues": {}
+      }
+    },
+    {
+      "name": "bookmarks",
+      "url": "https://www.w3.org/WAI/WCAG21/working-examples/pdf-bookmarks/bookmarks.pdf",
+      "sha256": "579cce2e241f7cad78e67edc1e0756a2e316cb5916fc44c9f897018a6a355969",
+      "reference": {
+        "pages": 2,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 82925,
+        "base": {
+          "pages": 2,
+          "linearized": true,
+          "check": false,
+          "warnings": 8,
+          "first_page_shared": true,
+          "first_page_count": false
+        }
+      },
+      "native": {
+        "bytes": 106567,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "c8ffc702f5868c698fd2b72f072b17ada756749fdc1bcc98eb070e37d21cfaff",
+        "base_bytes": 82925,
+        "updates": 4,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "c32dca99495862321d24ec0ec6c6fae3968b9eca1d7ea8834ed2dbff7fbf650f",
+        "pages": 2,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references",
+          "optional-O",
+          "optional-C",
+          "optional-I"
+        ],
+        "page_issues": {
+          "content-range": 2
+        },
+        "groups": 10,
+        "groups_with_errors": 1,
+        "optional": {
+          "O": [
+            "mismatch",
+            "unconfirmed"
+          ],
+          "C": [
+            "mismatch",
+            "unconfirmed"
+          ],
+          "I": [
+            "mismatch",
+            "unconfirmed"
+          ]
+        },
+        "content_ranges": {
+          "mismatch": 2
+        },
+        "resources": {
+          "partial": 2
+        },
+        "fractions": {
+          "unconfirmed": 10,
+          "matched": 1,
+          "different": 4
+        },
+        "loading_order": {
+          "unconfirmed": 2
+        },
+        "resource_issues": {
+          "no-appearance": 2
+        }
+      }
+    },
+    {
+      "name": "w3c-tables",
+      "url": "https://www.w3.org/WAI/WCAG21/working-examples/pdf-table/table.pdf",
+      "sha256": "a693998ff2a475d128c11644fbf02374249f08ac134d526a4d9b913d8b5834a5",
+      "reference": {
+        "pages": 1,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 57615,
+        "base": {
+          "pages": 1,
+          "linearized": true,
+          "check": false,
+          "warnings": 4,
+          "first_page_shared": true,
+          "first_page_count": false
+        }
+      },
+      "native": {
+        "bytes": 66887,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "bea5c2dd070b3bb36e22e0994c53dfa1475c5a4c457f85287a3362d9fc6b12e2",
+        "base_bytes": 57615,
+        "updates": 1,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "8eb46351a3d92bf33cf88b1fc05d09ce186d2510bda84d2bcb1a7f66ac1a7d5c",
+        "pages": 1,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references",
+          "optional-O",
+          "optional-C",
+          "optional-I"
+        ],
+        "page_issues": {
+          "content-range": 1
+        },
+        "groups": 18,
+        "groups_with_errors": 0,
+        "optional": {
+          "O": [
+            "mismatch",
+            "unconfirmed"
+          ],
+          "C": [
+            "mismatch",
+            "unconfirmed"
+          ],
+          "I": [
+            "mismatch",
+            "unconfirmed"
+          ]
+        },
+        "content_ranges": {
+          "mismatch": 1
+        },
+        "resources": {
+          "partial": 1
+        },
+        "fractions": {
+          "unconfirmed": 1
+        },
+        "loading_order": {
+          "not-applicable": 1
+        },
+        "resource_issues": {}
+      }
+    },
+    {
+      "name": "fw9",
+      "url": "https://www.irs.gov/pub/irs-pdf/fw9.pdf",
+      "sha256": "2d420cbb4123dcf1fb82595b2359cfbb5d81f00b9df9d359fcc7af361d093f53",
+      "reference": {
+        "pages": 6,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 126744,
+        "base": {
+          "pages": 6,
+          "linearized": true,
+          "check": false,
+          "warnings": 62,
+          "first_page_shared": true,
+          "first_page_count": true,
+          "form": {
+            "fields": 27,
+            "widgets": 23,
+            "untagged": 0,
+            "field_ids": [
+              932,
+              933,
+              934,
+              935,
+              936,
+              937,
+              938,
+              939,
+              940,
+              941,
+              942,
+              943,
+              944,
+              945,
+              946,
+              947,
+              948,
+              949,
+              950,
+              951,
+              952,
+              953,
+              954,
+              955,
+              956,
+              957,
+              958
+            ],
+            "widget_ids": [
+              932,
+              935,
+              936,
+              938,
+              939,
+              941,
+              942,
+              943,
+              944,
+              945,
+              946,
+              947,
+              948,
+              949,
+              950,
+              951,
+              952,
+              953,
+              954,
+              955,
+              956,
+              957,
+              958
+            ],
+            "packets": [
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43
+            ],
+            "fonts": {
+              "/Helv": 60,
+              "/HelveticaLTStd-Bold": 61,
+              "/ZaDb": 59
+            }
+          }
+        }
+      },
+      "native": {
+        "bytes": 140815,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "7664c93ad606f4afb86f0b21c942b7ed960c66ab8b05eb296f76d5c33f05a6aa",
+        "base_bytes": 126744,
+        "updates": 1,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "460869d7c2ca8b7fa4b2044386db522a7db4cc7a2692e16c975bde8adf08fe94",
+        "pages": 6,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references",
+          "optional-V",
+          "optional-C",
+          "optional-I"
+        ],
+        "page_issues": {
+          "object-number-or-xref": 1,
+          "first-page": 1,
+          "content-range": 6
+        },
+        "groups": 44,
+        "groups_with_errors": 25,
+        "optional": {
+          "V": [
+            "mismatch",
+            "unconfirmed"
+          ],
+          "C": [
+            "mismatch",
+            "unconfirmed"
+          ],
+          "I": [
+            "mismatch",
+            "unconfirmed"
+          ]
+        },
+        "content_ranges": {
+          "mismatch": 6
+        },
+        "resources": {
+          "partial": 1,
+          "matched": 5
+        },
+        "fractions": {
+          "unconfirmed": 5,
+          "matched": 5,
+          "different": 16
+        },
+        "loading_order": {
+          "unconfirmed": 6
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1
+        }
+      }
+    },
+    {
+      "name": "f4506t",
+      "url": "https://www.irs.gov/pub/irs-pdf/f4506t.pdf",
+      "sha256": "4de7303eee766f31deb9afbb66aa538e8e04909d31307c494b328e69fbbe634e",
+      "reference": {
+        "pages": 2,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 666065,
+        "base": {
+          "pages": 2,
+          "linearized": true,
+          "check": false,
+          "warnings": 34,
+          "first_page_shared": true,
+          "first_page_count": true,
+          "form": {
+            "fields": 31,
+            "widgets": 29,
+            "untagged": 0,
+            "field_ids": [
+              399,
+              400,
+              401,
+              402,
+              403,
+              404,
+              405,
+              406,
+              407,
+              408,
+              409,
+              410,
+              411,
+              412,
+              413,
+              414,
+              415,
+              416,
+              417,
+              418,
+              419,
+              420,
+              421,
+              422,
+              423,
+              424,
+              425,
+              426,
+              427,
+              428,
+              429
+            ],
+            "widget_ids": [
+              399,
+              402,
+              403,
+              404,
+              405,
+              406,
+              407,
+              408,
+              409,
+              410,
+              411,
+              412,
+              413,
+              414,
+              415,
+              416,
+              417,
+              418,
+              419,
+              420,
+              421,
+              422,
+              423,
+              424,
+              425,
+              426,
+              427,
+              428,
+              429
+            ],
+            "packets": [
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35
+            ],
+            "fonts": {
+              "/ArialMT": 55,
+              "/Helv": 56,
+              "/HelveticaLTStd-Bold": 57,
+              "/ZaDb": 52
+            }
+          }
+        }
+      },
+      "native": {
+        "bytes": 680124,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "ab2ffcb8feabd073efea6eccfb36edc70c804e5738ebfbf9e8e72abcd15d5bb3",
+        "base_bytes": 666065,
+        "updates": 1,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "6d8e80a1902b1890f3f0d6776704437569926761247a5c51610afdef7af971f6",
+        "pages": 2,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references",
+          "catalog-V"
+        ],
+        "page_issues": {
+          "object-number-or-xref": 1,
+          "first-page": 1,
+          "content-range": 2
+        },
+        "groups": 38,
+        "groups_with_errors": 0,
+        "optional": {
+          "V": [
+            "matched",
+            "mismatch"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "mismatch": 2
+        },
+        "resources": {
+          "partial": 1,
+          "matched": 1
+        },
+        "fractions": {
+          "unconfirmed": 6,
+          "matched": 2,
+          "different": 5
+        },
+        "loading_order": {
+          "unconfirmed": 2
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1
+        },
+        "form": {
+          "fields": 31,
+          "widgets": 29,
+          "V": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
+          ],
+          "C": [
+            38,
+            39,
+            40,
+            41,
+            42
+          ],
+          "missing_groups": [
+            37
+          ]
+        }
+      }
+    },
+    {
+      "name": "i941",
+      "url": "https://www.irs.gov/pub/irs-pdf/i941.pdf",
+      "sha256": "f4a13d6cab661428e1109f83df14400f80e33accd984b4fde47feb5f68068e77",
+      "reference": {
+        "pages": 17,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 279623,
+        "base": {
+          "pages": 17,
+          "linearized": true,
+          "check": false,
+          "warnings": 20,
+          "first_page_shared": true,
+          "first_page_count": false
+        }
+      },
+      "native": {
+        "bytes": 284629,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "9ec9a7a517d8c3b5b1d4cb1d6f3c3609eb9600ea3ed40c26c955205c90c6b0ab",
+        "base_bytes": 279623,
+        "updates": 1,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "e4471c3039b84ae24fc34eb31347afed8bfdef7d5714724f557a821d188e1e9b",
+        "pages": 17,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-boundaries": 1,
+          "content-range": 16
+        },
+        "groups": 25,
+        "groups_with_errors": 1,
+        "optional": {
+          "O": [
+            "matched",
+            "matched"
+          ],
+          "E": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "covered": 1,
+          "mismatch": 16
+        },
+        "resources": {
+          "partial": 17
+        },
+        "fractions": {
+          "unconfirmed": 133,
+          "matched": 16,
+          "different": 53
+        },
+        "loading_order": {
+          "unconfirmed": 17
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1,
+          "no-appearance": 14
+        }
+      }
+    },
+    {
+      "name": "i1120",
+      "url": "https://www.irs.gov/pub/irs-pdf/i1120.pdf",
+      "sha256": "49476a6f69a38a0fdb96fea1d66ddc936404e9b2eebb249da8e20830b0743358",
+      "reference": {
+        "pages": 34,
+        "linearized": true,
+        "check": false,
+        "warnings": 41,
+        "first_page_shared": true,
+        "first_page_count": true,
+        "base_bytes": 513320
+      },
+      "native": {
+        "bytes": 513320,
+        "poppler_optimized": true,
+        "poppler_diagnostics": 0,
+        "base_sha256": "49476a6f69a38a0fdb96fea1d66ddc936404e9b2eebb249da8e20830b0743358",
+        "base_bytes": 513320,
+        "updates": 0,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "6a93c70317da4d2c4e0ac67336f21d8a067055c12bbb2d8640f2accd9e8848b2",
+        "pages": 34,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-boundaries": 1,
+          "content-range": 33
+        },
+        "groups": 29,
+        "groups_with_errors": 1,
+        "optional": {
+          "O": [
+            "matched",
+            "matched"
+          ],
+          "E": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "B": [
+            "matched",
+            null
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "covered": 1,
+          "mismatch": 33
+        },
+        "resources": {
+          "partial": 34
+        },
+        "fractions": {
+          "unconfirmed": 253,
+          "matched": 33,
+          "different": 108
+        },
+        "loading_order": {
+          "unconfirmed": 34
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1,
+          "no-appearance": 22
+        }
+      }
+    },
+    {
+      "name": "i1041",
+      "url": "https://www.irs.gov/pub/irs-pdf/i1041.pdf",
+      "sha256": "46b0412208e267bc26c3fd1542983a9a376c2685279286f5e285773b3196ffbb",
+      "reference": {
+        "pages": 55,
+        "linearized": true,
+        "check": false,
+        "warnings": 62,
+        "first_page_shared": true,
+        "first_page_count": true,
+        "base_bytes": 661748
+      },
+      "native": {
+        "bytes": 661748,
+        "poppler_optimized": true,
+        "poppler_diagnostics": 0,
+        "base_sha256": "46b0412208e267bc26c3fd1542983a9a376c2685279286f5e285773b3196ffbb",
+        "base_bytes": 661748,
+        "updates": 0,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "b3fba69f5d22802dcffaf1f4be7879c02c384f0394e84ca3c278269aff30d031",
+        "pages": 55,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-boundaries": 1,
+          "content-range": 54
+        },
+        "groups": 34,
+        "groups_with_errors": 1,
+        "optional": {
+          "O": [
+            "matched",
+            "matched"
+          ],
+          "E": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "B": [
+            "matched",
+            null
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "covered": 1,
+          "mismatch": 54
+        },
+        "resources": {
+          "partial": 55
+        },
+        "fractions": {
+          "unconfirmed": 394,
+          "matched": 55,
+          "different": 202
+        },
+        "loading_order": {
+          "unconfirmed": 55
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1,
+          "no-appearance": 20
+        }
+      }
+    },
+    {
+      "name": "i1065",
+      "url": "https://www.irs.gov/pub/irs-pdf/i1065.pdf",
+      "sha256": "f4a35a24c7abac486908d3610754397a66b2130f0eb425dda897d78a9d91b786",
+      "reference": {
+        "pages": 70,
+        "linearized": true,
+        "check": false,
+        "warnings": 76,
+        "first_page_shared": true,
+        "first_page_count": true,
+        "base_bytes": 820966
+      },
+      "native": {
+        "bytes": 820966,
+        "poppler_optimized": true,
+        "poppler_diagnostics": 0,
+        "base_sha256": "f4a35a24c7abac486908d3610754397a66b2130f0eb425dda897d78a9d91b786",
+        "base_bytes": 820966,
+        "updates": 0,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "4c4891e237ee8deb0868173e9757c15ea55d4cda6a439a6620b2c56aae02bc5f",
+        "pages": 70,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-boundaries": 1,
+          "content-range": 69
+        },
+        "groups": 31,
+        "groups_with_errors": 1,
+        "optional": {
+          "O": [
+            "matched",
+            "matched"
+          ],
+          "E": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "B": [
+            "matched",
+            null
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "covered": 1,
+          "mismatch": 69
+        },
+        "resources": {
+          "partial": 70
+        },
+        "fractions": {
+          "unconfirmed": 554,
+          "matched": 69,
+          "different": 250
+        },
+        "loading_order": {
+          "unconfirmed": 70
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1,
+          "no-appearance": 47
+        }
+      }
+    },
+    {
+      "name": "p501",
+      "url": "https://www.irs.gov/pub/irs-pdf/p501.pdf",
+      "sha256": "288b62a4917f3bc3df0bade7a22c23a8ae648ba9eb5086df5b8b50e881148ff6",
+      "reference": {
+        "pages": 31,
+        "linearized": true,
+        "check": false,
+        "warnings": 38,
+        "first_page_shared": true,
+        "first_page_count": false,
+        "base_bytes": 1553735
+      },
+      "native": {
+        "bytes": 1553735,
+        "poppler_optimized": true,
+        "poppler_diagnostics": 0,
+        "base_sha256": "288b62a4917f3bc3df0bade7a22c23a8ae648ba9eb5086df5b8b50e881148ff6",
+        "base_bytes": 1553735,
+        "updates": 0,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "5533603caa07532c113d8acfca27ea9202dfa67cc46f42ab02ad4508aedd4d67",
+        "pages": 31,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-boundaries": 1,
+          "content-range": 30
+        },
+        "groups": 42,
+        "groups_with_errors": 1,
+        "optional": {
+          "O": [
+            "matched",
+            "matched"
+          ],
+          "E": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "B": [
+            "matched",
+            null
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "covered": 1,
+          "mismatch": 30
+        },
+        "resources": {
+          "partial": 31
+        },
+        "fractions": {
+          "unconfirmed": 260,
+          "matched": 37,
+          "different": 185
+        },
+        "loading_order": {
+          "unconfirmed": 31
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1,
+          "no-appearance": 28
+        }
+      }
+    },
+    {
+      "name": "f8275",
+      "url": "https://www.irs.gov/pub/irs-pdf/f8275.pdf",
+      "sha256": "9b4b82e3d0dd4eceac81eec700573481be91cfafc4d7f7e9796fd4dcec5fa164",
+      "reference": {
+        "pages": 2,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 60357,
+        "base": {
+          "pages": 2,
+          "linearized": true,
+          "check": false,
+          "warnings": 32,
+          "first_page_shared": true,
+          "first_page_count": true,
+          "form": {
+            "fields": 111,
+            "widgets": 95,
+            "untagged": 0,
+            "field_ids": [
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              176,
+              177,
+              178,
+              179,
+              180,
+              181,
+              182,
+              183,
+              184,
+              185,
+              186,
+              187,
+              188,
+              189,
+              190,
+              191,
+              192,
+              193,
+              194,
+              195,
+              196,
+              197,
+              198,
+              199,
+              200,
+              201,
+              202,
+              203,
+              204,
+              205,
+              206,
+              207,
+              208,
+              209,
+              210,
+              211,
+              212,
+              213,
+              214,
+              215,
+              216,
+              217,
+              218,
+              219,
+              220,
+              221,
+              222,
+              223,
+              224,
+              225,
+              226,
+              227,
+              228,
+              229,
+              230,
+              231,
+              232,
+              233,
+              234,
+              235,
+              236,
+              237,
+              238,
+              239,
+              240,
+              241,
+              242,
+              243,
+              244,
+              245,
+              246,
+              247,
+              248,
+              249
+            ],
+            "widget_ids": [
+              139,
+              143,
+              144,
+              145,
+              146,
+              147,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171,
+              172,
+              173,
+              174,
+              175,
+              182,
+              183,
+              185,
+              186,
+              187,
+              188,
+              189,
+              190,
+              192,
+              193,
+              194,
+              195,
+              196,
+              197,
+              199,
+              200,
+              201,
+              202,
+              203,
+              204,
+              206,
+              207,
+              208,
+              209,
+              210,
+              211,
+              213,
+              214,
+              215,
+              216,
+              217,
+              218,
+              220,
+              221,
+              222,
+              223,
+              224,
+              225,
+              226,
+              227,
+              228,
+              229,
+              230,
+              231,
+              232,
+              233,
+              234,
+              235,
+              236,
+              237,
+              238,
+              239,
+              240,
+              241,
+              242,
+              243,
+              244,
+              245,
+              246,
+              247,
+              248,
+              249
+            ],
+            "packets": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "fonts": {
+              "/Helv": 27,
+              "/HelveticaLTStd-Bold": 28
+            }
+          }
+        }
+      },
+      "native": {
+        "bytes": 74414,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "daa28610a92e36e6f98e503c4b51a252698fcb0e32335a10a682101cd29834d2",
+        "base_bytes": 60357,
+        "updates": 1,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "49466f20f4610c80e9fd5271783f404c0a014da8283638ed63a01190bdbaa8a3",
+        "pages": 2,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-number-or-xref": 1,
+          "first-page": 1,
+          "content-range": 2
+        },
+        "groups": 19,
+        "groups_with_errors": 0,
+        "optional": {
+          "V": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "mismatch": 2
+        },
+        "resources": {
+          "partial": 2
+        },
+        "fractions": {
+          "unconfirmed": 4,
+          "matched": 1,
+          "different": 3
+        },
+        "loading_order": {
+          "unconfirmed": 2
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1,
+          "no-appearance": 1
+        },
+        "form": {
+          "fields": 111,
+          "widgets": 95,
+          "V": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "C": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "missing_groups": []
+        }
+      }
+    },
+    {
+      "name": "f8995",
+      "url": "https://www.irs.gov/pub/irs-pdf/f8995.pdf",
+      "sha256": "55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde",
+      "reference": {
+        "pages": 1,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 58222,
+        "base": {
+          "pages": 1,
+          "linearized": true,
+          "check": false,
+          "warnings": 27,
+          "first_page_shared": true,
+          "first_page_count": true,
+          "form": {
+            "fields": 43,
+            "widgets": 33,
+            "untagged": 0,
+            "field_ids": [
+              296,
+              297,
+              298,
+              299,
+              300,
+              301,
+              302,
+              303,
+              304,
+              305,
+              306,
+              307,
+              308,
+              309,
+              310,
+              311,
+              312,
+              313,
+              314,
+              315,
+              316,
+              317,
+              318,
+              319,
+              320,
+              321,
+              322,
+              323,
+              324,
+              325,
+              326,
+              327,
+              328,
+              329,
+              330,
+              331,
+              332,
+              333,
+              334,
+              335,
+              336,
+              337,
+              338
+            ],
+            "widget_ids": [
+              296,
+              299,
+              300,
+              303,
+              304,
+              305,
+              307,
+              308,
+              309,
+              310,
+              311,
+              312,
+              313,
+              314,
+              315,
+              316,
+              317,
+              318,
+              324,
+              325,
+              326,
+              327,
+              328,
+              329,
+              330,
+              331,
+              332,
+              333,
+              334,
+              335,
+              336,
+              337,
+              338
+            ],
+            "packets": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "fonts": {
+              "/Helv": 21,
+              "/HelveticaLTStd-Bold": 22
+            }
+          }
+        }
+      },
+      "native": {
+        "bytes": 72273,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "f8853c81b73daa950fe2c66ef9af69294917b184e79ef339c99a3f3764a8f131",
+        "base_bytes": 58222,
+        "updates": 1,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "905a23225a97eff7ffcc32947dbabfda032ba79f130a146be4cbb99362dc9eae",
+        "pages": 1,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-number-or-xref": 1,
+          "first-page": 1,
+          "content-range": 1
+        },
+        "groups": 21,
+        "groups_with_errors": 0,
+        "optional": {
+          "V": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "mismatch": 1
+        },
+        "resources": {
+          "partial": 1
+        },
+        "fractions": {
+          "unconfirmed": 1
+        },
+        "loading_order": {
+          "not-applicable": 1
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1
+        },
+        "form": {
+          "fields": 43,
+          "widgets": 33,
+          "V": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "C": [
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "missing_groups": []
+        }
+      }
+    },
+    {
+      "name": "f2848",
+      "url": "https://www.irs.gov/pub/irs-pdf/f2848.pdf",
+      "sha256": "14377021f95856c453d903aae6a178d8371b3a96e65c28418862394d9f8c2d8e",
+      "shared_form": true,
+      "reference": {
+        "pages": 2,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 119217,
+        "base": {
+          "pages": 2,
+          "linearized": true,
+          "check": false,
+          "warnings": 47,
+          "first_page_shared": true,
+          "first_page_count": true,
+          "shared_form": {
+            "first": 544,
+            "width": 7,
+            "ids": [
+              87,
+              84,
+              65,
+              85,
+              86,
+              62,
+              63,
+              64,
+              59,
+              60,
+              61,
+              56,
+              57,
+              58,
+              53,
+              54,
+              55,
+              50,
+              51,
+              52,
+              47,
+              48,
+              49,
+              44,
+              45,
+              46,
+              41,
+              42,
+              43,
+              38,
+              39,
+              40,
+              35,
+              36,
+              37,
+              32,
+              33,
+              34,
+              29,
+              30,
+              31,
+              26,
+              27,
+              28,
+              23,
+              24,
+              25,
+              20,
+              21,
+              22,
+              17,
+              18,
+              19,
+              14,
+              15,
+              16,
+              11,
+              12,
+              13,
+              8,
+              9,
+              10,
+              5,
+              6,
+              7,
+              4
+            ],
+            "objects": [
+              7,
+              4,
+              609,
+              5,
+              6,
+              606,
+              607,
+              608,
+              603,
+              604,
+              605,
+              600,
+              601,
+              602,
+              597,
+              598,
+              599,
+              594,
+              595,
+              596,
+              591,
+              592,
+              593,
+              588,
+              589,
+              590,
+              585,
+              586,
+              587,
+              582,
+              583,
+              584,
+              579,
+              580,
+              581,
+              576,
+              577,
+              578,
+              573,
+              574,
+              575,
+              570,
+              571,
+              572,
+              567,
+              568,
+              569,
+              564,
+              565,
+              566,
+              561,
+              562,
+              563,
+              558,
+              559,
+              560,
+              555,
+              556,
+              557,
+              552,
+              553,
+              554,
+              549,
+              550,
+              551,
+              548
+            ],
+            "offsets": [
+              53646,
+              52945,
+              18128,
+              53243,
+              53454,
+              17421,
+              17721,
+              17934,
+              16714,
+              17014,
+              17227,
+              16007,
+              16307,
+              16520,
+              15300,
+              15600,
+              15813,
+              14593,
+              14893,
+              15106,
+              13886,
+              14186,
+              14399,
+              13179,
+              13479,
+              13692,
+              12472,
+              12772,
+              12985,
+              11765,
+              12065,
+              12278,
+              11058,
+              11358,
+              11571,
+              10351,
+              10651,
+              10864,
+              9644,
+              9944,
+              10157,
+              8937,
+              9237,
+              9450,
+              8230,
+              8530,
+              8743,
+              7523,
+              7823,
+              8036,
+              6816,
+              7116,
+              7329,
+              6109,
+              6409,
+              6622,
+              5402,
+              5702,
+              5915,
+              4695,
+              4995,
+              5208,
+              3988,
+              4288,
+              4501,
+              3495
+            ]
+          }
+        }
+      },
+      "native": {
+        "bytes": 142587,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "99107b81f538280ba3b1dc513991585ae6e447b7fb5f1c2eea0a3dc8fd4f757d",
+        "base_bytes": 119217,
+        "updates": 2,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "9c04a777bc121a7bf786d6dbdb1fa62d556eabdc616f4005205c740fd8bd3546",
+        "pages": 2,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-number-or-xref": 1,
+          "first-page": 1,
+          "content-range": 2
+        },
+        "groups": 88,
+        "groups_with_errors": 0,
+        "optional": {
+          "V": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "mismatch": 2
+        },
+        "resources": {
+          "partial": 2
+        },
+        "fractions": {
+          "unconfirmed": 73,
+          "matched": 1,
+          "non-content": 1,
+          "different": 4
+        },
+        "loading_order": {
+          "unconfirmed": 2
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1,
+          "no-appearance": 1,
+          "unresolved-appearance": 1
+        },
+        "verified_form_groups": 66
+      }
+    },
+    {
+      "name": "f3911",
+      "url": "https://www.irs.gov/pub/irs-pdf/f3911.pdf",
+      "sha256": "3e9827b8d841c3e2ddaee2ce7aecb1cbc6c36f3ccae74d81d5ef6581e5b88539",
+      "shared_form": true,
+      "reference": {
+        "pages": 2,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 49938,
+        "base": {
+          "pages": 2,
+          "linearized": true,
+          "check": false,
+          "warnings": 23,
+          "first_page_shared": true,
+          "first_page_count": true,
+          "shared_form": {
+            "first": 296,
+            "width": 6,
+            "ids": [
+              46,
+              43,
+              44,
+              45,
+              40,
+              41,
+              42,
+              37,
+              38,
+              39,
+              34,
+              35,
+              36,
+              31,
+              32,
+              33,
+              28,
+              29,
+              30,
+              25,
+              26,
+              27,
+              22,
+              23,
+              24,
+              19,
+              20,
+              21,
+              16,
+              17,
+              18,
+              13,
+              14,
+              15,
+              10,
+              11,
+              12,
+              7,
+              8,
+              9,
+              4,
+              5,
+              6
+            ],
+            "objects": [
+              342,
+              339,
+              340,
+              341,
+              336,
+              337,
+              338,
+              333,
+              334,
+              335,
+              330,
+              331,
+              332,
+              327,
+              328,
+              329,
+              324,
+              325,
+              326,
+              321,
+              322,
+              323,
+              318,
+              319,
+              320,
+              315,
+              316,
+              317,
+              312,
+              313,
+              314,
+              309,
+              310,
+              311,
+              306,
+              307,
+              308,
+              303,
+              304,
+              305,
+              300,
+              301,
+              302
+            ],
+            "offsets": [
+              12934,
+              12222,
+              12519,
+              12736,
+              11510,
+              11807,
+              12024,
+              10798,
+              11095,
+              11312,
+              10086,
+              10383,
+              10600,
+              9374,
+              9671,
+              9888,
+              8662,
+              8959,
+              9176,
+              7950,
+              8247,
+              8464,
+              7238,
+              7535,
+              7752,
+              6526,
+              6823,
+              7040,
+              5814,
+              6111,
+              6328,
+              5102,
+              5399,
+              5616,
+              4390,
+              4687,
+              4904,
+              3678,
+              3975,
+              4192,
+              2966,
+              3263,
+              3480
+            ]
+          }
+        }
+      },
+      "native": {
+        "bytes": 61359,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "0b8cc37c1a4cf6cb4ef8e8e3fa99781e05b73daec8e885d0626df06c8a18b89c",
+        "base_bytes": 49938,
+        "updates": 1,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "2204ccdbf0d49baee86f2f4f6252d9a4b4d0513b19521080517cfc6e1caffe48",
+        "pages": 2,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-number-or-xref": 1,
+          "first-page": 1,
+          "content-range": 2
+        },
+        "groups": 55,
+        "groups_with_errors": 0,
+        "optional": {
+          "V": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "mismatch": 2
+        },
+        "resources": {
+          "partial": 1,
+          "matched": 1
+        },
+        "fractions": {
+          "unconfirmed": 43,
+          "matched": 1
+        },
+        "loading_order": {
+          "unconfirmed": 1,
+          "not-applicable": 1
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1
+        },
+        "verified_form_groups": 43
+      }
+    },
+    {
+      "name": "f4506c",
+      "url": "https://www.irs.gov/pub/irs-pdf/f4506c.pdf",
+      "sha256": "5a5dfb4d1fd69341cc638955626956a9413c003a4b86d8b0bddb0dc7997fd2e1",
+      "shared_form": true,
+      "reference": {
+        "pages": 2,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 234369,
+        "base": {
+          "pages": 2,
+          "linearized": true,
+          "check": false,
+          "warnings": 25,
+          "first_page_shared": true,
+          "first_page_count": true,
+          "shared_form": {
+            "first": 620,
+            "width": 6,
+            "ids": [
+              37,
+              34,
+              35,
+              36,
+              31,
+              32,
+              33,
+              28,
+              29,
+              30,
+              25,
+              26,
+              27,
+              22,
+              23,
+              24,
+              19,
+              20,
+              21,
+              16,
+              17,
+              18,
+              13,
+              14,
+              15,
+              10,
+              11,
+              12,
+              7,
+              8,
+              9,
+              4,
+              5,
+              6,
+              46
+            ],
+            "objects": [
+              657,
+              654,
+              655,
+              656,
+              651,
+              652,
+              653,
+              648,
+              649,
+              650,
+              645,
+              646,
+              647,
+              642,
+              643,
+              644,
+              639,
+              640,
+              641,
+              636,
+              637,
+              638,
+              633,
+              634,
+              635,
+              630,
+              631,
+              632,
+              627,
+              628,
+              629,
+              624,
+              625,
+              626,
+              7
+            ],
+            "offsets": [
+              10825,
+              10116,
+              10361,
+              10627,
+              9407,
+              9652,
+              9918,
+              8698,
+              8943,
+              9209,
+              7989,
+              8234,
+              8500,
+              7280,
+              7525,
+              7791,
+              6571,
+              6816,
+              7082,
+              5862,
+              6107,
+              6373,
+              5153,
+              5398,
+              5664,
+              4444,
+              4689,
+              4955,
+              3735,
+              3980,
+              4246,
+              3026,
+              3271,
+              3537,
+              31876
+            ]
+          }
+        }
+      },
+      "native": {
+        "bytes": 245825,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "abcc7dde5a2b1ddb98caf6cceb479397eaf773b3686d47db09ab21fef5326c04",
+        "base_bytes": 234369,
+        "updates": 1,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "83f71d57b9be0704cc8b8dbe49d5028453dd3296268ba9c93c48f799bfe1320d",
+        "pages": 2,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-number-or-xref": 1,
+          "first-page": 1,
+          "content-range": 2
+        },
+        "groups": 47,
+        "groups_with_errors": 0,
+        "optional": {
+          "V": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "mismatch": 2
+        },
+        "resources": {
+          "partial": 1,
+          "matched": 1
+        },
+        "fractions": {
+          "unconfirmed": 34,
+          "matched": 2
+        },
+        "loading_order": {
+          "unconfirmed": 1,
+          "not-applicable": 1
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1
+        },
+        "verified_form_groups": 35
+      }
+    },
+    {
+      "name": "f4506f",
+      "url": "https://www.irs.gov/pub/irs-pdf/f4506f.pdf",
+      "sha256": "d89c68c96185dc3739925a5e571094c0d80fef8cce901c4970b070bd392fef5f",
+      "shared_form": true,
+      "reference": {
+        "pages": 2,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 43239,
+        "base": {
+          "pages": 2,
+          "linearized": true,
+          "check": false,
+          "warnings": 23,
+          "first_page_shared": true,
+          "first_page_count": true,
+          "shared_form": {
+            "first": 289,
+            "width": 5,
+            "ids": [
+              16,
+              13,
+              14,
+              15,
+              10,
+              11,
+              12,
+              7,
+              8,
+              9,
+              4,
+              5,
+              6
+            ],
+            "objects": [
+              305,
+              302,
+              303,
+              304,
+              299,
+              300,
+              301,
+              296,
+              297,
+              298,
+              293,
+              294,
+              295
+            ],
+            "offsets": [
+              5616,
+              4904,
+              5201,
+              5418,
+              4192,
+              4489,
+              4706,
+              3480,
+              3777,
+              3994,
+              2768,
+              3065,
+              3282
+            ]
+          }
+        }
+      },
+      "native": {
+        "bytes": 55119,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "d5ee20dc001593545922d63e3aa8395497f4a744dee58f1102234d407f60bcf1",
+        "base_bytes": 43239,
+        "updates": 1,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "5cc3895556b205f2e206a0cf7a731a388af489dd0a875ee8872b3a2e28769c22",
+        "pages": 2,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-number-or-xref": 1,
+          "first-page": 1,
+          "content-range": 2
+        },
+        "groups": 25,
+        "groups_with_errors": 0,
+        "optional": {
+          "V": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "mismatch": 2
+        },
+        "resources": {
+          "partial": 1,
+          "matched": 1
+        },
+        "fractions": {
+          "unconfirmed": 13,
+          "matched": 1
+        },
+        "loading_order": {
+          "unconfirmed": 1,
+          "not-applicable": 1
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1
+        },
+        "verified_form_groups": 13
+      }
+    },
+    {
+      "name": "f4852",
+      "url": "https://www.irs.gov/pub/irs-pdf/f4852.pdf",
+      "sha256": "810e5e4df3022cf5421094b1d19dcf47eee020c751c47585b72d3249309cd066",
+      "shared_form": true,
+      "reference": {
+        "pages": 2,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 69940,
+        "base": {
+          "pages": 2,
+          "linearized": true,
+          "check": false,
+          "warnings": 38,
+          "first_page_shared": true,
+          "first_page_count": true,
+          "shared_form": {
+            "first": 361,
+            "width": 5,
+            "ids": [
+              16,
+              13,
+              14,
+              15,
+              10,
+              11,
+              12,
+              7,
+              8,
+              9,
+              4,
+              5,
+              6
+            ],
+            "objects": [
+              377,
+              374,
+              375,
+              376,
+              371,
+              372,
+              373,
+              368,
+              369,
+              370,
+              365,
+              366,
+              367
+            ],
+            "offsets": [
+              5679,
+              4972,
+              5272,
+              5485,
+              4265,
+              4565,
+              4778,
+              3558,
+              3858,
+              4071,
+              2851,
+              3151,
+              3364
+            ]
+          }
+        }
+      },
+      "native": {
+        "bytes": 81366,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "09698954b1f9d16e705a87672febc2888e4d1a71dda881e2835ae5af1d8b4e62",
+        "base_bytes": 69940,
+        "updates": 1,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "6835864a01dbb47826583c8a0bb7d147a29287758fb8691bf222aa5ca4580914",
+        "pages": 2,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-number-or-xref": 1,
+          "first-page": 1,
+          "content-range": 2
+        },
+        "groups": 34,
+        "groups_with_errors": 0,
+        "optional": {
+          "V": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "mismatch": 2
+        },
+        "resources": {
+          "partial": 1,
+          "matched": 1
+        },
+        "fractions": {
+          "unconfirmed": 16,
+          "matched": 1,
+          "different": 3
+        },
+        "loading_order": {
+          "unconfirmed": 2
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1
+        },
+        "verified_form_groups": 13
+      }
+    },
+    {
+      "name": "f8288a",
+      "url": "https://www.irs.gov/pub/irs-pdf/f8288a.pdf",
+      "sha256": "63e6703e522d6ff9986109df8dd1348e9341786bf52057243c1dc7dcfb26eace",
+      "shared_form": true,
+      "reference": {
+        "pages": 5,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 84907,
+        "base": {
+          "pages": 5,
+          "linearized": true,
+          "check": false,
+          "warnings": 84,
+          "first_page_shared": true,
+          "first_page_count": true,
+          "shared_form": {
+            "first": 675,
+            "width": 7,
+            "ids": [
+              69,
+              53,
+              22,
+              52,
+              51,
+              56,
+              55,
+              54,
+              59,
+              58,
+              57,
+              62,
+              61,
+              60,
+              65,
+              64,
+              63,
+              68,
+              67,
+              66,
+              35,
+              34,
+              33,
+              38,
+              37,
+              36,
+              41,
+              40,
+              39,
+              44,
+              43,
+              42,
+              47,
+              46,
+              45,
+              50,
+              49,
+              48,
+              19,
+              20,
+              21,
+              16,
+              17,
+              18,
+              13,
+              14,
+              15,
+              10,
+              11,
+              12,
+              7,
+              8,
+              9,
+              4,
+              5,
+              6
+            ],
+            "objects": [
+              49,
+              33,
+              697,
+              32,
+              31,
+              36,
+              35,
+              34,
+              39,
+              38,
+              37,
+              42,
+              41,
+              40,
+              45,
+              44,
+              43,
+              48,
+              47,
+              46,
+              15,
+              14,
+              13,
+              18,
+              17,
+              16,
+              21,
+              20,
+              19,
+              24,
+              23,
+              22,
+              27,
+              26,
+              25,
+              30,
+              29,
+              28,
+              694,
+              695,
+              696,
+              691,
+              692,
+              693,
+              688,
+              689,
+              690,
+              685,
+              686,
+              687,
+              682,
+              683,
+              684,
+              679,
+              680,
+              681
+            ],
+            "offsets": [
+              42506,
+              38687,
+              7218,
+              38475,
+              38282,
+              39391,
+              39179,
+              38986,
+              40095,
+              39883,
+              39690,
+              40799,
+              40587,
+              40394,
+              41503,
+              41291,
+              41098,
+              42207,
+              41995,
+              41802,
+              34463,
+              34251,
+              34058,
+              35167,
+              34955,
+              34762,
+              35871,
+              35659,
+              35466,
+              36575,
+              36363,
+              36170,
+              37279,
+              37067,
+              36874,
+              37983,
+              37771,
+              37578,
+              6511,
+              6811,
+              7024,
+              5804,
+              6104,
+              6317,
+              5097,
+              5397,
+              5610,
+              4390,
+              4690,
+              4903,
+              3683,
+              3983,
+              4196,
+              2976,
+              3276,
+              3489
+            ]
+          }
+        }
+      },
+      "native": {
+        "bytes": 98949,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "03f90e55edf751aad151606485e27e7e51f74d6a25df5ed1d136c0022517ae1d",
+        "base_bytes": 84907,
+        "updates": 1,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "b43595cad87a68b27f8c5ddd483385847309ba656db502c3b9b6ffb096ed58d5",
+        "pages": 5,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-number-or-xref": 1,
+          "first-page": 1,
+          "content-range": 5
+        },
+        "groups": 70,
+        "groups_with_errors": 0,
+        "optional": {
+          "V": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "mismatch": 5
+        },
+        "resources": {
+          "partial": 3,
+          "matched": 2
+        },
+        "fractions": {
+          "unconfirmed": 47,
+          "matched": 5,
+          "non-content": 12,
+          "different": 8
+        },
+        "loading_order": {
+          "unconfirmed": 5
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1,
+          "no-appearance": 2,
+          "unresolved-appearance": 2
+        },
+        "verified_form_groups": 56
+      }
+    },
+    {
+      "name": "f8821",
+      "url": "https://www.irs.gov/pub/irs-pdf/f8821.pdf",
+      "sha256": "8c9561c2059c30866d8e80e8db85e3847d68e6fa74cebf4062d6dadca372799c",
+      "shared_form": true,
+      "reference": {
+        "pages": 1,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 60856,
+        "base": {
+          "pages": 1,
+          "linearized": true,
+          "check": false,
+          "warnings": 1,
+          "first_page_shared": false,
+          "first_page_count": false,
+          "shared_form": {
+            "first": 236,
+            "width": 6,
+            "ids": [
+              40,
+              37,
+              38,
+              39,
+              34,
+              35,
+              36,
+              31,
+              32,
+              33,
+              28,
+              29,
+              30,
+              25,
+              26,
+              27,
+              22,
+              23,
+              24,
+              19,
+              20,
+              21,
+              16,
+              17,
+              18,
+              13,
+              14,
+              15,
+              10,
+              11,
+              12,
+              7,
+              8,
+              9,
+              4,
+              5,
+              6
+            ],
+            "objects": [
+              276,
+              273,
+              274,
+              275,
+              270,
+              271,
+              272,
+              267,
+              268,
+              269,
+              264,
+              265,
+              266,
+              261,
+              262,
+              263,
+              258,
+              259,
+              260,
+              255,
+              256,
+              257,
+              252,
+              253,
+              254,
+              249,
+              250,
+              251,
+              246,
+              247,
+              248,
+              243,
+              244,
+              245,
+              240,
+              241,
+              242
+            ],
+            "offsets": [
+              11464,
+              10757,
+              11057,
+              11270,
+              10050,
+              10350,
+              10563,
+              9343,
+              9643,
+              9856,
+              8636,
+              8936,
+              9149,
+              7929,
+              8229,
+              8442,
+              7222,
+              7522,
+              7735,
+              6515,
+              6815,
+              7028,
+              5808,
+              6108,
+              6321,
+              5101,
+              5401,
+              5614,
+              4394,
+              4694,
+              4907,
+              3687,
+              3987,
+              4200,
+              2980,
+              3280,
+              3493
+            ],
+            "page_excess": {
+              "declared": 37,
+              "bits": 0,
+              "capacity": 1,
+              "count_offset": 36,
+              "count_bits": 6,
+              "encoded": "94"
+            }
+          },
+          "first_page_excess": true
+        }
+      },
+      "native": {
+        "bytes": 72281,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "4f956f09a755641e2fc647fe1db9baf39dfdb637575ada398ff5dc9fecd4c564",
+        "base_bytes": 60856,
+        "updates": 1,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "62a9b17e88682548afe8bf961ca99f1e5b60cb48d628ad44b41d3bad2040614d",
+        "pages": 1,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-number-or-xref": 1,
+          "first-page": 1,
+          "shared-id-capacity": 1,
+          "content-range": 1
+        },
+        "groups": 58,
+        "groups_with_errors": 0,
+        "optional": {
+          "V": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "mismatch": 1
+        },
+        "resources": {
+          "partial": 1
+        },
+        "fractions": {},
+        "loading_order": {
+          "unconfirmed": 1
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1
+        },
+        "first_page_excess": {
+          "declared": 37,
+          "bits": 0,
+          "capacity": 1
+        },
+        "verified_form_groups": 37
+      }
+    },
+    {
+      "name": "f8822",
+      "url": "https://www.irs.gov/pub/irs-pdf/f8822.pdf",
+      "sha256": "200ec0db82a1f8ea0c37f5ffdad562926dfe26c1d537ff701755989ce4197be6",
+      "shared_form": true,
+      "reference": {
+        "pages": 2,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 69276,
+        "base": {
+          "pages": 2,
+          "linearized": true,
+          "check": false,
+          "warnings": 46,
+          "first_page_shared": true,
+          "first_page_count": true,
+          "shared_form": {
+            "first": 323,
+            "width": 4,
+            "ids": [
+              13,
+              10,
+              11,
+              12,
+              7,
+              8,
+              9,
+              4,
+              5,
+              6
+            ],
+            "objects": [
+              336,
+              333,
+              334,
+              335,
+              330,
+              331,
+              332,
+              327,
+              328,
+              329
+            ],
+            "offsets": [
+              4983,
+              4276,
+              4576,
+              4789,
+              3569,
+              3869,
+              4082,
+              2862,
+              3162,
+              3375
+            ]
+          }
+        }
+      },
+      "native": {
+        "bytes": 80702,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "a180d65e04f8278624fdf81528a2303245acc9c79dc735fc93b6086ae9b09139",
+        "base_bytes": 69276,
+        "updates": 1,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "f94089c0b145ac4b6208e17c3e088068ade386fcda01c08169fd56860e5d6847",
+        "pages": 2,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-number-or-xref": 1,
+          "first-page": 1,
+          "content-range": 1
+        },
+        "groups": 35,
+        "groups_with_errors": 0,
+        "optional": {
+          "V": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "covered": 1,
+          "mismatch": 1
+        },
+        "resources": {
+          "partial": 2
+        },
+        "fractions": {
+          "unconfirmed": 18,
+          "matched": 2,
+          "different": 4
+        },
+        "loading_order": {
+          "unconfirmed": 2
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1
+        },
+        "verified_form_groups": 10
+      }
+    },
+    {
+      "name": "f8822b",
+      "url": "https://www.irs.gov/pub/irs-pdf/f8822b.pdf",
+      "sha256": "fd3d92787b8344f5895236723ddf6e43a215108493b7c6b45ea4edb4aaced021",
+      "shared_form": true,
+      "reference": {
+        "pages": 2,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 67818,
+        "base": {
+          "pages": 2,
+          "linearized": true,
+          "check": false,
+          "warnings": 47,
+          "first_page_shared": true,
+          "first_page_count": true,
+          "shared_form": {
+            "first": 270,
+            "width": 5,
+            "ids": [
+              16,
+              13,
+              14,
+              15,
+              10,
+              11,
+              12,
+              7,
+              8,
+              9,
+              4,
+              5,
+              6
+            ],
+            "objects": [
+              286,
+              283,
+              284,
+              285,
+              280,
+              281,
+              282,
+              277,
+              278,
+              279,
+              274,
+              275,
+              276
+            ],
+            "offsets": [
+              5726,
+              5019,
+              5319,
+              5532,
+              4312,
+              4612,
+              4825,
+              3605,
+              3905,
+              4118,
+              2898,
+              3198,
+              3411
+            ]
+          }
+        }
+      },
+      "native": {
+        "bytes": 79247,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "e1e8afb848d7dc281f6f7a810c88f80dad91043daa35487610e7bcfef60599e4",
+        "base_bytes": 67818,
+        "updates": 1,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "d27187602536d4f774ba6b5f9649a730d9ff42c5b425fc581c545ea05f4fbac9",
+        "pages": 2,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-number-or-xref": 1,
+          "first-page": 1,
+          "content-range": 1
+        },
+        "groups": 39,
+        "groups_with_errors": 0,
+        "optional": {
+          "V": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "covered": 1,
+          "mismatch": 1
+        },
+        "resources": {
+          "partial": 2
+        },
+        "fractions": {
+          "unconfirmed": 22,
+          "matched": 1,
+          "different": 6
+        },
+        "loading_order": {
+          "unconfirmed": 2
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1
+        },
+        "verified_form_groups": 13
+      }
+    },
+    {
+      "name": "f8879c",
+      "url": "https://www.irs.gov/pub/irs-pdf/f8879c.pdf",
+      "sha256": "8fc52650701e8a63049d9c9207ca06965732fcdf1a794afdf0a5189dd86a87f7",
+      "shared_form": true,
+      "reference": {
+        "pages": 2,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 68665,
+        "base": {
+          "pages": 2,
+          "linearized": true,
+          "check": false,
+          "warnings": 49,
+          "first_page_shared": true,
+          "first_page_count": true,
+          "shared_form": {
+            "first": 327,
+            "width": 4,
+            "ids": [
+              12,
+              11,
+              8,
+              9,
+              10,
+              7,
+              4,
+              5,
+              6
+            ],
+            "objects": [
+              339,
+              338,
+              335,
+              336,
+              337,
+              334,
+              331,
+              332,
+              333
+            ],
+            "offsets": [
+              4934,
+              4618,
+              3911,
+              4211,
+              4424,
+              3644,
+              2937,
+              3237,
+              3450
+            ]
+          }
+        }
+      },
+      "native": {
+        "bytes": 80498,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "b139b6996b6091d7397f87082cf3278f833d38ae580d2b076775dc89e570006e",
+        "base_bytes": 68665,
+        "updates": 1,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "c4bcacfd1b5b13eecb8d8d3aad217ad3e7326585d1cf9f0c9473e0a273f87352",
+        "pages": 2,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-number-or-xref": 1,
+          "first-page": 1,
+          "content-range": 2
+        },
+        "groups": 34,
+        "groups_with_errors": 0,
+        "optional": {
+          "V": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "mismatch": 2
+        },
+        "resources": {
+          "partial": 1,
+          "matched": 1
+        },
+        "fractions": {
+          "unconfirmed": 14,
+          "matched": 2,
+          "different": 5
+        },
+        "loading_order": {
+          "unconfirmed": 2
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1
+        },
+        "verified_form_groups": 9
+      }
+    },
+    {
+      "name": "f8879s",
+      "url": "https://www.irs.gov/pub/irs-pdf/f8879s.pdf",
+      "sha256": "9378778414814905daa7d18af2569b4a95e599176e6fae6a00a2a4f2a70cb1ed",
+      "shared_form": true,
+      "reference": {
+        "pages": 2,
+        "linearized": false,
+        "check": null,
+        "warnings": 0,
+        "first_page_shared": false,
+        "first_page_count": false,
+        "base_bytes": 69185,
+        "base": {
+          "pages": 2,
+          "linearized": true,
+          "check": false,
+          "warnings": 45,
+          "first_page_shared": true,
+          "first_page_count": true,
+          "shared_form": {
+            "first": 302,
+            "width": 4,
+            "ids": [
+              10,
+              7,
+              8,
+              9,
+              4,
+              5,
+              6
+            ],
+            "objects": [
+              312,
+              309,
+              310,
+              311,
+              306,
+              307,
+              308
+            ],
+            "offsets": [
+              4287,
+              3580,
+              3880,
+              4093,
+              2873,
+              3173,
+              3386
+            ]
+          }
+        }
+      },
+      "native": {
+        "bytes": 80957,
+        "poppler_optimized": false,
+        "poppler_diagnostics": 0,
+        "base_sha256": "ddcb26baec2b49e241a11ba8d07ebceb0711c6acdeb1d4847d11298e0c00ddfb",
+        "base_bytes": 69185,
+        "updates": 1,
+        "xref": [
+          "stream",
+          "stream"
+        ],
+        "parts": 1,
+        "decoded_sha256": "720a770453b48222b2d2e7131ace69826eed386b0e528a055b08841a3dda61b7",
+        "pages": 2,
+        "tree": "matched",
+        "status": "mismatch",
+        "issues": [
+          "first-page-shared-references"
+        ],
+        "page_issues": {
+          "object-number-or-xref": 1,
+          "first-page": 1,
+          "content-range": 2
+        },
+        "groups": 33,
+        "groups_with_errors": 0,
+        "optional": {
+          "V": [
+            "matched",
+            "matched"
+          ],
+          "C": [
+            "matched",
+            "matched"
+          ],
+          "I": [
+            "matched",
+            "matched"
+          ]
+        },
+        "content_ranges": {
+          "mismatch": 2
+        },
+        "resources": {
+          "partial": 1,
+          "matched": 1
+        },
+        "fractions": {
+          "unconfirmed": 12,
+          "matched": 2,
+          "different": 5
+        },
+        "loading_order": {
+          "unconfirmed": 2
+        },
+        "resource_issues": {
+          "unconfirmed-page": 1
+        },
+        "verified_form_groups": 7
+      }
+    }
+  ],
+  "readers": {
+    "pikepdf": "10.19.0",
+    "qpdf": "12.4.4",
+    "poppler": "pdfinfo version 26.11.0"
+  },
+  "limits": {
+    "max_items": 800000,
+    "max_pdf_tokens": 3000000
+  }
+}

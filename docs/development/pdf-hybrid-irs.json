@@ -1,0 +1,375 @@
+{
+  "f1040a--2010": {
+    "bytes": 154018,
+    "sha256": "50a26c47924a7fe5d86b40a3bba5fde768488f4e0bf1dc95e235b5713f70a87a",
+    "uninspected_tail_bytes": 68697,
+    "updates": [
+      {
+        "primary_xref": 204419,
+        "start": 154018,
+        "end": 204608,
+        "layout": "hybrid",
+        "supplement_xref": 154018,
+        "inner_xref": 200341,
+        "verified_entries": 181,
+        "free_entries": 1,
+        "excluded_entries": 0
+      },
+      {
+        "primary_xref": 222532,
+        "start": 204608,
+        "end": 222715,
+        "layout": "hybrid",
+        "supplement_xref": 222358,
+        "inner_xref": 222067,
+        "verified_entries": 6,
+        "free_entries": 0,
+        "excluded_entries": 1
+      }
+    ],
+    "excluded_object": 1449,
+    "active_records": 1297,
+    "first": 116,
+    "supplement": 5288,
+    "main": 131623,
+    "members": 954,
+    "references": 5894,
+    "root": 159,
+    "container": 146,
+    "slot": 0,
+    "C": {
+      "mode": "shifted",
+      "delta": -67546,
+      "start": 114214,
+      "end": 127090
+    }
+  },
+  "f1040ez--2011": {
+    "bytes": 102966,
+    "sha256": "09ba4250a47772ffdbb349f1922f2a0cca0c403d611f411b9edddc3fb2f92126",
+    "uninspected_tail_bytes": 18136,
+    "updates": [
+      {
+        "primary_xref": 120922,
+        "start": 102966,
+        "end": 121102,
+        "layout": "hybrid",
+        "supplement_xref": 120750,
+        "inner_xref": 120476,
+        "verified_entries": 6,
+        "free_entries": 0,
+        "excluded_entries": 1
+      }
+    ],
+    "excluded_object": 663,
+    "active_records": 662,
+    "first": 116,
+    "supplement": 3819,
+    "main": 92473,
+    "members": 483,
+    "references": 2994,
+    "root": 35,
+    "container": 27,
+    "slot": 0,
+    "C": {
+      "mode": "shifted",
+      "delta": -71271,
+      "start": 81476,
+      "end": 87880
+    }
+  },
+  "f1040sa--2011": {
+    "bytes": 80882,
+    "sha256": "ebb07ce89bf48d0a96b49296926006753a6c4124c26146a00dbf1a64f3368ee4",
+    "uninspected_tail_bytes": 18395,
+    "updates": [
+      {
+        "primary_xref": 99100,
+        "start": 80882,
+        "end": 99277,
+        "layout": "hybrid",
+        "supplement_xref": 98929,
+        "inner_xref": 98655,
+        "verified_entries": 6,
+        "free_entries": 0,
+        "excluded_entries": 1
+      }
+    ],
+    "excluded_object": 575,
+    "active_records": 574,
+    "first": 116,
+    "supplement": 3355,
+    "main": 71829,
+    "members": 430,
+    "references": 2628,
+    "root": 16,
+    "container": 8,
+    "slot": 0,
+    "C": {
+      "mode": "shifted",
+      "delta": -58263,
+      "start": 61189,
+      "end": 66855
+    }
+  },
+  "f1040se--2010": {
+    "bytes": 212083,
+    "sha256": "702eca827334cf93d4dd9cff7e522c72e871458e4c8dad1d2f4c6f0c0dddbb8e",
+    "uninspected_tail_bytes": 27487,
+    "updates": [
+      {
+        "primary_xref": 220941,
+        "start": 212083,
+        "end": 221130,
+        "layout": "hybrid",
+        "supplement_xref": 212083,
+        "inner_xref": 220633,
+        "verified_entries": 7,
+        "free_entries": 1,
+        "excluded_entries": 0
+      },
+      {
+        "primary_xref": 239387,
+        "start": 221130,
+        "end": 239570,
+        "layout": "hybrid",
+        "supplement_xref": 239213,
+        "inner_xref": 238930,
+        "verified_entries": 6,
+        "free_entries": 0,
+        "excluded_entries": 1
+      }
+    ],
+    "excluded_object": 2179,
+    "active_records": 2178,
+    "first": 116,
+    "supplement": 6945,
+    "main": 173308,
+    "members": 1684,
+    "references": 8824,
+    "root": 248,
+    "container": 228,
+    "slot": 0,
+    "C": {
+      "mode": "shifted",
+      "delta": -86800,
+      "start": 143934,
+      "end": 168283
+    }
+  },
+  "f1040sh--2010": {
+    "bytes": 105016,
+    "sha256": "ab2b9f17150d9939de2ca7e5d32c835c28fdc9746624bdfe43032a53db8730fc",
+    "uninspected_tail_bytes": 46486,
+    "updates": [
+      {
+        "primary_xref": 132877,
+        "start": 105016,
+        "end": 133064,
+        "layout": "hybrid",
+        "supplement_xref": 105016,
+        "inner_xref": 130523,
+        "verified_entries": 101,
+        "free_entries": 1,
+        "excluded_entries": 0
+      },
+      {
+        "primary_xref": 151321,
+        "start": 133064,
+        "end": 151502,
+        "layout": "hybrid",
+        "supplement_xref": 151149,
+        "inner_xref": 150863,
+        "verified_entries": 6,
+        "free_entries": 0,
+        "excluded_entries": 1
+      }
+    ],
+    "excluded_object": 861,
+    "active_records": 779,
+    "first": 116,
+    "supplement": 2880,
+    "main": 91163,
+    "members": 555,
+    "references": 3382,
+    "root": 131,
+    "container": 122,
+    "slot": 0,
+    "C": {
+      "mode": "shifted",
+      "delta": -43899,
+      "start": 78173,
+      "end": 86166
+    }
+  },
+  "f1040sr--2010": {
+    "bytes": 84308,
+    "sha256": "4f8b46a2aba156b3a04f7b9ba8e2ee836c103a9aa76a57d210944c042ddc09a8",
+    "uninspected_tail_bytes": 18102,
+    "updates": [
+      {
+        "primary_xref": 102230,
+        "start": 84308,
+        "end": 102410,
+        "layout": "hybrid",
+        "supplement_xref": 102058,
+        "inner_xref": 101784,
+        "verified_entries": 6,
+        "free_entries": 0,
+        "excluded_entries": 1
+      }
+    ],
+    "excluded_object": 652,
+    "active_records": 651,
+    "first": 116,
+    "supplement": 2558,
+    "main": 72855,
+    "members": 507,
+    "references": 2826,
+    "root": 59,
+    "container": 50,
+    "slot": 0,
+    "C": {
+      "mode": "shifted",
+      "delta": -43607,
+      "start": 61025,
+      "end": 68272
+    }
+  },
+  "f1040x--2010": {
+    "bytes": 143823,
+    "sha256": "093297e3bd0f0a6979b8fa9565316557fc83b224df6c12b58f7714a42fb2cb82",
+    "uninspected_tail_bytes": 17880,
+    "updates": [
+      {
+        "primary_xref": 161522,
+        "start": 143823,
+        "end": 161703,
+        "layout": "hybrid",
+        "supplement_xref": 161350,
+        "inner_xref": 161074,
+        "verified_entries": 6,
+        "free_entries": 0,
+        "excluded_entries": 1
+      }
+    ],
+    "excluded_object": 959,
+    "active_records": 958,
+    "first": 116,
+    "supplement": 5487,
+    "main": 128430,
+    "members": 659,
+    "references": 4154,
+    "root": 104,
+    "container": 94,
+    "slot": 0,
+    "C": {
+      "mode": "shifted",
+      "delta": -83862,
+      "start": 114697,
+      "end": 124074
+    }
+  },
+  "f1065--2010": {
+    "bytes": 343491,
+    "sha256": "ac86e06dee6d84f9272dd6ed51c6f9ab3a952f0b71d9086d34bc9cfb2012f29f",
+    "uninspected_tail_bytes": 18432,
+    "updates": [
+      {
+        "primary_xref": 361740,
+        "start": 343491,
+        "end": 361923,
+        "layout": "hybrid",
+        "supplement_xref": 361566,
+        "inner_xref": 361286,
+        "verified_entries": 6,
+        "free_entries": 0,
+        "excluded_entries": 1
+      }
+    ],
+    "excluded_object": 3281,
+    "active_records": 3280,
+    "first": 116,
+    "supplement": 7280,
+    "main": 281456,
+    "members": 2478,
+    "references": 14586,
+    "root": 617,
+    "container": 589,
+    "slot": 0,
+    "C": {
+      "mode": "shifted",
+      "delta": -79715,
+      "start": 242449,
+      "end": 276451
+    }
+  },
+  "f1120--2010": {
+    "bytes": 345608,
+    "sha256": "f7944230dbdf31d4bec1fd1e834522b5ff594082699a9e59ba1bb1b7ce2342bc",
+    "uninspected_tail_bytes": 19227,
+    "updates": [
+      {
+        "primary_xref": 364652,
+        "start": 345608,
+        "end": 364835,
+        "layout": "hybrid",
+        "supplement_xref": 364478,
+        "inner_xref": 364198,
+        "verified_entries": 6,
+        "free_entries": 0,
+        "excluded_entries": 1
+      }
+    ],
+    "excluded_object": 3372,
+    "active_records": 3371,
+    "first": 116,
+    "supplement": 7341,
+    "main": 282513,
+    "members": 2574,
+    "references": 14938,
+    "root": 574,
+    "container": 545,
+    "slot": 0,
+    "C": {
+      "mode": "shifted",
+      "delta": -85887,
+      "start": 240686,
+      "end": 276840
+    }
+  },
+  "f1120s--2010": {
+    "bytes": 288266,
+    "sha256": "55563f130136cc9b6777f8496b8347680c0b4dddfec45fdafc967ee35b574c93",
+    "uninspected_tail_bytes": 18453,
+    "updates": [
+      {
+        "primary_xref": 306536,
+        "start": 288266,
+        "end": 306719,
+        "layout": "hybrid",
+        "supplement_xref": 306362,
+        "inner_xref": 306082,
+        "verified_entries": 6,
+        "free_entries": 0,
+        "excluded_entries": 1
+      }
+    ],
+    "excluded_object": 2934,
+    "active_records": 2933,
+    "first": 116,
+    "supplement": 6670,
+    "main": 233431,
+    "members": 2302,
+    "references": 13326,
+    "root": 433,
+    "container": 406,
+    "slot": 0,
+    "C": {
+      "mode": "shifted",
+      "delta": -84187,
+      "start": 197462,
+      "end": 228412
+    }
+  }
+}

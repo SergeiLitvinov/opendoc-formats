@@ -7,6 +7,7 @@ from typing import Any
 
 from opendoc_model import PageSettings, Section
 
+from opendoc_formats.ooxml.docx_profile import matches_profile
 from opendoc_formats.support.cancellation import checkpoint
 
 KEY = 'opendoc_formats.docx_page'
@@ -28,7 +29,7 @@ def source_geometry(native: Any, page: PageSettings, properties: dict[str, Any],
     from lxml import etree
 
     checkpoint()
-    result: dict[str, Any] = {'format': KEY, 'version': 1, 'section_present': section_present,
+    result: dict[str, Any] = {'profile': KEY, 'version': 1, 'section_present': section_present,
                               'break_on_paragraph': section_present and native._sectPr.getparent().tag == W+'pPr'}
     missing = []
     for group, fields in GROUPS.items():
@@ -53,8 +54,7 @@ def _state(section: Section) -> dict[str, Any] | None:
     state = section.properties.get(KEY)
     if state is None:
         return None
-    if (not isinstance(state, dict) or state.get('format') != KEY or type(state.get('version')) is not int
-            or state['version'] != 1 or type(state.get('section_present')) is not bool
+    if (not matches_profile(state, KEY) or type(state.get('section_present')) is not bool
             or type(state.get('break_on_paragraph')) is not bool
             or not isinstance(state.get('projected'), dict)
             or set(state['projected']) != set(PAGE_FIELDS+DISTANCES)

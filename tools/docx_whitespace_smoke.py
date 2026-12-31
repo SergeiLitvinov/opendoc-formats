@@ -7,6 +7,8 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from opendoc_model import check_extensions
+
 import opendoc_formats
 from opendoc_formats import read_document, write_document
 from opendoc_formats.docx import DocxPackage
@@ -55,6 +57,8 @@ def main():
         assert model.sections[0].properties['opendoc_formats.docx_page']['size'] is None
         assert any(issue.code == 'docx.page-geometry' for issue in result.issues)
         for cycle in (1, 2):
+            validation = check_extensions(model, [])
+            assert validation.success, validation.issues
             path = root/f'cycle-{cycle}.json'
             assert write_document(model, path).success
             result = read_document(path)

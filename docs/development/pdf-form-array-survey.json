@@ -1,0 +1,2866 @@
+[
+  {
+    "name": "f1040--2008",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040--2008.pdf",
+    "sha256": "c9f56343b528195d004e0d737bfe64e93b20e9d59adb5df9849f1f3343801aac",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 1
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040--2014",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040--2014.pdf",
+    "sha256": "710d03622891c6aae195fbf5fd21ee4caa818f002c0ecb64992b49938c359d35",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 17
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040--2017",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040--2017.pdf",
+    "sha256": "99c2016fee2fbd76ff2ae10d0bcb09c6116ae6012166202ddf83cd230ba6e3d8",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 17
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040--2020",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040--2020.pdf",
+    "sha256": "b2c79abc644629ebc293b63582908132b14ca51cd34fc4ff8b7506c9a38e611d",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 21
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040a--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040a--2006.pdf",
+    "sha256": "473bd8062a5e6697d52361772d46d00529307fbd356222b6e711c44af1e924b7",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 2
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040a--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040a--2010.pdf",
+    "sha256": "b5d11806bc76898bcdffcab9969eb9b8d3189acf74fe673bf71a60c8dac7b9e3",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 13
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040ez--2008",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040ez--2008.pdf",
+    "sha256": "4cf7c03c3e6d5055f39298c569695f0be7ee2f203bc45b0fc243aefb4f0375cb",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 1
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040ez--2011",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040ez--2011.pdf",
+    "sha256": "0d8929f7a429a9594b71ea7380d6751458be03c689c44f99378c4762dd1936e1",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 9
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040ez--2014",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040ez--2014.pdf",
+    "sha256": "ee1151ec1271af045551d9eff9f114da0c4055fc009b6f3c63e86d1b44b97528",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 7
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040ez--2017",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040ez--2017.pdf",
+    "sha256": "43ae06b3acdfbb445b22028d69f232b4fde22cea04008b6a4deb2233a2c1b519",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 7
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040nr--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040nr--2006.pdf",
+    "sha256": "800162d67f37fb88f40f4bef593622ba52dcdb12fcecba4931419a18eea40795",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 13
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040nr--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040nr--2010.pdf",
+    "sha256": "ab86db69524f8c4ce8e58527b12cadc33818c85e8f9b8de89823e10286d12e2e",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 13
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040sa--2011",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sa--2011.pdf",
+    "sha256": "9637757f498ed1bf961024615e051429e6deb50b3aecfe39f64df56867206ad5",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 4
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040sa--2014",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sa--2014.pdf",
+    "sha256": "7d6e472036bea5f4884ff4103fa1246417d7823dc3a4b1fecb757bcb98fdd06e",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 2
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040sa--2017",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sa--2017.pdf",
+    "sha256": "43f02cf68bee324948fa2437dd3228e1a1cae77eb0f3dc0da95ad0ddc53c3b0f",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 2
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040sa--2020",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sa--2020.pdf",
+    "sha256": "3603c572b8455aee8f763490e96bd65dc2906ed1ace184ddad23fc3efc4fc274",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 4
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040sb--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sb--2010.pdf",
+    "sha256": "d6424828236b83972389f60af4a21866c2c7a9d5c823a5b4e94bf94704e9aba4",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 5
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040sc--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sc--2006.pdf",
+    "sha256": "622eec411a66cd5d3e81da5dd832879a411ea066b3c7f75896c272bc18262ce2",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 7
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040sc--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sc--2010.pdf",
+    "sha256": "693ffb1beabf298bd99e3b2552754d87bb35b88c48f08129a8ff8cf3943ec2d3",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 19
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040sd--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sd--2006.pdf",
+    "sha256": "bd29f26054281c3e3cf096cb9928677b9f4a9106e79a694df1662d8d2882f610",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 3
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040sd--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sd--2010.pdf",
+    "sha256": "63609f0c94765b48a5823ebb4464aac51df4f5e5712fa0428d5642b594366df8",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 18
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040se--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040se--2006.pdf",
+    "sha256": "994a196b41d983305d0267e82133107b29d6c52695da01fe845435078a1a255b",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 4
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040se--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040se--2010.pdf",
+    "sha256": "4b37bf71fe24501814b88704f4ad9607501016f52e0223215d5e9dc0a9b4e0ac",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 59
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040sf--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sf--2006.pdf",
+    "sha256": "574461bfb0ddd3be8365a8a2e7423a927ea9cb4b38bfe38d891649826c7e9eab",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 1
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040sf--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sf--2010.pdf",
+    "sha256": "642e85967a370b8915a5d6eb4861496decf60cb7f97ae4ef88d461f5028d7634",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 4
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040sh--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sh--2006.pdf",
+    "sha256": "a528c46e26f7f514c94314f3abc9d1d5b90971b496ece5e619cb8d5a66b472f8",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 8
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040sh--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sh--2010.pdf",
+    "sha256": "7957f2a91d02f162f42e1dd162422f384e1b42eb038f9488ec96ed11f6aea79d",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 15
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040sr--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sr--2006.pdf",
+    "sha256": "08bf46287306ce2beb528a9e3b192c50b7ed3cc20e0fabc92bd9b0a02bcb7204",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 8
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040sr--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040sr--2010.pdf",
+    "sha256": "b11cafeae1499025ebbe285b138955674ecefe840442edfba6f8fb4427312ea6",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 10
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040x--2001",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040x--2001.pdf",
+    "sha256": "8e972f0cebffc0964c1a9713bc7da6c0647a77037983f2b66b8527005928fc7d",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 1
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1040x--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f1040x--2010.pdf",
+    "sha256": "55b0af9c0d94b05d9177642c890d008daa43fb7f519bec60e3e5a21f4c5e7861",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 8
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1041--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f1041--2006.pdf",
+    "sha256": "554561b7fdacbc7d2f68a9cb1011187e0b53f0485966a78e824c3a82f0d0624d",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 7
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1041--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f1041--2010.pdf",
+    "sha256": "a992c130262941f6ca2dae3bf4b4050fc14b87294df9a75ee63051de41910fcc",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 11
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1065--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f1065--2006.pdf",
+    "sha256": "eaad756577a7e1a879a2265d939f381eea605222608df7b2a18593b5bdef2847",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 14
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1065--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f1065--2010.pdf",
+    "sha256": "a8410392d968a0c965c225f0eb97be9defe99e156b43afd8e53f8c88c97bb0e5",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 71
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1099div--2001",
+    "url": "https://www.irs.gov/pub/irs-prior/f1099div--2001.pdf",
+    "sha256": "e3e6de6042fd64c39e310aa0fedbeb814366fabfa6f745974c73cfafd2ef4580",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 23
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1099div--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f1099div--2006.pdf",
+    "sha256": "96ac852f5a4c53067b9dce8a0a4c94a591317034fa602de6a10196399aa0f581",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 0
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1099div--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f1099div--2010.pdf",
+    "sha256": "c3582f87fb980ea9ec9c96569f6aa9d36c930d865f438eddedc4bc70fa7b6d86",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 0
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1099int--2001",
+    "url": "https://www.irs.gov/pub/irs-prior/f1099int--2001.pdf",
+    "sha256": "50663ee72bba43b873e690ba34d49d75cbf04204c4513ea84fb615500b48dd34",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 18
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1099int--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f1099int--2006.pdf",
+    "sha256": "8ebef8056eac5e1da6d9082a39ef6ea28bfa650dcf1c7113ef42230e20beafe8",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 0
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1099int--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f1099int--2010.pdf",
+    "sha256": "133674dff9f2ff92737e25284ec2a53c0d16dc4464b8c441f4e3823e2e4e0418",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 0
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1099msc--2001",
+    "url": "https://www.irs.gov/pub/irs-prior/f1099msc--2001.pdf",
+    "sha256": "4ca9d85fb094dc6166f4b05c23bcc454439f455d2f3d09489cf57ec5d3ba8af8",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 0
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1099msc--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f1099msc--2006.pdf",
+    "sha256": "b3f2da34f2d2e96fb018e6cfefb644f1beffa2a2c22a236fa7bae8f60e4ecb30",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 0
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1099msc--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f1099msc--2010.pdf",
+    "sha256": "23caa5989214a44daa87c7de1568473c4eecd3bffa91b3e7b182ce38f927e9e3",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 0
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1120--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f1120--2006.pdf",
+    "sha256": "bee0245ff73ac38af80ffe9c77ad753ae47a4ebf3111e1ee2ed25163aefe82dd",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 9
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1120--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f1120--2010.pdf",
+    "sha256": "cd51bc07052b1116abfecb7d09f229571fd77c25b7d890bddb75d2d4622e3f1d",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 78
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1120s--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f1120s--2006.pdf",
+    "sha256": "5627827aef825ebb3587b532e3105e4184d850e8ffa1904729e54ed032f9ad99",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 8
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f1120s--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f1120s--2010.pdf",
+    "sha256": "841ca6cfed5bf7df8f297c73a1c89b946ea6774a6123430be30ae261da2e78d9",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 58
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f2848--2002",
+    "url": "https://www.irs.gov/pub/irs-prior/f2848--2002.pdf",
+    "sha256": "a2bc9783d5652ea4f7f63253ba5e0a46a4154c7c8e0580b20b817770372f6b5e",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 20
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f2848--2008",
+    "url": "https://www.irs.gov/pub/irs-prior/f2848--2008.pdf",
+    "sha256": "c40d308cba84d6f7caf164f623cc058b40e7c59dd579c366da651ad319bae2a2",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 0
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f2848--2011",
+    "url": "https://www.irs.gov/pub/irs-prior/f2848--2011.pdf",
+    "sha256": "beb6eefca70fb082c32c2f4dcbb59b29f55b294bc30b838ad424d0a0270eb441",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 12
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f2848--2014",
+    "url": "https://www.irs.gov/pub/irs-prior/f2848--2014.pdf",
+    "sha256": "c501602903e09ca750eb3112e2bc3672d49868939f02dc1c9e9e1ac975901c9a",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 12
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f2848--2020",
+    "url": "https://www.irs.gov/pub/irs-prior/f2848--2020.pdf",
+    "sha256": "7e31eb6e5cac6a2cfdba85fe75c96688093d2c25b2e3f6153933bfef9b77837d",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 13
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f4506t--2014",
+    "url": "https://www.irs.gov/pub/irs-prior/f4506t--2014.pdf",
+    "sha256": "75859ce1c959500159d976a914e4a31b72af9f7c1d79b09a53afc2f47da00ea2",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 2
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f8821--2011",
+    "url": "https://www.irs.gov/pub/irs-prior/f8821--2011.pdf",
+    "sha256": "38ea1d3a3d615453904006c47a0a4d7b15363c41480d3f23f89da1266dff28a0",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 9
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f8821--2020",
+    "url": "https://www.irs.gov/pub/irs-prior/f8821--2020.pdf",
+    "sha256": "86033afdadc4056aefa6d678fbe9a4a42f8ca5878442d3629e3bf394dabda14e",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 7
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f8822--2002",
+    "url": "https://www.irs.gov/pub/irs-prior/f8822--2002.pdf",
+    "sha256": "6e13bff494886ea95dad8a1ce51167b518560d217a88342c245e604189eeb987",
+    "result": {
+      "status": "no-form"
+    }
+  },
+  {
+    "name": "f8822--2008",
+    "url": "https://www.irs.gov/pub/irs-prior/f8822--2008.pdf",
+    "sha256": "5026b2533fb29131c0d6b6b3196cf78808b7a3893037702af1317c239523791c",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 0
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f8822--2011",
+    "url": "https://www.irs.gov/pub/irs-prior/f8822--2011.pdf",
+    "sha256": "defcb2dd569af4891c67a594b7b247ab7801eb0e42bd6887e055e84dc3fb0d7a",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 2
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f8822--2014",
+    "url": "https://www.irs.gov/pub/irs-prior/f8822--2014.pdf",
+    "sha256": "fa3a8ec94e8bfa482829fb2932e06c58861ad4faf5a46492c1bcab1465385d4f",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 2
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f940--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f940--2010.pdf",
+    "sha256": "c9320fc57659de1fbcd5f97ebc53a4d7f1b114640b92638e031390c50720e87a",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 5
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f941--2011",
+    "url": "https://www.irs.gov/pub/irs-prior/f941--2011.pdf",
+    "sha256": "21917284276e27af9e4c5999f8f45f7d323b8ca65337de98885d9483befa8061",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 7
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f941--2014",
+    "url": "https://www.irs.gov/pub/irs-prior/f941--2014.pdf",
+    "sha256": "0513702e1c3567bce19c5b8c7ad77873249f618bfce4186fe62125fc5ca0bae4",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 7
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f941--2017",
+    "url": "https://www.irs.gov/pub/irs-prior/f941--2017.pdf",
+    "sha256": "60936e1c969f46ecc3805f5f0e404f614cd4ce330eae8a90aaa0aa5bc1bb6be8",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 7
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f943--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f943--2006.pdf",
+    "sha256": "4f15a4b122eebcdf946b751f4e729d0114c8009bcfcc8bbf26e369ac83f7a57e",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 2
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f943--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f943--2010.pdf",
+    "sha256": "70ff203a88aac4a01a4013589267cb7837bcee1a8745fb7dafd5ee6c48b6b3d4",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 1
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f944--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f944--2006.pdf",
+    "sha256": "3f4110c6d8cf74c4b4ffdd63d242d0146f8255a9a2ce6e5b0774b366b82d8759",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 1
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f944--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f944--2010.pdf",
+    "sha256": "b44a9e175d5ee53f3d09e4873c2c5636a9c92fd675868da999e153f1ecd61fdd",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 2
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f945--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f945--2006.pdf",
+    "sha256": "a17375362d729aadf17e1dc8e42c38fe3bf5680ee8de06123e9f916bd1b5294c",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 2
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f945--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f945--2010.pdf",
+    "sha256": "a7630c86c661a3b6d318a51757e0c17ab881b9df6e960d05c43667cd2f99073b",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 20
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f990--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f990--2006.pdf",
+    "sha256": "52695cfd262133970ee109aa7120efda9f635104ab40cb23cb71a0e7d27e9732",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 37
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f990--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/f990--2010.pdf",
+    "sha256": "3329767389ee4e564a7d66d7fbaec1a2af963a22cc69740c9976ecac6f6ed86c",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 278
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "f990ez--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/f990ez--2006.pdf",
+    "sha256": "2604744cee6d453c7dae5349484bf0362a7d21c2737b78c04846ea3c280383bd",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 12
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "fw2--2001",
+    "url": "https://www.irs.gov/pub/irs-prior/fw2--2001.pdf",
+    "sha256": "70f7320b701dff5c75e7076e04b0479c9dae723164b25959610a1089889fa477",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 0
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "fw2--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/fw2--2006.pdf",
+    "sha256": "0fdb681c507166b6b4b3638bf5ac4513ff4bca413cbbf381dc464f0e45ec6204",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 0
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "fw2--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/fw2--2010.pdf",
+    "sha256": "6bbbf87a6ff25f9ef6b764df8c59f98e77df062a4fa8df998f3d843b3b67a9e1",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 2
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "fw3--2001",
+    "url": "https://www.irs.gov/pub/irs-prior/fw3--2001.pdf",
+    "sha256": "babd5fe3fe4f637fb17762174d6bb90042940fa0336f8afe6a66b6b12c99dab2",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 0
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "fw3--2006",
+    "url": "https://www.irs.gov/pub/irs-prior/fw3--2006.pdf",
+    "sha256": "f9bd752056eb72beedf8b4f0a7cafdfa865826f1b7ecf112510448cd8f0977ce",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 0
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "fw3--2010",
+    "url": "https://www.irs.gov/pub/irs-prior/fw3--2010.pdf",
+    "sha256": "e1c97d5fff32684451f7e037764ab4fc003f8fd2fb75b1542dcbf41290ec9837",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 0
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "fw4--2011",
+    "url": "https://www.irs.gov/pub/irs-prior/fw4--2011.pdf",
+    "sha256": "a5e56d8b29391aa41ebfb138112b4ba2ee0c1e0678a13d70f6805c425ad09ce7",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 3
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "fw4--2014",
+    "url": "https://www.irs.gov/pub/irs-prior/fw4--2014.pdf",
+    "sha256": "3272d0d32783f6c489fda534bf889c4837c15258037a4861b82fccbb50525cc0",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 4
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "fw4--2017",
+    "url": "https://www.irs.gov/pub/irs-prior/fw4--2017.pdf",
+    "sha256": "297697f35eb9ce39536af4beb84bcae9a801a405e49798e223f98e9895f8fa9b",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 4
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "fw4--2020",
+    "url": "https://www.irs.gov/pub/irs-prior/fw4--2020.pdf",
+    "sha256": "202f0432dfb665f62a50659aa9712a7a4b9e0e642a00257de9c329f85eb03a8c",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 6
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "fw9--1999",
+    "url": "https://www.irs.gov/pub/irs-prior/fw9--1999.pdf",
+    "sha256": "4867c46e7fb49334c2764dadea323084cf475e194a34ccd5c5ab711252aa998b",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 0
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "fw9--2002",
+    "url": "https://www.irs.gov/pub/irs-prior/fw9--2002.pdf",
+    "sha256": "c9f01122165ccc453794eba8de9d0775becbbd2c725e6ea8e0d6064e2d10b0af",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 0
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "fw9--2011",
+    "url": "https://www.irs.gov/pub/irs-prior/fw9--2011.pdf",
+    "sha256": "eeb7e50ba21897e9bfa847410fbf283bd8a3ea89c21b089b2093491980bf1c6e",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 6
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "fw9--2014",
+    "url": "https://www.irs.gov/pub/irs-prior/fw9--2014.pdf",
+    "sha256": "83c33a821ebe3079fead275d4af8d7d507f646297b009f9e8f8de19b8f9b2dfe",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 7
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "fw9--2017",
+    "url": "https://www.irs.gov/pub/irs-prior/fw9--2017.pdf",
+    "sha256": "540d09c871eebe32e04338909e69514d3f86abd7c863a45aa4c8cfbb02c303d1",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 7
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-g-28",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/g-28.pdf",
+    "sha256": "50c1864c8b8a858f4e3f3dfd3a204d55b25400c0b63209bb1fe8856e7ba35efd",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 16
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-i-129",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-129.pdf",
+    "sha256": "32c309d2585cb2818a3def7975541919b1b4c3e87a7c10823599af954567e8e1",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 140
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-i-130",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-130.pdf",
+    "sha256": "7fc733d4639995d6ad4798f1031464d044bd0da4233caa4ada886e79e762a88f",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 31
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-i-130a",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-130a.pdf",
+    "sha256": "1d2b2ca97b28abcd2c7e0d336396218b50d582c66450baddfbfda4ee7e779d18",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 16
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-i-131",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-131.pdf",
+    "sha256": "023a46bcad4055bc1d4d1826ff5345bb612b37d84f0407c43689e03e9cd9da64",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 32
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-i-134",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-134.pdf",
+    "sha256": "e887f9dbb4660ff9eec47d740c00358e45fcfb9c04a9776d8d95cda2e7a5e0d8",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 28
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-i-140",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-140.pdf",
+    "sha256": "a3b850b99cf74edf751d0cdffe82dfcd19bfc089eaa29f9ab80765f2b5a08af9",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 24
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-i-290b",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-290b.pdf",
+    "sha256": "68af93022b814f2f7795012e1bbcad3e85fc26ef7a6d051aed53bba6dfef83ad",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 15
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-i-485",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-485.pdf",
+    "sha256": "796eefb646ae1be6a6bd4c3eb52d0798fb06a209a7ee5317b14cdfcaf10dce18",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 60
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-i-539",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-539.pdf",
+    "sha256": "1bc54433340995d37eaba60f6975ee501f4e4e635e1ff63eee8ad3f9ae1bd81f",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 17
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-i-589",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-589.pdf",
+    "sha256": "0972de7bf892d7bd15d6f790b85b51c8c26da36ff02a8b15c050563060491eff",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 29
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-i-751",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-751.pdf",
+    "sha256": "064f773369f0bda068e3a4fbe1a1c6447a8830cfd6777a8d5a81148be5a36510",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 24
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-i-765",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-765.pdf",
+    "sha256": "9ac0eae287749d4c2dfa0a591f464cc2124c18647c10e999b59484f090e0dc7d",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 19
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-i-821",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-821.pdf",
+    "sha256": "d6281d7ee4699228744e2cee80590d222d92a6c9e87eb86d657f0cd683ea91d3",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 33
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-i-864",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-864.pdf",
+    "sha256": "ddf0b845399ef4ad252468f41820eddf8a726bb982d032bb6fc4a861f2c08130",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 29
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-i-90",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-90.pdf",
+    "sha256": "fd436062284fd572224509e0e17a795f915734f7e7c0fca8a161d0a9976f83a0",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 18
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-i-907",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-907.pdf",
+    "sha256": "2b0c4703737c10535ce8233c08e9bd67fa58f4689e252c079e431c8debf707d9",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 19
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-i-912",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-912.pdf",
+    "sha256": "e5a3cb345d199e2866327ced134093e99e2df1dd5927c462f5cef0bbcf7c8508",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 20
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "uscis-n-400",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/n-400.pdf",
+    "sha256": "83a57768d55a1a4372577e73c6a84e7c320ec138b0870f864f191ab7c8a4faf4",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 150
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-civ100",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/civ100.pdf",
+    "sha256": "9bd74f5b9d67ef00998986c1755383cb06ef9de7519130a100be28d991019e15",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 80
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-civ110",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/civ110.pdf",
+    "sha256": "95f8d4a98e5bf4d5383b62886413f54b1e8b9e59e4be1daa9d2e26662e64e774",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 45
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-civ120",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/civ120.pdf",
+    "sha256": "ae1f7a49b7b445f6e4254fa3315739079662947d9b47b33cd4ee76400707f038",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 34
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-cm010",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/cm010.pdf",
+    "sha256": "2e97e4010e077b4d2da33847802806e33b7bee0a39f020fb7b3b6be644f37c55",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 30
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl100",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl100.pdf",
+    "sha256": "fa30a2916677af5aecbd555aeceb06ef410eb1221da1b5f928348a5e7b17b6b6",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 18
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl105",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl105.pdf",
+    "sha256": "b3ed9b3dff1de55ce5d002e80e31c5b6e13bb7ab9c58c9e8cca017785d2d1977",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 76
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl110",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl110.pdf",
+    "sha256": "81acbb9eb92d48735bb6fdabbbe6c500d92807550cab9d1e211faa8d29e44e05",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 4
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl115",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl115.pdf",
+    "sha256": "3e5625e4dd2b9eb1724def0f19f8cd08c9e87f56659940e97707577285dcc176",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 57
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl120",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl120.pdf",
+    "sha256": "7a791ee46769479d812dc732ce3050ebefa30136a063132763b23831d71dcae3",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 18
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl130",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl130.pdf",
+    "sha256": "ba0015e8f08ec35d58eba46eff479c8903242aa530a5074ecfa939ffbacfffbc",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 32
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl140",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl140.pdf",
+    "sha256": "cc2bf41e0debe1553d9fa202feb746f59c56440c8acecd098f6c903d4aaaba7d",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 24
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl141",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl141.pdf",
+    "sha256": "de3e79605350670bf4e7759af3d4ddc1a6e84b6608e958d1f3a568dd2e8e8f23",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 43
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl142",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl142.pdf",
+    "sha256": "0d3fdae4f633469aabd3763e7847dcb591dcbb1f7b34536e01f3ffcd4c20bbd0",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 48
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl150",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl150.pdf",
+    "sha256": "46ca00246ae0f26ad893ce3ded2bd502fd6df299258b02070395cc597a3f68b4",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 145
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl155",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl155.pdf",
+    "sha256": "8a49b03f814d43f4dafb84daa3001f924eb6378ba259591d56ca11ad5ff9c334",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 99
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl160",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl160.pdf",
+    "sha256": "75e997436d841804d74d7c44f4a7e08f25a19b4d5547e716b3a52bc826dd1fcf",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 178
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl170",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl170.pdf",
+    "sha256": "473e02d90526b55d7fbc3e11756bc0849454a319f0e708ee5757bfcef88fa87a",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 17
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl180",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl180.pdf",
+    "sha256": "8811320b5678a1c17c79c1996b753443365107203a7b2b1bb2983d854eb2f7df",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 89
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl190",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl190.pdf",
+    "sha256": "0a318925f1e4cfd258512acfb15da0ed50f750d9eb03fbcd1385e776c065142a",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 19
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl191",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl191.pdf",
+    "sha256": "18a7d8e5e8ceb1075795e52e100aff1f10967ba316ba6024e9bc46a79699b834",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "court-fl192",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl192.pdf",
+    "sha256": "730f2fa65a61626e824df5f963df676b78792bb4d4581a3f74c5063d0ab726cd",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 56
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl195",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl195.pdf",
+    "sha256": "ae1debb88d29fd40df4e6ac5ddeb3a135cd3638e126ab94eb9d4865650daf555",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 24
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl200",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl200.pdf",
+    "sha256": "087581fe704fbc42483631ba82e156a3a247f689069cc9a62e44fa52b69f216d",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 73
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl210",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl210.pdf",
+    "sha256": "6371f87166e4b93f4a0840706594e8d72d26c64c0a740a9a17e52c191d2081e4",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 5
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl220",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl220.pdf",
+    "sha256": "aef4efa649f1027f8851a90803030cb2028ba429fd93e415858095406456cbcd",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 72
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl260",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl260.pdf",
+    "sha256": "f695facbd700c778eef769a3282494570fc67c3e90ee4aa053555ec02141b8af",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 42
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl270",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl270.pdf",
+    "sha256": "9ac25746d1ad40c38ec4fec62c63449ca22ec84034919fcda85428466d02e4ab",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 13
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl311",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl311.pdf",
+    "sha256": "8774c507b82681e9bc9293f819ba92a2973b9bee8bb9ed2edd1359063cd6eb90",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 121
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl320",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl320.pdf",
+    "sha256": "27893481ae54ac207b8607d6bdde1bc5e16a9cc5bab14808c4eb97d35ca18009",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 47
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl335",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl335.pdf",
+    "sha256": "43c6ad8b4a353954e4a375c556d76d946197fd853c4d507bd4de780d218f1ced",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 27
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl350",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl350.pdf",
+    "sha256": "1f500181d3fe065f681a4c81b4019962b44917c59ac6c77a86144e4c81a4be2d",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 145
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl355",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl355.pdf",
+    "sha256": "da871c48792c6dd8488fe6edd45bbbc6636c64b9924b788d8c4f74907d32e70d",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "court-fl360",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl360.pdf",
+    "sha256": "52edb19fccbb517b11e83cac0a0a42c34cbb21e63080543537f09c29add4584a",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 7
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl370",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl370.pdf",
+    "sha256": "b036d6fb15a730a6ca6e165adfdd433b94013e2f940d3bf95fb4180c700a97f9",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 59
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl400",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl400.pdf",
+    "sha256": "ed986fb4daaf60d83d466478dd8dd2cc11dc45fd7eebfc4238fd4f2438cc6877",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 25
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl410",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl410.pdf",
+    "sha256": "74b2d392f28612882a80753d0c7b02a1255efe8eda6018d15ed4c209472201c1",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 37
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl420",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl420.pdf",
+    "sha256": "a9af392a2fe8cc9b7f1ca6c11d9dc4af375441954e682be51b5ba1ede7a3e6d5",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 43
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl430",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl430.pdf",
+    "sha256": "6dffa21a2b487c0b6df996a51f3b1edd9244b6def21a9801c19296d43a0fc0cc",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 84
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl450",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl450.pdf",
+    "sha256": "364b87df51ce34f77b01ccc733d592e4e8dcddf6a1a6ccbd67e25640e85b5233",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 5
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl510",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl510.pdf",
+    "sha256": "4bcd88bdd6ed30d544a7aff42d1c3fb8034b79d48fa7d4ab42e36e7f5516e720",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 2
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl600",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl600.pdf",
+    "sha256": "a93c2047a0a41db43b2b4b341eb8454e89442d31cdaac63cb91b8f01b5f21bfd",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 160
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl610",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl610.pdf",
+    "sha256": "b7f9cd4419551aa349b7c728f31ab32039854cc7416a0371680ecd1293b1c1ff",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 70
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl640",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl640.pdf",
+    "sha256": "ba2dc4ba00bb8a255ee78c7f09c7117796ef3ecc446b31c36cd04e1fa9ca86ec",
+    "result": {
+      "status": "checked",
+      "C": "unconfirmed",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 73
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl660",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl660.pdf",
+    "sha256": "eb07634a4830be285a3ce014e984c04a6269c1781a065e1308e58c4e2f7a8841",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 10
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl670",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl670.pdf",
+    "sha256": "438d84e1c52528be7aa1686467fe248190abf559ef5504db13245b96e62d48f2",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 31
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl680",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl680.pdf",
+    "sha256": "30f888377310978adb53bb2b8cacd5ddf415edf739f03fc3caa69e03a63035c5",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 64
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl685",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl685.pdf",
+    "sha256": "5f75ca13c951d5c8e777c86578abd5c4b2788d451f89df1fa9592d02f9b4405d",
+    "result": {
+      "status": "checked",
+      "C": "absent",
+      "V": true,
+      "arrays": {
+        "XFA": 0,
+        "Fields": 1,
+        "Kids": 52
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-fl800",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/fl800.pdf",
+    "sha256": "996cf48047d19703208b4ead07a71e411c4442f9b917a62a15d367873cb27e53",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 42
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-pos010",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/pos010.pdf",
+    "sha256": "09b82292b517ea81b7a223a6902f44206645ce6ea8c5ede5b54b8d51bfddfa38",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 68
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-pos030",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/pos030.pdf",
+    "sha256": "0e3d9fe1f0a38847841a76723d7c7da02043bea98f45ab56ee3b6796ca3533f8",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 22
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-sc100",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/sc100.pdf",
+    "sha256": "ef3421b14ebf64dbf884566ff659b39776035ec5b6e6500be0af91e3cc15533c",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 52
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-sc104",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/sc104.pdf",
+    "sha256": "d2e4b384f91948b71cc0d331f41133e2893bb552dadd761616844ffc41c1689e",
+    "result": {
+      "status": "checked",
+      "C": "matched",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 30
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-sc130",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/sc130.pdf",
+    "sha256": "8b0a1e26ca92d81cd05620a1db10edbcfc0ca5e7a1c842971820ba44cc19d58a",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 41
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-sc200",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/sc200.pdf",
+    "sha256": "1f474900c7ba1cff6d6c463ae1c4454c4990468c31e5c0470a86d77faef9fae9",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 62
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "court-sum100",
+    "url": "https://courts.ca.gov/sites/default/files/courts/default/2024-11/sum100.pdf",
+    "sha256": "aa5b1a4933e81c40e16053c043e8ed9c460682da4e0986d6d6483a72c8245a8b",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 17
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "cra-gst190",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/gst190/gst190-fill-10-26e.pdf",
+    "sha256": "8283b3fbd6867270a3a2c829d0029c95a06c7a6090fbb47f324587bc294af856",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-gst44",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/gst44/gst44-fill-26e.pdf",
+    "sha256": "1edacb44c217244feccd2292517e645afa0f5486da52caee02db00701688a166",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-rc1",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc1/rc1-fill-11-25e.pdf",
+    "sha256": "5da75137902b1f4cb9cc905ec189b87c38edd45f8f59e2136bbdf58c8003af67",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-rc145",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc145/rc145-fill-19e.pdf",
+    "sha256": "a4c8a72ac797e47de60918630d895f2d552e7a2a140cf0404692923bfaf3fa62",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-rc151",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc151/rc151-fill-26e.pdf",
+    "sha256": "49ce5c3cebe82d7e83be0ad7976cf584c21ebc0a75a2409c54ad81eefdebb239",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-rc65",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc65/rc65-fill-26e.pdf",
+    "sha256": "a8a6674563be934a2bbe16d453d8172b544abec466c2102bc0d548d919ae181f",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-rc66",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/rc66/rc66-fill-26e.pdf",
+    "sha256": "39decbae23eec1bd047a90881206f573a07e77bb1ca6d29d907f963eb2a51a42",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t1-adj",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1-adj/t1-adj-fill-23e.pdf",
+    "sha256": "c02e43f3b21612d457bd649871070e3c07e335485b8f13d0f337389fb4603c7a",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t101",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t101/t101-fill-23e.pdf",
+    "sha256": "690e9a53d1766bd572ef69181d394585c062d3309bdc7a3c5e816f2dd4ca0bdd",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t1032",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-fill-25e.pdf",
+    "sha256": "c7ca11d6256823e9b8821fbef0fa987725e6e64dfd3dd9b3794bacd69c47ba9d",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t1135",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1135/t1135-fill-23e.pdf",
+    "sha256": "71c501496d4bf73eb553cf534eff4cb133d17437ee19b53c7261fbf7309589f1",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t1158",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1158/t1158-fill-25e.pdf",
+    "sha256": "7afeb3c4112d0e50d6345ad3a2deb1fe13ee47b52da5154bfc1d655719223763",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t1213",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1213/t1213-fill-26e.pdf",
+    "sha256": "8099fa9f6dc8166fae97fcfd55c5f0d9b470f3259b7145b8ff23c08f6ec55802",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t1223",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1223/t1223-fill-25e.pdf",
+    "sha256": "b0828092524ad8a5a640a5a8e9bc4f9e7aca4715dc31d805136ff3a0aa0cbc6d",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t1261",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1261/t1261-fill-25e.pdf",
+    "sha256": "aca970441f73295150d9913a8bb518e7ff1adf041fa5e55ade5f6321073610d5",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t137",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t137/t137-fill-25e.pdf",
+    "sha256": "86133bf46daefb541045728d18eae7db42837a1c63b626084760fc96f41a7845",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t183",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t183/t183-fill-26e.pdf",
+    "sha256": "5ef4c00725db097b2b3784e38eed1b36f61d2da2775e7042635053dd107155ca",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t2033",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2033/t2033-fill-25e.pdf",
+    "sha256": "63c51b2a21bb8f29da4e03c89157354f47142ba307b13164cf21b8d06473afa8",
+    "result": {
+      "status": "checked",
+      "C": "absolute",
+      "V": true,
+      "arrays": {
+        "XFA": 1,
+        "Fields": 1,
+        "Kids": 18
+      },
+      "indirect": []
+    }
+  },
+  {
+    "name": "cra-t2057",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2057/t2057-fill-25e.pdf",
+    "sha256": "eb1a02dff23389a6126b9a8299301d3dd57e1354eb8601012077dbf2bcdbb672",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t2091ind",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2091ind/t2091ind-fill-25e.pdf",
+    "sha256": "7896192312adc9e0324d0a1c481fab72d501905f1e2255a3abb0c2d17c970286",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t2125",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2125/t2125-fill-25e.pdf",
+    "sha256": "4645a511daf9f543a8560d053101e53d79d60d8443688ea7d39d71333b308584",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t2151",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2151/t2151-fill-25e.pdf",
+    "sha256": "8e6068e2a65301d2cc62857581d4a4d15f519c1679e7484524ed2f6e1c7b3518",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t2200",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2200/t2200-fill-25e.pdf",
+    "sha256": "2e62314526f7a6f3c3a64f49d962d70a109500898e263066d7a899484aeeee89",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t2201",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2201/t2201-fill-23e.pdf",
+    "sha256": "f3d998589724f57bc1f1d5d8127d004f04a24c332227a88ef5e027fa58e7a2c7",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t2202",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2202/t2202-fill-26e.pdf",
+    "sha256": "63526108d3e1f0d0ec23e4424f7841b8ef28aeb8c44eb9c08e52d7d8d0df52d1",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t2222",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t2222/t2222-fill-25e.pdf",
+    "sha256": "63f0577b006addb698d8b67dfe54b2865e05de9f968ac25fabd28a731f9ee690",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t4",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4/t4-fill-26e.pdf",
+    "sha256": "7ec003a892deaa170467b468ada33384bc64a3ded677be05af2e7d6757c8a94c",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t4a",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4a/t4a-fill-26e.pdf",
+    "sha256": "c6c86ef92b3860cf70a576abf185ca847ef4269b90c0fbb2d155b65fabf0ee30",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t4sum",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t4sum/t4sum-fill-26e.pdf",
+    "sha256": "e1f90adfee70679e564dc390814486fbe2910a43ed9b8d3d954bd5d25ab49c23",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t5",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5/t5-fill-26e.pdf",
+    "sha256": "60fdb351ec9f19739f7f7b1a00268ad79d4e9dad2442c919e201f23379aa4a34",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t5007",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5007/t5007-fill-26e.pdf",
+    "sha256": "4770a912d7c6e4f759e0d387c78d16a68978fc3745f6d619329d103762f12cde",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t5018",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t5018/t5018-fill-26e.pdf",
+    "sha256": "9276aa4949f03ab303b85ba7b225ce1bf19a19a85a5ff77950e3f3ae7552cf4f",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t657",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t657/t657-fill-25e.pdf",
+    "sha256": "0b59e3916350eace0def42573e866b058e257360ef4320c0913113082451a8e7",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t691",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t691/t691-fill-25e.pdf",
+    "sha256": "64c10c0cca5ceb7b4d46354c86734f00e85a253ad93b9aaac458320d83194341",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t776",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t776/t776-fill-25e.pdf",
+    "sha256": "16ac7e48b64c9f35d0f6713e2010b31dcb9f50f5074cda0a02d6a3c0af7bff2f",
+    "result": {
+      "status": "no-header"
+    }
+  },
+  {
+    "name": "cra-t777",
+    "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t777/t777-fill-25e.pdf",
+    "sha256": "defb73d32bc012f761bebd9157ec3634f7c573d07b416720b5232a4c7e2324bf",
+    "result": {
+      "status": "no-header"
+    }
+  }
+]

@@ -106,6 +106,10 @@ class FontResolver:
     def resolve_style(self, style: TextStyle, text: str = '') -> FontResolution:
         return self.resolve(style.font_family or '', text, bold=bool(style.bold), italic=bool(style.italic))
 
+    def inherits_face(self, reference: od.FontReference, origin: TextStyle, effective: TextStyle) -> bool:
+        return (bool(origin.bold) == bool(effective.bold) and bool(origin.italic) == bool(effective.italic)
+                and (origin.font_family or '').strip().casefold() == (effective.font_family or '').strip().casefold())
+
     def resolve(self, family: str, text: str = "", *, bold: bool = False, italic: bool = False) -> FontResolution:
         requested = family.strip() or "sans-serif"
         normalized = _normalize_family(requested)
@@ -165,15 +169,37 @@ def prepare_document_fonts(
     registry = resolver or FontResolver.system()
     # Resolve only font bindings in the private renderer view through the SDK cascade.
     if registry.supports_resource_references and next(od.iter_font_references(prepared, limits=limits), None) is not None:
-        context = DocumentModel(styles=prepared.styles, resources=prepared.resources)
+        # Never turn a propagated binding into a declaration for subsequent lookups.
+        context = DocumentModel(styles=document.styles, resources=document.resources)
+        origins: dict[str, TextStyle] = {}
+
+        def inherit(style: TextStyle, effective: TextStyle, paragraph_id: str | None = None) -> None:
+            reference = od.get_font_reference(effective, limits=limits)
+            if reference is None or od.get_font_reference(style, limits=limits) is not None:
+                return
+            # The SDK overlays the inline chain last. Find the nearest actual
+            # declaration in that chain before consulting the paragraph style.
+            for name in (style.properties.base_style_id, paragraph_id):
+                while name:
+                    checkpoint()
+                    source = context.styles[name]
+                    if od.get_font_reference(source, limits=limits) is not None:
+                        if name not in origins:
+                            origins[name] = od.resolve_style(context, name, limits=limits)
+                        if registry.inherits_face(reference, origins[name], effective):
+                            od.set_font_reference(style, reference, limits=limits)
+                        style.font_family = effective.font_family
+                        if style.bold is None:
+                            style.bold = effective.bold
+                        if style.italic is None:
+                            style.italic = effective.italic
+                        return
+                    name = source.properties.base_style_id
+
         for style in prepared.styles.values():
             checkpoint()
             effective = od.resolve_style(context, style, limits=limits)
-            reference = od.get_font_reference(effective, limits=limits)
-            if reference is not None:
-                od.set_font_reference(style, reference, limits=limits)
-                if style.font_family is None:
-                    style.font_family = effective.font_family
+            inherit(style, effective)
         for location in od.walk_model(prepared, limits=limits):
             checkpoint()
             paragraph = location.node
@@ -190,11 +216,7 @@ def prepare_document_fonts(
                 if identifier is None and not run.style.properties.base_style_id:
                     continue
                 effective = od.resolve_style(context, identifier, overrides=run.style, limits=limits)
-                reference = od.get_font_reference(effective, limits=limits)
-                if reference is not None:
-                    od.set_font_reference(run.style, reference, limits=limits)
-                    if run.style.font_family is None:
-                        run.style.font_family = effective.font_family
+                inherit(run.style, effective, identifier)
     report = FontResolutionReport()
     usages: dict[str, dict[str, object]] = {}
 

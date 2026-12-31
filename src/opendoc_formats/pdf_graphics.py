@@ -2,8 +2,35 @@
 
 from __future__ import annotations
 
+import hashlib
 import math
+import struct
 from typing import Any
+
+
+def glyph_digest(glyphs: Any) -> str:
+    from opendoc_formats.support.cancellation import checkpoint
+
+    digest = hashlib.sha256()
+    for glyph in glyphs:
+        checkpoint()
+        digest.update(struct.pack('>qq6d', glyph.unicode, glyph.glyph_id, *glyph.origin, *glyph.bbox))
+    return digest.hexdigest()
+
+
+def text_group_candidate(evidence: Any) -> bool:
+    """Request source verification for a text-only page. Never authorize rendering here."""
+    if not isinstance(evidence, dict):
+        return False
+    states, paints = evidence.get('groups'), evidence.get('paints')
+    if not isinstance(states, list) or len(states) != 1 or not isinstance(states[0], dict):
+        return False
+    group = states[0]
+    return (group.get('device_page_group') is False and group.get('colorspace') == 'DeviceRGB'
+            and group.get('isolated') is True and group.get('knockout') is False
+            and group.get('opacity') == 1 and group.get('blendmode') == 0
+            and isinstance(paints, list) and bool(paints)
+            and all(isinstance(p, dict) and p.get('kind') == 'fill-text' for p in paints))
 
 
 def finite_number(value: Any) -> float:
@@ -12,7 +39,8 @@ def finite_number(value: Any) -> float:
     return float(value)
 
 
-def paint_clips(evidence: dict, sequence: int, kinds: set[str], *, compositing: bool = False) -> tuple[dict, list[dict]]:
+def paint_clips(evidence: dict[str, Any], sequence: int, kinds: set[str], *,
+                compositing: bool = False) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     if not isinstance(evidence, dict) or evidence.get('version') != 1 or evidence.get('unknown'):
         raise ValueError('Unknown native PDF graphics evidence')
     if evidence.get('unsupported_compositing'):
@@ -72,7 +100,7 @@ def paint_clips(evidence: dict, sequence: int, kinds: set[str], *, compositing: 
     return paint, result
 
 
-def rectangle_points(clip: dict) -> list[tuple[float, float]] | None:
+def rectangle_points(clip: dict[str, Any]) -> list[tuple[float, float]] | None:
     commands = clip['commands']
     if len(commands) == 6 and commands[-2] == ['L', *commands[0][1:]]:
         commands = commands[:-2] + [commands[-1]]

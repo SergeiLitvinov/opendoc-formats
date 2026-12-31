@@ -19,7 +19,7 @@ def extract_pdf_fonts(path: str | Path, *, limits: DocumentLimits | None = None,
     resources: dict[str, Resource] = {}
     seen: set[int] = set()
     total = 0
-    with fitz.open(path) as document:
+    with fitz.open(path) as document:  # type: ignore[no-untyped-call]
         for page in document:
             check_cancelled(cancelled, 'PDF font page')
             for entry in page.get_fonts(full=True):
@@ -37,7 +37,8 @@ def extract_pdf_fonts(path: str | Path, *, limits: DocumentLimits | None = None,
                     raise ArtifactLimitError('PDF font programs exceed embedded-byte budget',
                                              path=f'$.resources[{identifier!r}]', quota='embedded bytes',
                                              maximum=budget.max_embedded_bytes)
-                media = {'ttf': 'font/ttf', 'otf': 'font/otf', 'cff': 'application/font-cff'}.get(
+                media = {'ttf': 'font/ttf', 'otf': 'font/otf', 'cff': 'application/font-cff',
+                         'cid': 'application/font-cff'}.get(
                     extension, 'application/octet-stream')
                 resources[identifier] = Resource(identifier, ResourceKind.FONT, media_type=media, data=payload,
                                                  filename=f'{identifier}.{extension}',

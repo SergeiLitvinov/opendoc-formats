@@ -16,10 +16,18 @@ if TYPE_CHECKING:
 
 def inspect_pdf_source(data: bytes, limits: AnatomyLimits, capture: bool, *,
                        decode_streams: bool = False, object_streams: bool = False, resolve_records: bool = False,
-                       budget: SyntaxBudget | None = None,
+                       budget: SyntaxBudget | None = None, linearized_base: bool = False,
+                       diagnose_updates: bool = False, transitive_refs: bool = False,
                        ) -> tuple[tuple[BinaryItem, ...], dict[str, Any]]:
     from opendoc_formats.anatomy import BinaryItem
 
+    if budget is None:
+        budget = SyntaxBudget(limits.max_pdf_tokens, limits.max_pdf_depth)
+    if linearized_base:
+        from opendoc_formats.native.pdf_revision_inventory import linearized_length
+
+        full_size = len(data)
+        data = data[:linearized_length(data, budget, limits.max_part_bytes)]
     header = re.search(rb'%PDF-[12]\.[0-9]', data[:1024])
     if header is None:
         raise InvalidDocumentError('pdf:source: PDF header absent from first 1024 bytes')
@@ -29,8 +37,6 @@ def inspect_pdf_source(data: bytes, limits: AnatomyLimits, capture: bool, *,
     tail = data.rfind(b'startxref', max(0, eof-limits.max_part_bytes), eof)
     if tail < 0:
         raise InvalidDocumentError('pdf:source: terminal startxref not found in bounded tail')
-    if budget is None:
-        budget = SyntaxBudget(limits.max_pdf_tokens, limits.max_pdf_depth)
     parser = Parser(data, tail, limits.max_part_bytes, budget)
     if parser.take().value != b'startxref':
         raise InvalidDocumentError('pdf:source: invalid startxref')
@@ -41,8 +47,12 @@ def inspect_pdf_source(data: bytes, limits: AnatomyLimits, capture: bool, *,
         raise InvalidDocumentError('pdf:source: startxref outside source')
     startxref = offset
     pending: list[tuple[int, tuple[int, ...], bool]] = [(offset, (), False)]
+    deferred: list[tuple[int, tuple[int, ...], bool]] = []
+    waiting: set[int] = set()
+    order: dict[int, int] = {}
     seen: dict[int, dict[str, Any]] = {}
     expanded_primary: set[int] = set()
+    excluded = None
     items, sections = [], []
     total, count, decoded_total, decode_work_total = 0, 0, 0, 0
 
@@ -54,18 +64,21 @@ def inspect_pdf_source(data: bytes, limits: AnatomyLimits, capture: bool, *,
             raise InvalidDocumentError(f'pdf:byte={offset}: /{key} must be a direct nonnegative integer')
         return value
 
-    while pending:
+    while pending or deferred:
         checkpoint()
-        offset, ancestors, hybrid = pending.pop()
+        retry = not pending
+        offset, ancestors, hybrid = pending.pop() if pending else deferred.pop()
         if len(ancestors) >= limits.max_pdf_depth:
             raise ResourceLimitError(f'pdf:byte={offset}: max_pdf_depth exceeded by xref chain')
         if offset in ancestors:
             raise InvalidDocumentError(f'pdf:byte={offset}: cyclic xref links')
+        if not retry and offset in waiting:
+            raise UnsupportedDocumentError(f'pdf:byte={offset}: indirect xref Length has multiple declaration contexts')
         if not 0 <= offset < len(data):
             raise InvalidDocumentError(f'pdf:byte={offset}: xref link outside source')
         if offset in seen:
             length_source = seen[offset].get('length_source')
-            if length_source is not None and (not hybrid or length_source['table'] != ancestors[-1]):
+            if length_source is not None and (not hybrid or length_source.get('table') != ancestors[-1]):
                 raise UnsupportedDocumentError(f'pdf:byte={offset}: indirect xref Length has multiple declaration contexts')
             if hybrid and seen[offset]['kind'] != 'stream':
                 raise InvalidDocumentError(f'pdf:byte={offset}: XRefStm does not target a stream')
@@ -74,6 +87,7 @@ def inspect_pdf_source(data: bytes, limits: AnatomyLimits, capture: bool, *,
                 if seen[offset]['prev'] is not None:
                     pending.append((seen[offset]['prev'], (*ancestors, offset), False))
             continue
+        order.setdefault(offset, len(order))
         parser = Parser(data, offset, limits.max_part_bytes, budget)
         first = parser.take()
         if first.start != offset:
@@ -82,6 +96,8 @@ def inspect_pdf_source(data: bytes, limits: AnatomyLimits, capture: bool, *,
         stream_details: dict[str, Any] = {}
         stream = first.kind == 'integer'
         if stream:
+            if offset and data[offset-1:offset].isdigit():
+                raise InvalidDocumentError(f'pdf:byte={offset}: xref pointer splits an object number')
             object_number = first.value
             generation = parser.take('integer').value
             if object_number <= 0 or not 0 <= generation <= 65535 or parser.take().value != b'obj':
@@ -103,16 +119,49 @@ def inspect_pdf_source(data: bytes, limits: AnatomyLimits, capture: bool, *,
                 stream_start = parser.pos+(2 if data[parser.pos:parser.pos+2] == b'\r\n' else 1)
                 length_source = None
                 length = dictionary.get('Length')
-                if (hybrid and isinstance(length, Reference) and header[0].startswith(b'%PDF-1.')
-                        and seen[ancestors[-1]]['kind'] == 'table'):
-                    length_source = hybrid_length(data, length, seen[ancestors[-1]],
+                if (isinstance(length, Reference) and header[0].startswith(b'%PDF-1.')
+                        and (not hybrid or seen[ancestors[-1]]['kind'] == 'table')):
+                    if hybrid:
+                        declaration = seen[ancestors[-1]]
+                    else:
+                        prior = integer(dictionary, 'Prev', optional=True)
+                        if prior is None or 'XRefStm' in dictionary:
+                            raise UnsupportedDocumentError(f'pdf:byte={offset}: indirect primary xref Length requires Prev only')
+                        declared_size = integer(dictionary, 'Size')
+                        if (prior >= offset or length.object == object_number
+                                or declared_size is None or not 0 < length.object < declared_size):
+                            raise InvalidDocumentError(f'pdf:byte={offset}: invalid primary xref Length dependency')
+                        declaration = dict(kind='stream', offset=offset, end=stream_start, prev=prior)
+                        if not retry:
+                            pending.append((prior, (*ancestors, offset), False))
+                    length_source = hybrid_length(data, length, declaration, seen=seen,
                                                   part_limit=limits.max_part_bytes, budget=budget)
+                    if length_source is None:
+                        if retry or not pending:
+                            raise UnsupportedDocumentError(f'pdf:byte={offset}: unresolved indirect xref Length')
+                        # Revisit oldest dependencies first after the primary walk.
+                        deferred.append((offset, ancestors, hybrid))
+                        waiting.add(offset)
+                        total += stream_start-offset
+                        if total+decode_work_total > limits.max_total_bytes:
+                            raise ResourceLimitError(f'pdf:byte={offset}: max_total_bytes exceeded')
+                        continue
                     total += length_source['end']-length_source['offset']
                     count += 1
+                isolate = None
+                if diagnose_updates and hybrid and ancestors == (startxref,) and dictionary.get('Size') == 1:
+                    parent = seen[startxref]
+                    if (parent['kind'] == 'table' and not parent['entries'] and parent['size'] == object_number+1
+                            and parent['prev'] is not None and parent['prev'] < offset < startxref
+                            and dictionary.get('Prev') == parent['prev'] and dictionary.get('Index') == [object_number, 1]
+                            and generation == 0 and length_source is None):
+                        isolate = object_number
                 entries, end, stream_details = decode_xref(
                     data, stream_start, dictionary, part_limit=limits.max_part_bytes,
+                    isolate_self=isolate,
                     byte_limit=limits.max_total_bytes-total-decode_work_total-(stream_start-offset),
                     item_limit=limits.max_items-count-1, budget=budget, length_source=length_source)
+                stream_details.update(stream_object=object_number, stream_generation=generation)
                 if length_source is not None:
                     if length_source['offset'] < end and length_source['end'] > offset:
                         raise InvalidDocumentError(f'pdf:byte={offset}: indirect xref Length overlaps its stream')
@@ -120,6 +169,9 @@ def inspect_pdf_source(data: bytes, limits: AnatomyLimits, capture: bool, *,
                 if end-offset > limits.max_part_bytes:
                     raise ResourceLimitError(f'pdf:byte={offset}: max_part_bytes exceeded by xref stream')
                 count += len(entries)
+                if isolate is not None:
+                    count += 1
+                    excluded = isolate
                 decoded_total += stream_details['decoded_bytes']
                 decode_work_total += stream_details['decode_work_bytes']
                 kind = 'pdf-xref-stream'
@@ -180,12 +232,23 @@ def inspect_pdf_source(data: bytes, limits: AnatomyLimits, capture: bool, *,
         sections.append(section)
         seen[offset] = section
         path = (*ancestors, offset)
-        if previous is not None and not hybrid:
+        if previous is not None and not hybrid and 'length_source' not in section:
             pending.append((previous, path, False))
         if not hybrid:
             expanded_primary.add(offset)
         if supplement is not None:
             pending.append((supplement, path, True))
+    if waiting:
+        # Preserve declaration order in both the API and downstream object resolution.
+        pairs = sorted(zip(sections, items, strict=True), key=lambda pair: order[pair[0]['offset']])
+        sections = [s for s, _ in pairs]
+        items = [item for _, item in pairs]
+    if excluded is not None:
+        for candidate in sections:
+            for record in candidate['entries']:
+                checkpoint()
+                if record['object'] == excluded:
+                    raise InvalidDocumentError('excluded xref object has another declaration')
     resolution: dict[str, Any] = {'xref_resolution_requested': False}
     if resolve_records:
         from opendoc_formats.native.pdf_xref_state import resolve_xrefs
@@ -198,8 +261,20 @@ def inspect_pdf_source(data: bytes, limits: AnatomyLimits, capture: bool, *,
 
         additional, object_details = inspect_object_streams(
             data, sections, limits, capture, budget, limits.max_items-count,
-            limits.max_total_bytes-total-decode_work_total)
+            limits.max_total_bytes-total-decode_work_total, transitive_refs=transitive_refs)
         items.extend(additional)
+    if excluded is not None:
+        updates = object_details.get('object_stream_revision_ranges', [])
+        if not updates or updates[-1].get('primary_xref') != startxref or 'inner_xref' not in updates[-1]:
+            raise InvalidDocumentError('unconfirmed split hybrid update')
+        resolution.update(excluded_xref_objects=[excluded], xref_record_selection_complete=False)
+    if linearized_base:
+        ranges = object_details.get('object_stream_revision_ranges', [])
+        if (len(ranges) != 1 or ranges[0]['layout'] != 'linearized' or ranges[0]['end'] != len(data)
+                or object_details.get('object_stream_revision_stop_reason')):
+            raise InvalidDocumentError('unconfirmed linearized base revision')
+        object_details['linearized_base'] = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
+                                            'uninspected_tail_bytes': full_size-len(data)}
     return tuple(items), {'representation': 'physical-xref-sections-and-source-dictionaries',
                           'header_offset': header.start(), 'header': header[0].decode('ascii'),
                           'startxref': startxref, 'terminal_eof_offset': eof,

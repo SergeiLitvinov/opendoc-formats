@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "opendoc-formats"
-version = "0.1.0"
+version = "0.1.1"
 description = "Document format readers and writers built on OpenDoc: formats, structure, transition"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -23,7 +23,7 @@ classifiers = [
     "Typing :: Typed",
     "Topic :: Text Processing :: General",
 ]
-dependencies = ["opendoc-model==0.1.0"]
+dependencies = ["opendoc-model==0.1.2"]
 
 [project.optional-dependencies]
 pdf-text = ["pypdf>=4"]
@@ -53,9 +53,10 @@ Changelog = "https://github.com/SergeiLitvinov/opendoc-formats/blob/main/docs/de
 where = ["src"]
 
 [tool.uv.sources]
-opendoc-model = { url = "https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.0/opendoc_model-0.1.0-py3-none-any.whl" }
+opendoc-model = { url = "https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.2/opendoc_model-0.1.2-py3-none-any.whl" }
 
 [tool.ruff]
+cache-dir = ".opendoc-formats/cache/ruff"
 line-length = 130
 target-version = "py311"
 extend-exclude = [".opendoc-formats", "build", "dist"]
@@ -63,6 +64,7 @@ extend-exclude = [".opendoc-formats", "build", "dist"]
 select = ["E", "F", "I", "N", "W", "BLE", "ANN"]
 
 [tool.pytest.ini_options]
+cache_dir = ".opendoc-formats/cache/pytest"
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "--import-mode=importlib"
@@ -80,6 +82,7 @@ tmp_path_retention_policy = "failed"
 "opendoc_formats.readers" = ["lua-filters/*.lua"]
 
 [tool.mypy]
+cache_dir = ".opendoc-formats/cache/mypy"
 python_version = "3.11"
 strict = true
 follow_imports = "silent"
@@ -91,6 +94,12 @@ files = [
     "src/opendoc_formats/ooxml/pptx_gradient.py",
     "src/opendoc_formats/writers/pptx_background_writer.py",
     "src/opendoc_formats/native/pdf_object_links.py",
+    "src/opendoc_formats/native/pdf_hint_records.py",
+    "src/opendoc_formats/native/pdf_hint_resources.py",
+    "src/opendoc_formats/native/pdf_hint_semantics.py",
+    "src/opendoc_formats/native/pdf_hint_content.py",
+    "src/opendoc_formats/native/pdf_hint_images.py",
+    "src/opendoc_formats/native/pdf_revision_inventory.py",
     "src/opendoc_formats/native/pdf_current_parameters.py",
     "src/opendoc_formats/native/pdf_extends.py",
     "src/opendoc_formats/native/docx_uri.py",

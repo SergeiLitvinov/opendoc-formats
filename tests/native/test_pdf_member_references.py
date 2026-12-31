@@ -1,4 +1,4 @@
-"""Decoded references bind declarations in their own xref context, never target bodies."""
+"""Decoded references bind bodies only inside verified revision boundaries."""
 
 import hashlib
 import json
@@ -50,7 +50,9 @@ def test_exact_reference_ranges_ignore_strings_hex_names_and_comments(flate, cap
             span = row['target_decoded_range']
             assert decoded[span['start']:span['end']] == b'(Own second member)'
     assert all(row['reference'] in references and row['source_member_locator'] == member.locator for row in rows)
-    assert all(not row['target_body_resolved'] and not row['ownership_proven'] for row in rows)
+    for row in rows:
+        matched = row['status'].startswith('matched-')
+        assert row['target_body_resolved'] is matched and row['ownership_proven'] is matched
     assert details['object_stream_target_header_work_bytes'] == len(b'1 0 obj\n')
     assert not details['object_stream_reference_links_assessed']
     assert details['object_stream_bound_member_reference_declarations_assessed']
@@ -80,7 +82,7 @@ def test_inherited_source_references_select_current_target_without_overwriting_h
     assert active['status'] == {'same': 'matched-uncompressed-declaration',
                                 'changed-generation': 'generation-mismatch', 'free': 'free-target',
                                 'unknown': 'unknown-target', 'compressed': 'matched-compressed-declaration'}[state]
-    assert not active['target_body_resolved']
+    assert active['target_body_resolved'] is (state == 'same')
     if state == 'same':
         assert active['target_offset'] == changed_offset != historical['target_offset']
         for row in (historical, active):
@@ -128,7 +130,8 @@ def test_uncompressed_target_body_reports_exact_range_or_reason(body, status):
     historical, current = dict(inspect(source).details)['compressed_member_reference_declarations']
     assert historical['target_body_status'] == 'matched-ordinary-body'
     assert current['target_header_status'] == 'matched-header' and current['target_body_status'] == status
-    assert not current['target_body_resolved'] and not current['ownership_proven']
+    matched = status in {'matched-ordinary-body', 'matched-stream-body'}
+    assert current['target_body_resolved'] is matched and current['ownership_proven'] is matched
     if status in {'matched-ordinary-body', 'matched-stream-body'}:
         assert current['target_object_range'] == {'offset': offset, 'length': len(target)}
         assert current['target_object_sha256'] == hashlib.sha256(target).hexdigest()
@@ -161,6 +164,8 @@ def test_indirect_stream_length_uses_each_revision_selection(state):
     active, = [row for row in rows if row['primary_xref'] == current]
     assert historical['target_body_status'] == 'matched-stream-body'
     assert historical['target_stream_length_observation']['offset'] == scalar
+    assert historical['target_body_resolved'] and historical['target_revision_xref'] == intermediate
+    assert active['target_body_resolved'] is (state == 'same')
     assert active['target_body_status'] == {'same': 'matched-stream-body', 'changed': 'invalid-body-syntax',
                                            'free': 'invalid-indirect-stream-length'}[state]
     if state != 'free':
@@ -237,6 +242,8 @@ def test_stream_length_from_compressed_member_uses_selected_member_identity(stat
         assert row['target_body_status'] == status
         if state == 'inherited':
             observation = row['target_stream_length_observation']
+            assert row['ownership_proven'] and row['target_body_resolved']
+            assert observation['ownership_proven'] and observation['revision_xref'] == previous
             assert observation['primary_xref'] == current and observation['selected_xref'] == previous
             assert observation['value'] == 6 and observation['sha256'] == hashlib.sha256(b'6').hexdigest()
             assert row['target_object_sha256'] == hashlib.sha256(target).hexdigest()
@@ -255,8 +262,10 @@ def test_current_reference_projection_requires_confirmed_source_container_parame
     details = dict(inspect(source).details)
     rows = details['compressed_member_reference_declarations']
     assert len([row for row in rows if row['source_context'] == 'historical']) == 1
-    assert len([row for row in rows if row['source_context'] == 'current']) == (1 if state == 'same' else 0)
-    if state != 'same':
+    assert len([row for row in rows if row['source_context'] == 'current']) == (0 if state == 'unsupported' else 1)
+    if state == 'changed':
+        assert len({row['source_member_locator'] for row in rows}) == 2
+    if state == 'unsupported':
         assert details['compressed_object_current_links'][0]['status'].startswith('container-')
 
 
@@ -280,7 +289,7 @@ def test_inherited_target_requires_a_member_check_in_the_same_projection():
     ]
     assert len({row['target_member_locator'] for row in relevant}) == 1
     assert len(rows) == 5  # A target check does not traverse its own references.
-    assert all(not row['target_body_resolved'] for row in rows)
+    assert all(row['target_body_resolved'] and row['target_revision_xref'] == previous for row in rows)
 
 
 @pytest.mark.parametrize('state', ['inherited', 'same', 'changed', 'unsupported'])
@@ -304,13 +313,14 @@ def test_intermediate_revision_requires_matching_scalar_value(state):
     row, = [row for row in details['compressed_object_links'] if row['primary_xref'] == intermediate]
     references = details['compressed_member_reference_declarations']
     assert any(ref['primary_xref'] == latest(original) for ref in references)
-    matched = state in {'inherited', 'same'}
+    matched = state != 'unsupported'
     assert any(ref['primary_xref'] == intermediate for ref in references) is matched
     assert ('member_locator' in row) is matched
-    assert row['status'] == {'changed': 'container-changed-from-decoded-parameters',
-                             'unsupported': 'container-unsupported-historical-parameter'}.get(
-                                 state, 'matched-declared-member')
-    if state in {'same', 'changed'}:
+    assert row['status'] == ('matched-declared-member' if matched else 'container-unsupported-historical-parameter')
+    if state == 'changed':
+        assert f'/xref={intermediate}/' in row['member_locator']
+        assert row['decoded_range']['end'] == int(value)
+    if state == 'same':
         assessment = row['historical_parameters']
         assert assessment['historical_parameter_values']['Length'] == int(value)
         observation, = assessment['source_integer_observations']['Length']
@@ -328,10 +338,17 @@ def test_intermediate_revision_requires_matching_scalar_value(state):
 
 
 @pytest.mark.parametrize('quota', ['max_items', 'max_pdf_tokens', 'max_total_bytes'])
-def test_reference_inventory_and_projections_share_exact_global_quotas(monkeypatch, quota):
+@pytest.mark.parametrize('transitive', [False, True])
+@pytest.mark.parametrize('profile', ['ordinary', 'xref', 'compressed-length'])
+def test_reference_inventory_and_projections_share_exact_global_quotas(monkeypatch, quota, transitive, profile):
     from opendoc_formats.native import pdf_object_streams
+    from tests.native.test_pdf_stream_ownership import indirect
 
-    source, _, _ = custom_stream_pdf(members=[b'<< /Title (Own) /Refs [1 0 R 7 0 R] >>'], flate=False)
+    if profile == 'compressed-length':
+        source, _ = indirect()
+    else:
+        body = b'[6 0 R]' if profile == 'xref' else b'<< /Title (Own) /Refs [1 0 R 7 0 R] >>'
+        source, _, _ = custom_stream_pdf(members=[body], flate=False)
     original, measured = pdf_object_streams.declared_object_links, {}
 
     def observe(*args, **kwargs):
@@ -340,7 +357,7 @@ def test_reference_inventory_and_projections_share_exact_global_quotas(monkeypat
         return result
 
     monkeypatch.setattr(pdf_object_streams, 'declared_object_links', observe)
-    baseline = inspect(source)
+    baseline = inspect(source, pdf_transitive_refs=transitive)
     details = dict(baseline.details)
     if quota == 'max_pdf_tokens':
         maximum = measured['tokens']
@@ -352,9 +369,10 @@ def test_reference_inventory_and_projections_share_exact_global_quotas(monkeypat
     else:
         maximum = sum(item.size for item in baseline.items if item.kind == 'pdf-xref-stream')
         maximum += details['xref_decode_work_bytes']+details['object_stream_work_bytes']
-    assert inspect(source, limits=replace(AnatomyLimits(), **{quota: maximum})).to_dict() == baseline.to_dict()
+    assert inspect(source, pdf_transitive_refs=transitive,
+                   limits=replace(AnatomyLimits(), **{quota: maximum})).to_dict() == baseline.to_dict()
     with pytest.raises(ResourceLimitError, match=quota):
-        inspect(source, limits=replace(AnatomyLimits(), **{quota: maximum-1}))
+        inspect(source, pdf_transitive_refs=transitive, limits=replace(AnatomyLimits(), **{quota: maximum-1}))
 
 
 def test_cancel_during_member_reference_observation_preserves_source(monkeypatch):

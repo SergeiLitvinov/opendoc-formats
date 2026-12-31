@@ -14,6 +14,38 @@ from tests.binary_fixtures import zip_bytes
 from tools.docx_whitespace_acceptance import original
 
 
+def test_legacy_flat_profiles_export_without_mutating_the_input(tmp_path):
+    from opendoc_formats.ooxml.docx_whitespace import TEXT_KEY
+    from opendoc_formats.ooxml.page_geometry import KEY as PAGE_KEY
+
+    source = tmp_path/'source.docx'
+    source.write_bytes(original('absent', {}, '\u00a0text\u00a0'))
+    model = read_document(source).document
+    section = model.sections[0]
+    run = section.blocks[0].content[1]
+    assert od.check_extensions(model, []).success
+    for bag, key in [(model.metadata, KEY), (model.metadata, SETTINGS_KEY),
+                     (section.properties, PAGE_KEY), (run.properties, TEXT_KEY)]:
+        assert bag[key]['profile'] == key
+        bag[key]['format'] = bag[key].pop('profile')
+    legacy = od.document_to_json(model)
+    restored = od.document_from_json(legacy)
+    target = tmp_path/'restored.docx'
+    report = write_document(restored, target)
+    assert report.success, report.issues
+    assert od.document_to_json(restored) == legacy
+    reopened = read_document(target).document
+    assert od.check_extensions(reopened, []).success
+    assert reopened.sections[0].blocks[0].content[1].text == run.text
+
+
+@pytest.mark.parametrize('extra', [{'profile': KEY}, {'data': {}}])
+def test_legacy_profile_cannot_hide_a_second_declaration(extra):
+    from opendoc_formats.ooxml.docx_profile import matches_profile
+
+    assert not matches_profile({'format': KEY, 'version': 1, **extra}, KEY)
+
+
 def source_with_settings(content):
     data = original('absent', {}, '  A  B  ')
     with ZipFile(BytesIO(data)) as archive:
@@ -234,7 +266,7 @@ def test_absence_is_captured_before_lazy_styles_and_survives_two_public_cycles(t
     imported = read_document(source)
     assert imported.success, imported.issues
     model = imported.document
-    assert model.metadata[KEY] == {'format': KEY, 'version': 1, 'styles_present': styles_part,
+    assert model.metadata[KEY] == {'profile': KEY, 'version': 1, 'styles_present': styles_part,
                                    'doc_defaults_present': False}
     assert '__doc_defaults__' not in model.styles
     for cycle in range(2):

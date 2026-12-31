@@ -452,7 +452,8 @@ def inspect_binary(source: Source, *, container: str | None = None, limits: Anat
                    parse_xml: bool = True, capture: bool = False, sfnt_checksums: bool = False,
                    sfnt_structure: bool = False,
                    pdf_source: bool = False, pdf_decode_xrefs: bool = False, pdf_object_streams: bool = False,
-                   pdf_resolve_xrefs: bool = False,
+                   pdf_resolve_xrefs: bool = False, pdf_linearized_base: bool = False,
+                   pdf_diagnose_updates: bool = False, pdf_transitive_refs: bool = False,
                    sfnt_face_index: int | None = None,
                    cancelled: Callable[[], bool] | None = None) -> BinarySnapshot:
     """Inspect inert native content, optionally decoding PDF xrefs and physical ObjStm members; never page execution."""
@@ -460,7 +461,8 @@ def inspect_binary(source: Source, *, container: str | None = None, limits: Anat
             or type(capture) is not bool or type(sfnt_checksums) is not bool
             or type(sfnt_structure) is not bool or type(pdf_source) is not bool
             or type(pdf_decode_xrefs) is not bool or type(pdf_object_streams) is not bool
-            or type(pdf_resolve_xrefs) is not bool):
+            or type(pdf_resolve_xrefs) is not bool or type(pdf_linearized_base) is not bool
+            or type(pdf_diagnose_updates) is not bool or type(pdf_transitive_refs) is not bool):
         raise TypeError('Expected AnatomyLimits and boolean inspection flags')
     if sfnt_face_index is not None:
         positive_int(sfnt_face_index, 'sfnt_face_index', zero=True)
@@ -468,8 +470,14 @@ def inspect_binary(source: Source, *, container: str | None = None, limits: Anat
         raise ValueError('pdf_decode_xrefs requires pdf_source=True')
     if pdf_object_streams and not pdf_decode_xrefs:
         raise ValueError('pdf_object_streams requires pdf_decode_xrefs=True')
+    if pdf_transitive_refs and not pdf_object_streams:
+        raise ValueError('pdf_transitive_refs requires pdf_object_streams=True')
     if pdf_resolve_xrefs and not pdf_decode_xrefs:
         raise ValueError('pdf_resolve_xrefs requires pdf_decode_xrefs=True')
+    if pdf_linearized_base and not pdf_object_streams:
+        raise ValueError('pdf_linearized_base requires pdf_object_streams=True')
+    if pdf_diagnose_updates and (not pdf_object_streams or pdf_linearized_base):
+        raise ValueError('pdf_diagnose_updates requires full-file pdf_object_streams=True')
     if container not in (None, 'zip', 'pdf', 'cfbf', 'sfnt', 'ole-native', 'png'):
         raise ValueError('Binary inspection supports container=zip, pdf, cfbf, sfnt, ole-native or png')
     with cancellation_scope(cancelled, 'Binary inspection', inherit=True):
@@ -521,7 +529,10 @@ def inspect_binary(source: Source, *, container: str | None = None, limits: Anat
                     from opendoc_formats.native.pdf_revisions import inspect_pdf_source
 
                     items, details = inspect_pdf_source(data, limits, capture, decode_streams=pdf_decode_xrefs,
-                                                       object_streams=pdf_object_streams, resolve_records=pdf_resolve_xrefs)
+                                                       object_streams=pdf_object_streams, resolve_records=pdf_resolve_xrefs,
+                                                       linearized_base=pdf_linearized_base,
+                                                       diagnose_updates=pdf_diagnose_updates,
+                                                       transitive_refs=pdf_transitive_refs)
                 else:
                     items, details = _pdf_items(data, limits, capture)
                 opc = None

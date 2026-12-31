@@ -1,0 +1,46 @@
+{
+  "bookmarks": {
+    "edges_per_projection": 268,
+    "edges_sha256": "7eb31ed3c47955cb38caa7244241aa094a00cf5cd94f7bad6334ab3b8fcd8371",
+    "additional_edges": 34,
+    "nodes": 222,
+    "cycles": 118,
+    "reused": 209,
+    "unresolved": 0,
+    "max_depth": 8,
+    "direct_edges": 502
+  },
+  "w3c-tables": {
+    "edges_per_projection": 281,
+    "edges_sha256": "7666a00b28685d624f653475086f02ee55176217c01bfd7d0c0294f6775736f3",
+    "additional_edges": 28,
+    "nodes": 226,
+    "cycles": 154,
+    "reused": 194,
+    "unresolved": 0,
+    "max_depth": 6,
+    "direct_edges": 534
+  },
+  "fw9": {
+    "edges_per_projection": 2681,
+    "edges_sha256": "0093d4ca55aa33d572d868bcfe74a6567c8851bdd90ef8d6e4cf9fad97ab3b18",
+    "additional_edges": 100,
+    "nodes": 2098,
+    "cycles": 1526,
+    "reused": 1745,
+    "unresolved": 0,
+    "max_depth": 15,
+    "direct_edges": 5262
+  },
+  "f4506t": {
+    "edges_per_projection": 1280,
+    "edges_sha256": "9602fe3e9bc0d8b9a54b9eb6173529abc177f005e40513de56945d010f882f3c",
+    "additional_edges": 62,
+    "nodes": 1000,
+    "cycles": 724,
+    "reused": 850,
+    "unresolved": 0,
+    "max_depth": 14,
+    "direct_edges": 2498
+  }
+}

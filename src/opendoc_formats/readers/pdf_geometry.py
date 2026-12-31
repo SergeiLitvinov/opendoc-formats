@@ -127,7 +127,9 @@ def extract_pdf_geometry(path: str | Path, *, exclude_interactions: bool = False
                          cancelled: Callable[[], bool] | None = None) -> PdfGeometryDocument:
     """Извлечь координатную структуру PDF через PyMuPDF."""
 
-    import pymupdf as fitz  # type: ignore[import-not-found]
+    import pymupdf
+
+    fitz: Any = pymupdf
 
     check_cancelled(cancelled, 'PDF geometry')
     source = Path(path)
@@ -149,6 +151,12 @@ def extract_pdf_geometry(path: str | Path, *, exclude_interactions: bool = False
             raw = page.get_text("dict", sort=False, flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_MEDIABOX_CLIP,
                                 clip=fitz.INFINITE_RECT()) or {}
             check_cancelled(cancelled, 'PDF native text extraction')
+            expected_spans = script_spans(raw)
+            if expected_spans is not None:
+                flags = (fitz.TEXTFLAGS_DICT & ~fitz.TEXT_MEDIABOX_CLIP) | fitz.TEXT_INHIBIT_SPACES
+                native = page.get_text('dict', sort=False, flags=flags, clip=fitz.INFINITE_RECT())
+                if measured_spans(native) == expected_spans:
+                    raw = native
             text_blocks: list[PdfTextBlockGeometry] = []
             image_blocks: list[PdfImageGeometry] = []
             for block_index, block in enumerate(raw.get("blocks", [])):
@@ -271,7 +279,7 @@ def _find_tables(page: Any, warnings: list[str], page_number: int, *,
 
 
 def _filled_rectangles(page: Any, cancelled: Callable[[], bool] | None) -> list[PdfBox]:
-    rectangles = set()
+    rectangles: set[PdfBox] = set()
     for drawing in page.get_drawings():
         check_cancelled(cancelled, 'PDF table fill')
         if drawing['type'] == 'f' and drawing.get('fill_opacity', 1) > 0:
@@ -386,7 +394,13 @@ def _text_table_keeps_words(table: Any, words: Any) -> bool:
         start = x0
         if previous is not None and previous[5:7] == word[5:7]:
             gap = x0 - previous[2]
-            if 0 <= gap < min(y1-y0, previous[3]-previous[1]) / 3:
+            # A single Courier space is wider than a third of the line
+            # height. Confirm the same pitch on both sides of the gap.
+            pitch = (x1-x0) / max(1, len(word[4]))
+            prior_pitch = (previous[2]-previous[0]) / max(1, len(previous[4]))
+            single_space = (0 < pitch < min(y1-y0, previous[3]-previous[1])
+                            and abs(pitch-prior_pitch) < .01 and abs(gap-pitch) < .01)
+            if 0 <= gap < min(y1-y0, previous[3]-previous[1]) / 3 or single_space:
                 start = previous[2]
         previous = word
         center = (y0 + y1) / 2
@@ -499,6 +513,33 @@ def _table_axes(table: Any) -> tuple[list[list[str]], list[int], list[int]]:
         row.extend([""] * (column_count - len(row)))
     column_indices = [index for index in range(column_count) if any(rows[row][index] for row in row_indices)]
     return rows, row_indices, column_indices
+
+
+def measured_spans(raw: dict[str, Any]) -> list[dict[str, Any]]:
+    """Flatten measured text without reordering blocks."""
+    result: list[dict[str, Any]] = []
+    for block in raw.get('blocks', []):
+        for line in block.get('lines', []):
+            result.extend(line['spans'])
+    return result
+
+
+def script_spans(raw: dict[str, Any]) -> list[dict[str, Any]] | None:
+    """Identify isolated synthetic spaces between stacked scripts and a returning baseline."""
+    skip = set()
+    spans = measured_spans(raw)
+    for i in range(3, len(spans)-1):
+        gap = spans[i]
+        if gap.get('text') != ' ' or not gap.get('char_flags', 0) & 512:
+            continue
+        base, first, second = spans[i-3:i]
+        tail = spans[i+1]
+        y = base['origin'][1]
+        if (tail['origin'][1] == y and (first['origin'][1]-y)*(second['origin'][1]-y) < 0
+                and max(first['size'], second['size']) < base['size']
+                and max(first['bbox'][0], second['bbox'][0]) < min(first['bbox'][2], second['bbox'][2])):
+            skip.add(i)
+    return [s for i, s in enumerate(spans) if i not in skip] if skip else None
 
 
 def _text_block(block: dict[str, Any], number: int) -> PdfTextBlockGeometry:

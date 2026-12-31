@@ -10,15 +10,20 @@ from opendoc_formats.native.sfnt import inspect_sfnt, read_face_metrics
 from opendoc_formats.support.cancellation import cancellation_requested, checkpoint
 
 
-def read_ligature_mapping(data: bytes) -> dict[int, str]:
-    """Match the existing unambiguous policy for static post-1/2/3/4 standalone TrueType."""
+def read_ligature_mapping(data: bytes, *, fixed_cff: bool = False) -> dict[int, str]:
+    """Match the existing unambiguous policy for static TrueType and opt-in fixed OpenType CFF."""
     inventory = inspect_sfnt(data, cancelled=cancellation_requested)
     tables = {table.tag: table for table in inventory.tables}
     if 'GSUB' not in tables:
         return {}
-    if inventory.sfnt_version != '00010000' or any(tag in tables for tag in ('CFF ', 'CFF2')):
+    if fixed_cff:
+        from opendoc_formats.fonts.fixed_cff import check_opentype
+
+        check_opentype(data)
+    elif inventory.sfnt_version != '00010000' or any(tag in tables for tag in ('CFF ', 'CFF2')):
         raise UnsupportedDocumentError('sfnt:GSUB: native glyph identity requires standalone TrueType')
-    read_face_metrics(data, cancelled=cancellation_requested)  # Excludes variations and unknown face profiles.
+    else:
+        read_face_metrics(data, cancelled=cancellation_requested)
     if struct.unpack_from('>I', data, tables['post'].offset)[0] not in (0x10000, 0x20000, 0x30000, 0x40000):
         raise UnsupportedDocumentError('sfnt:GSUB: native glyph identity requires post version 1/2/3/4')
     glyphs = struct.unpack_from('>H', data, tables['maxp'].offset+4)[0]

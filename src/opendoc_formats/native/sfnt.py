@@ -294,6 +294,11 @@ def read_face_metrics(data: bytes, *, cancelled: Callable[[], bool] | None = Non
         variation = tables['fvar']
         inspect_fvar_table(memoryview(data)[variation.offset:variation.offset+variation.length], cancelled=cancelled)
 
+    return _base_metrics(data, tables, cancelled)
+
+
+def _base_metrics(data: bytes, tables: dict[str, SfntTable],
+                  cancelled: Callable[[], bool] | None) -> SfntFaceMetrics:
     def required(tag: str, minimum: int) -> SfntTable:
         check_cancel(cancelled)
         table = tables.get(tag)

@@ -7,6 +7,7 @@ from typing import Any
 from opendoc_model import DocumentModel
 from opendoc_model.diagnostics import ConversionReport, IssueSeverity
 
+from opendoc_formats.ooxml.docx_profile import matches_profile
 from opendoc_formats.support.cancellation import checkpoint
 
 KEY = 'opendoc_formats.docx_defaults'
@@ -25,7 +26,7 @@ def source_settings(document: Any) -> dict[str, Any]:
         present = False
     else:
         present = True
-    return {'format': SETTINGS_KEY, 'version': 1, 'settings_present': present}
+    return {'profile': SETTINGS_KEY, 'version': 1, 'settings_present': present}
 
 
 def restore_absent_settings(target: Any, document: DocumentModel, report: ConversionReport,
@@ -35,8 +36,7 @@ def restore_absent_settings(target: Any, document: DocumentModel, report: Conver
     state = document.metadata.get(SETTINGS_KEY)
     if state is None:
         return
-    if (not isinstance(state, dict) or state.get('format') != SETTINGS_KEY or type(state.get('version')) is not int
-            or state['version'] != 1 or type(state.get('settings_present')) is not bool):
+    if (not matches_profile(state, SETTINGS_KEY) or type(state.get('settings_present')) is not bool):
         report.add(IssueSeverity.ERROR, 'docx.settings', 'Invalid or unsupported source settings profile',
                    f'metadata[{SETTINGS_KEY}]')
         return
@@ -88,7 +88,7 @@ def source_defaults(document: Any) -> dict[str, Any]:
         part = document.part.part_related_by(RT.STYLES)
     except KeyError:
         part = None
-    return {'format': KEY, 'version': 1, 'styles_present': part is not None,
+    return {'profile': KEY, 'version': 1, 'styles_present': part is not None,
             'doc_defaults_present': part is not None and part.element.find(W+'docDefaults') is not None}
 
 
@@ -97,8 +97,7 @@ def restore_absent_defaults(target: Any, document: DocumentModel, report: Conver
     state = document.metadata.get(KEY)
     if state is None:
         return
-    if (not isinstance(state, dict) or state.get('format') != KEY or type(state.get('version')) is not int
-            or state['version'] != 1 or type(state.get('styles_present')) is not bool
+    if (not matches_profile(state, KEY) or type(state.get('styles_present')) is not bool
             or type(state.get('doc_defaults_present')) is not bool
             or (not state['styles_present'] and state['doc_defaults_present'])):
         report.add(IssueSeverity.ERROR, 'docx.defaults', 'Invalid or unsupported source defaults profile', f'metadata[{KEY}]')

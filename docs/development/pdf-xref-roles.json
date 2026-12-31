@@ -1,0 +1,635 @@
+{
+  "originals": {
+    "lin-delete-and-reuse": {
+      "primary": [
+        12987,
+        12309,
+        166,
+        10936
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "bookmarks": {
+      "primary": [
+        106256,
+        101743,
+        93823,
+        87799,
+        116,
+        82567
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "w3c-tables": {
+      "primary": [
+        66474,
+        116,
+        57301
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "fw9": {
+      "primary": [
+        140462,
+        116,
+        126278
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f4506t": {
+      "primary": [
+        679781,
+        116,
+        665618
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "i941": {
+      "primary": [
+        284311,
+        116,
+        279043
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f8275": {
+      "primary": [
+        74071,
+        116,
+        59947
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f8995": {
+      "primary": [
+        71930,
+        116,
+        57843
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f2848": {
+      "primary": [
+        142228,
+        130539,
+        116,
+        118794
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f3911": {
+      "primary": [
+        61021,
+        116,
+        49568
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f4506c": {
+      "primary": [
+        245481,
+        116,
+        233942
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f4506f": {
+      "primary": [
+        54780,
+        116,
+        42867
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f4852": {
+      "primary": [
+        81023,
+        116,
+        69558
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f8288a": {
+      "primary": [
+        98607,
+        116,
+        84445
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f8821": {
+      "primary": [
+        71938,
+        116,
+        60495
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f8822": {
+      "primary": [
+        80359,
+        116,
+        68877
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f8822b": {
+      "primary": [
+        78905,
+        116,
+        67429
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f8879c": {
+      "primary": [
+        80156,
+        116,
+        68265
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f8879s": {
+      "primary": [
+        80614,
+        116,
+        68787
+      ],
+      "supplements": {},
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f1040a--2010": {
+      "primary": [
+        222532,
+        222067,
+        204419,
+        200341,
+        116,
+        131623
+      ],
+      "supplements": {
+        "222358": [
+          222532
+        ],
+        "154018": [
+          204419
+        ],
+        "5288": [
+          116
+        ]
+      },
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f1040ez--2011": {
+      "primary": [
+        120922,
+        120476,
+        116,
+        92473
+      ],
+      "supplements": {
+        "120750": [
+          120922
+        ],
+        "3819": [
+          116
+        ]
+      },
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f1040sa--2011": {
+      "primary": [
+        99100,
+        98655,
+        116,
+        71829
+      ],
+      "supplements": {
+        "98929": [
+          99100
+        ],
+        "3355": [
+          116
+        ]
+      },
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f1040se--2010": {
+      "primary": [
+        239387,
+        238930,
+        220941,
+        220633,
+        116,
+        173308
+      ],
+      "supplements": {
+        "239213": [
+          239387
+        ],
+        "212083": [
+          220941
+        ],
+        "6945": [
+          116
+        ]
+      },
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f1040sh--2010": {
+      "primary": [
+        151321,
+        150863,
+        132877,
+        130523,
+        116,
+        91163
+      ],
+      "supplements": {
+        "151149": [
+          151321
+        ],
+        "105016": [
+          132877
+        ],
+        "2880": [
+          116
+        ]
+      },
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f1040sr--2010": {
+      "primary": [
+        102230,
+        101784,
+        116,
+        72855
+      ],
+      "supplements": {
+        "102058": [
+          102230
+        ],
+        "2558": [
+          116
+        ]
+      },
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f1040x--2010": {
+      "primary": [
+        161522,
+        161074,
+        116,
+        128430
+      ],
+      "supplements": {
+        "161350": [
+          161522
+        ],
+        "5487": [
+          116
+        ]
+      },
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f1065--2010": {
+      "primary": [
+        361740,
+        361286,
+        116,
+        281456
+      ],
+      "supplements": {
+        "361566": [
+          361740
+        ],
+        "7280": [
+          116
+        ]
+      },
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f1120--2010": {
+      "primary": [
+        364652,
+        364198,
+        116,
+        282513
+      ],
+      "supplements": {
+        "364478": [
+          364652
+        ],
+        "7341": [
+          116
+        ]
+      },
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "f1120s--2010": {
+      "primary": [
+        306536,
+        306082,
+        116,
+        233431
+      ],
+      "supplements": {
+        "306362": [
+          306536
+        ],
+        "6670": [
+          116
+        ]
+      },
+      "conflicts": [],
+      "unmatched_footers": []
+    },
+    "itext-java-6bb3a9aed1": {
+      "primary": [
+        1381,
+        1010
+      ],
+      "supplements": {
+        "784": [
+          1381
+        ]
+      },
+      "conflicts": [],
+      "unmatched_footers": [
+        1009
+      ],
+      "stop": "unconfirmed-footer"
+    },
+    "itext-java-5a27a85af5": {
+      "primary": [
+        214772,
+        195786,
+        195148
+      ],
+      "supplements": {
+        "214480": [
+          214772
+        ],
+        "194856": [
+          195786
+        ]
+      },
+      "conflicts": [],
+      "unmatched_footers": [],
+      "storage": 195148,
+      "prefixes": [
+        {
+          "end": 195786,
+          "primary": 195148,
+          "edges": 0,
+          "sha256": "f9a1fb0dd0dfb7afa04b296479ec5e88f62cdbe3908f94134fe9e41e472f3a98",
+          "historical_edges": 0
+        },
+        {
+          "end": 195969,
+          "primary": 195786,
+          "edges": 27,
+          "sha256": "25fc60c2896b621392c8120f50da3b78e4753ccd06d480fa57948e09b18670f2",
+          "moved": 0,
+          "changed": 0,
+          "transitive": 0,
+          "targets": 0,
+          "historical_edges": 27
+        },
+        {
+          "end": 215181,
+          "primary": 214772,
+          "edges": 44,
+          "sha256": "55d675d42affb65b0427e372352fb52e04148cb4f61370bb473e97bafae28a27",
+          "moved": 5,
+          "changed": 5,
+          "transitive": 1,
+          "targets": 2,
+          "changes_sha256": "c56342dee70792d4ffb10dd03678990fcf55b9f5e3db316c7540167d591f5a2e",
+          "example": {
+            "source": [
+              2,
+              0
+            ],
+            "target": [
+              3,
+              0
+            ],
+            "position": [
+              125
+            ],
+            "before": [
+              181
+            ],
+            "after": [
+              213903,
+              34,
+              3
+            ],
+            "old_path": [
+              [
+                16,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            "new_path": [
+              [
+                3,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            "before_sha256": "52629618e59e4e6be56a34d31a4c3d3d31247b12f06f0af71f7fc603853f5539",
+            "after_sha256": "ba5d0e2715499cb619cfc85d1e5b01304d19c941c8e43b202956057b0edc5f3f"
+          },
+          "historical_edges": 41
+        }
+      ]
+    },
+    "itext-java-52325d8748": {
+      "primary": [
+        195786,
+        195148
+      ],
+      "supplements": {
+        "194856": [
+          195786
+        ]
+      },
+      "conflicts": [],
+      "unmatched_footers": [],
+      "storage": 195148,
+      "prefixes": [
+        {
+          "end": 195786,
+          "primary": 195148,
+          "edges": 0,
+          "sha256": "f9a1fb0dd0dfb7afa04b296479ec5e88f62cdbe3908f94134fe9e41e472f3a98",
+          "historical_edges": 0
+        },
+        {
+          "end": 195968,
+          "primary": 195786,
+          "edges": 27,
+          "sha256": "72db6547f334d93c4e4e63d3ea7f9ad2bc92300681ecbcb2dfedba97bcb4bb0d",
+          "moved": 0,
+          "changed": 0,
+          "transitive": 0,
+          "targets": 0,
+          "historical_edges": 27
+        }
+      ]
+    },
+    "pyHanko-f08f0ffc26": {
+      "primary": [
+        872,
+        637
+      ],
+      "supplements": {
+        "504": [
+          872
+        ]
+      },
+      "conflicts": [],
+      "unmatched_footers": [],
+      "scope": "xref-only"
+    },
+    "pyHanko-dd90b18c22": {
+      "primary": [
+        913,
+        600
+      ],
+      "supplements": {
+        "504": [
+          913
+        ]
+      },
+      "conflicts": [],
+      "unmatched_footers": [],
+      "scope": "xref-only"
+    },
+    "pyHanko-3ed9e09030": {
+      "primary": [
+        913,
+        600
+      ],
+      "supplements": {
+        "504": [
+          913
+        ]
+      },
+      "conflicts": [],
+      "unmatched_footers": [],
+      "scope": "xref-only"
+    }
+  },
+  "derived_bookmarks": [
+    {
+      "stream": 106256,
+      "revision": 106256,
+      "historical": 1004,
+      "unconfirmed": 244,
+      "sha256": "2b97d3bc42f6f33e6ecc01f537d5abadf2d6047c463ac682b5c11fb688e4f01e"
+    },
+    {
+      "stream": 101743,
+      "revision": 101743,
+      "historical": 1004,
+      "unconfirmed": 244,
+      "sha256": "0d28ade4d3656595a41cb09f75706c3a9909d48ff7d480123f75f0e2b7a086c2"
+    },
+    {
+      "stream": 93823,
+      "revision": 93823,
+      "historical": 1004,
+      "unconfirmed": 244,
+      "sha256": "43e14781953111ff8ebf904a479aa3e314f9ea54d423575c0db7abf811df9862"
+    },
+    {
+      "stream": 87799,
+      "revision": 87799,
+      "historical": 1004,
+      "unconfirmed": 244,
+      "sha256": "2d1de1f16c1aef2b40053e6cbacd279cd88c95e4e50481f24d943c83ee8d4cad"
+    },
+    {
+      "stream": 116,
+      "revision": 116,
+      "historical": 1004,
+      "unconfirmed": 244,
+      "sha256": "659ef8f260d6bda47bd0a5eb1ecf6258e4e769eba33592ba73f7735d0cbd658a"
+    },
+    {
+      "stream": 82567,
+      "revision": 116,
+      "historical": 1004,
+      "unconfirmed": 251,
+      "sha256": "cf35198f5fb82700cfefb6c946908087d2f7dfe76afa661aea71f08a5da750e7"
+    }
+  ]
+}

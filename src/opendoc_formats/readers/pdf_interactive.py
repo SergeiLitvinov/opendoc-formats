@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import math
 from collections.abc import Callable
 from pathlib import Path
@@ -70,6 +71,7 @@ def attach_pdf_interactions(model: DocumentModel, source: str | Path, *, limits:
                             cancelled: Callable[[], bool] | None = None) -> None:
     import pymupdf as fitz
 
+    from opendoc_formats.pdf_graphics import text_group_candidate
     from opendoc_formats.support.cancellation import check_cancelled
 
     check_cancelled(cancelled, 'PDF interactions')
@@ -77,6 +79,7 @@ def attach_pdf_interactions(model: DocumentModel, source: str | Path, *, limits:
     pages, annotations, forms, records = [], [], [], []
     count = 0
     preserve_source = False
+    text_group = False
 
     def record(feature: str, state: PreservationState, page: int | None, xref: int, reason: str, message: str) -> None:
         nonlocal count, preserve_source
@@ -119,6 +122,11 @@ def attach_pdf_interactions(model: DocumentModel, source: str | Path, *, limits:
             unsupported_geometry = native_page.extra.get("pdf_page_geometry_unsupported")
             unit = native_page.extra.get("pdf_user_unit", 1)
             if index <= len(model.sections):
+                # A page group can enclose text alone. There is then no vector
+                # record to request the original paint program for verification.
+                graphics = model.sections[index-1].properties.get('pdf_graphics', {})
+                if text_group_candidate(graphics) and pdf.xref_get_key(page.xref, 'Group')[0] != 'null':
+                    text_group = True
                 model.sections[index - 1].properties.setdefault("pdf", {}).update(
                     page_id=page_id, crop_origin=([page.cropbox.x0*unit, page.cropbox.y0*unit] if unsupported_geometry
                                                else [page.cropbox.x0, page.cropbox.y0-page.mediabox.y1]),
@@ -324,11 +332,39 @@ def attach_pdf_interactions(model: DocumentModel, source: str | Path, *, limits:
                 "measured-native-graphics" if neutral else "unsupported-graphics-state",
             ), state=PreservationState.SEMANTIC if neutral else PreservationState.OPAQUE, provenance=resource.provenance,
         ))
+    if text_group and not preserve_source:
+        remaining = (limits or DocumentLimits()).max_embedded_bytes - sum(len(r.data or b'') for r in model.resources.values())
+        preserve_source = source.stat().st_size <= min(MAX_SOURCE_BYTES, remaining)
+    structure_extra = {}
     if preserve_source:
         with source.open("rb") as stream:
             snapshot = stream.read(MAX_SOURCE_BYTES + 1)
         if len(snapshot) > MAX_SOURCE_BYTES:
             raise ValueError("Source PDF exceeds opaque snapshot limit")
+        structure_extra['pdf_snapshot_sha256'] = hashlib.sha256(snapshot).hexdigest()
+        for position, item in enumerate(records):
+            if item.issue.reason != 'unsupported-StructTreeRoot':
+                continue
+            from opendoc_model import ArtifactLimitError
+
+            from opendoc_formats.errors import OperationCancelledError
+            from opendoc_formats.native.pdf_fixed import _source_pages
+            from opendoc_formats.native.pdf_structure import Structure
+
+            tags: list[Structure] = []
+            try:
+                _source_pages(snapshot, limits or DocumentLimits(), geometry=[], structure=tags, edges=True)
+            except (ArtifactLimitError, OperationCancelledError):
+                raise
+            except (ValueError, KeyError, TypeError, IndexError, AttributeError, RuntimeError, OverflowError):
+                continue
+            if tags:
+                structure_extra['pdf_structure_digest'] = tags[0].digest()
+                records[position] = PreservationRecord(
+                    issue=DiagnosticIssue('pdf.catalog', IssueSeverity.INFO, 'Verified PDF structure tree',
+                                          item.issue.location, reason='verified-StructTreeRoot'),
+                    state=PreservationState.SEMANTIC, provenance=item.provenance,
+                )
         model.add_resource(
             Resource(
                 "pdf-original-source",
@@ -348,7 +384,8 @@ def attach_pdf_interactions(model: DocumentModel, source: str | Path, *, limits:
             preservation=tuple(records),
             assessed_features=tuple(dict.fromkeys(item.issue.code for item in records)),
             assessment_complete=False,
-            extra={"pdf_outline": outline, "pdf_source_resource_id": "pdf-original-source" if preserve_source else None},
+            extra={**structure_extra, "pdf_outline": outline,
+                   "pdf_source_resource_id": "pdf-original-source" if preserve_source else None},
         ), limits=limits,
     )
     from opendoc_formats.pdf_outline import import_pdf_outline

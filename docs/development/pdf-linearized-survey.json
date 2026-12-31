@@ -1,0 +1,711 @@
+{
+  "unique_marked": 424,
+  "sources": {
+    "linear-check-pdfbox.zip": {
+      "commit": "ea34830894b4dc82e74087f628a015fada7499e5",
+      "pdf": 177,
+      "oversize": 0,
+      "status": {
+        "ordinary": 39,
+        "hybrid": 11
+      },
+      "pairs": {
+        "table-table": 15,
+        "stream-stream": 35
+      },
+      "four_H": 0,
+      "verified_spans": 50,
+      "manifest_sha256": "ed8ece04c70a9c47488b078492dbbd4f0bc5d9625ce301db3c00354ee756e993",
+      "examples": [
+        {
+          "path": "pdfbox/src/test/resources/input/hello3.pdf",
+          "sha256": "2b4aa9b63f3eed9a5e544b10bc677fcf70e1baaa62651e786a9d22d5dec860b2",
+          "bytes": 30269,
+          "status": "hybrid",
+          "H": [
+            596,
+            180
+          ],
+          "base_bytes": 30269,
+          "first": 116,
+          "first_kind": "table",
+          "main": 29911,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            776
+          ]
+        },
+        {
+          "path": "pdfbox/src/test/resources/input/merge/PDFBOX-4417-054080.pdf",
+          "sha256": "97664b7ee67fbd45e7cb660f5cd5dc9ff033f84ba6352c89499ad2bdb272bcb2",
+          "bytes": 48925,
+          "status": "hybrid",
+          "H": [
+            872,
+            235
+          ],
+          "base_bytes": 48925,
+          "first": 116,
+          "first_kind": "table",
+          "main": 43505,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            1107
+          ]
+        },
+        {
+          "path": "pdfbox/src/test/resources/input/merge/PDFBOX-5762-722238.pdf",
+          "sha256": "3b92a366939b3bcc0193c16e5f4d33c6ad3cb89417129a6d37a7d40e9aa8cb28",
+          "bytes": 35644,
+          "status": "hybrid",
+          "H": [
+            790,
+            340
+          ],
+          "base_bytes": 35644,
+          "first": 116,
+          "first_kind": "table",
+          "main": 32764,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            1130
+          ]
+        },
+        {
+          "path": "pdfbox/src/test/resources/input/merge/PDFBOX-5792-240045.pdf",
+          "sha256": "aa34c5ebc43b47240901f651f20b28601a586e1c560d0297fc2313154ae8a349",
+          "bytes": 44295,
+          "status": "hybrid",
+          "H": [
+            790,
+            365
+          ],
+          "base_bytes": 44295,
+          "first": 116,
+          "first_kind": "table",
+          "main": 38915,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            1155
+          ]
+        },
+        {
+          "path": "pdfbox/src/test/resources/input/merge/PDFBOX-5809-509329.pdf",
+          "sha256": "4416dd00c8ebd9abce47c7465f8efbba4a7b289d2a097f09990b95af0409102f",
+          "bytes": 43516,
+          "status": "hybrid",
+          "H": [
+            1016,
+            333
+          ],
+          "base_bytes": 43516,
+          "first": 116,
+          "first_kind": "table",
+          "main": 41498,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            1349
+          ]
+        },
+        {
+          "path": "pdfbox/src/test/resources/input/rendering/test-landscape2.pdf",
+          "sha256": "1c37c29237d4ba247acbe155f7a1957ffe55b0e2795d25fe0a7c2e4f9158669d",
+          "bytes": 10381,
+          "status": "hybrid",
+          "H": [
+            516,
+            172
+          ],
+          "base_bytes": 10381,
+          "first": 116,
+          "first_kind": "table",
+          "main": 9943,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            688
+          ]
+        },
+        {
+          "path": "pdfbox/src/test/resources/input/sampleForSpec.pdf",
+          "sha256": "bef74b4a96b426b56a87e7646d6e7b4e03e20793226df95af40d31ec68dfa8ec",
+          "bytes": 9364,
+          "status": "hybrid",
+          "H": [
+            556,
+            156
+          ],
+          "base_bytes": 9364,
+          "first": 116,
+          "first_kind": "table",
+          "main": 8686,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            712
+          ]
+        },
+        {
+          "path": "pdfbox/src/test/resources/org/apache/pdfbox/pdmodel/documentinterchange/logicalstructure/PDFBOX-6261-085992.pdf",
+          "sha256": "d924bd1d3887c77102e4f7a22b70d737de8a80d34ccc809a78947c8449f72137",
+          "bytes": 19363,
+          "status": "hybrid",
+          "H": [
+            516,
+            206
+          ],
+          "base_bytes": 13882,
+          "first": 116,
+          "first_kind": "table",
+          "main": 12944,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            722
+          ]
+        },
+        {
+          "path": "pdfbox/src/test/resources/org/apache/pdfbox/pdmodel/test_pagelabels.pdf",
+          "sha256": "2b51d7edd5fef7569b0bb611da78af31ea820bc2a243e05d59c53a3a2e8f31d5",
+          "bytes": 289703,
+          "status": "hybrid",
+          "H": [
+            616,
+            152
+          ],
+          "base_bytes": 6647,
+          "first": 116,
+          "first_kind": "table",
+          "main": 6269,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            768
+          ]
+        },
+        {
+          "path": "tools/src/test/resources/org/apache/pdfbox/hello3.pdf",
+          "sha256": "2b4aa9b63f3eed9a5e544b10bc677fcf70e1baaa62651e786a9d22d5dec860b2",
+          "bytes": 30269,
+          "status": "hybrid",
+          "H": [
+            596,
+            180
+          ],
+          "base_bytes": 30269,
+          "first": 116,
+          "first_kind": "table",
+          "main": 29911,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            776
+          ]
+        },
+        {
+          "path": "tools/src/test/resources/org/apache/pdfbox/testPDFPackage.pdf",
+          "sha256": "9676f28b3a11d339309f5d18eb1aaf51458c3cbf422183650d577b74bd8e823c",
+          "bytes": 92359,
+          "status": "hybrid",
+          "H": [
+            916,
+            226
+          ],
+          "base_bytes": 92359,
+          "first": 116,
+          "first_kind": "table",
+          "main": 91121,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            1142
+          ]
+        }
+      ]
+    },
+    "linear-check-pdfjs.zip": {
+      "commit": "901028623eabe97a7bd611627200d4a3659de4aa",
+      "pdf": 1136,
+      "oversize": 0,
+      "status": {
+        "ordinary": 183,
+        "unconfirmed": 2,
+        "hybrid": 3
+      },
+      "pairs": {
+        "stream-stream": 164,
+        "table-table": 22
+      },
+      "four_H": 0,
+      "verified_spans": 186,
+      "manifest_sha256": "5f5f1e3709a77338e14b0ba89f63216ea18beaa612b36db384d64dc11e737f48",
+      "examples": [
+        {
+          "path": "test/pdfs/REDHAT-1531897-0.pdf",
+          "sha256": "f468fc2f922bb179f3cb9994c9476fb1840445fe6deb6cdcca42244ab0218786",
+          "bytes": 871,
+          "status": "unconfirmed",
+          "H": [
+            451,
+            137
+          ]
+        },
+        {
+          "path": "test/pdfs/issue12706.pdf",
+          "sha256": "2349411ebaaf6eb2e226448756988ca7e997e8216a2101040d68bcfbd5046ddf",
+          "bytes": 47808,
+          "status": "hybrid",
+          "H": [
+            656,
+            211
+          ],
+          "base_bytes": 22573,
+          "first": 116,
+          "first_kind": "table",
+          "main": 21695,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            867
+          ]
+        },
+        {
+          "path": "test/pdfs/issue20324.pdf",
+          "sha256": "033cbfb8667324b4d23be0e2debcd74747caf80ab22672a945b76124bad8b733",
+          "bytes": 11151,
+          "status": "hybrid",
+          "H": [
+            536,
+            156
+          ],
+          "base_bytes": 11151,
+          "first": 116,
+          "first_kind": "table",
+          "main": 10045,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            692
+          ]
+        },
+        {
+          "path": "test/pdfs/prefilled_f1040.pdf",
+          "sha256": "899edb271684d2451337e225268003324a583a7d3429e23efd69f1654adf9bf9",
+          "bytes": 306416,
+          "status": "hybrid",
+          "H": [
+            4876,
+            1898
+          ],
+          "base_bytes": 214413,
+          "first": 116,
+          "first_kind": "table",
+          "main": 182958,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            6774
+          ]
+        },
+        {
+          "path": "test/pdfs/stamps.pdf",
+          "sha256": "8b07b29819b29f225419dda5b24afa743b604003adbe0f468846fb3d4e9630ed",
+          "bytes": 107372,
+          "status": "unconfirmed",
+          "H": [
+            468,
+            164
+          ],
+          "base_bytes": 51169
+        }
+      ]
+    },
+    "linear-check-pdfminer.zip": {
+      "commit": "0bd92531dde2a51931503ddfacf26d8c529c0b63",
+      "pdf": 56,
+      "oversize": 0,
+      "status": {
+        "ordinary": 6,
+        "unconfirmed": 1
+      },
+      "pairs": {
+        "stream-stream": 4,
+        "table-table": 2
+      },
+      "four_H": 0,
+      "verified_spans": 6,
+      "manifest_sha256": "a43acd99e8bc5c4e58fe00c0790912d0062463fe866d39800033818a246c31f4",
+      "examples": [
+        {
+          "path": "samples/contrib/issue-1249-evil-xrefs.pdf",
+          "sha256": "3f211295814674791fbbb34babb28bf0a44eeb5c70bc4186337f569de187ebe0",
+          "bytes": 453,
+          "status": "unconfirmed",
+          "error": "InvalidDocumentError"
+        }
+      ]
+    },
+    "linear-check-pymupdf.zip": {
+      "commit": "cd8be6339b0ae51cb83c128098bcb15de0ac4f5e",
+      "pdf": 201,
+      "oversize": 0,
+      "status": {
+        "ordinary": 29,
+        "hybrid": 4
+      },
+      "pairs": {
+        "table-table": 11,
+        "stream-stream": 22
+      },
+      "four_H": 0,
+      "verified_spans": 33,
+      "manifest_sha256": "b9b7aedd2c41e87c7b38281dc0e483f6d3d4f953f3243b1c92605bdd6cf84cd9",
+      "examples": [
+        {
+          "path": "tests/resources/test_3727.pdf",
+          "sha256": "7dd8613d5c7c4b8538b67c3f6ffcfc90f18187c220eb4c4fa0b2b85c1424609a",
+          "bytes": 1952546,
+          "status": "hybrid",
+          "H": [
+            2816,
+            563
+          ],
+          "base_bytes": 1952546,
+          "first": 116,
+          "first_kind": "table",
+          "main": 1949258,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            3379
+          ]
+        },
+        {
+          "path": "tests/resources/test_3848.pdf",
+          "sha256": "207635c97cd795d419a9e7ef9487902f68a3af3459d29f877b79d4fae3fedd7f",
+          "bytes": 660309,
+          "status": "hybrid",
+          "H": [
+            956,
+            371
+          ],
+          "base_bytes": 646544,
+          "first": 116,
+          "first_kind": "table",
+          "main": 622074,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            1327
+          ]
+        },
+        {
+          "path": "tests/resources/test_4114.pdf",
+          "sha256": "6670cc3cffaef14769a69abb4a5833ce64c2074b81390889bf68a7ee50c268ab",
+          "bytes": 106979,
+          "status": "hybrid",
+          "H": [
+            1382,
+            486
+          ],
+          "base_bytes": 88932,
+          "first": 116,
+          "first_kind": "table",
+          "main": 78832,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            1868
+          ]
+        },
+        {
+          "path": "tests/resources/test_4423.pdf",
+          "sha256": "01e74c82d0597621b6a8e6fc2cc579f7fe82542962796bdb92f72171bd4b1444",
+          "bytes": 157905,
+          "status": "hybrid",
+          "H": [
+            516,
+            168
+          ],
+          "base_bytes": 9909,
+          "first": 116,
+          "first_kind": "table",
+          "main": 9031,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            684
+          ]
+        }
+      ]
+    },
+    "linear-check-pypdf.zip": {
+      "commit": "4b6ca7cbc4ff90ddd5280053afe364cba9db25d9",
+      "pdf": 76,
+      "oversize": 0,
+      "status": {
+        "ordinary": 4
+      },
+      "pairs": {
+        "table-table": 2,
+        "stream-stream": 2
+      },
+      "four_H": 0,
+      "verified_spans": 4,
+      "manifest_sha256": "274e9518bdbf8d58289f808c773200734d5df642388c85aeb9dfb7003f1d685e",
+      "examples": []
+    },
+    "linear-check-pypdfsamples.zip": {
+      "commit": "ef81aaf7595f8662f063375a9cd5cb6671ffb295",
+      "pdf": 41,
+      "oversize": 0,
+      "status": {
+        "ordinary": 1,
+        "unconfirmed": 1
+      },
+      "pairs": {
+        "table-table": 1
+      },
+      "four_H": 0,
+      "verified_spans": 1,
+      "manifest_sha256": "a39819c0c20f3c370377da78f021c736c43061cf8ca8568b63e8ee8b4f005b2d",
+      "examples": [
+        {
+          "path": "017-unreadable-meta-data/unreadablemetadata.pdf",
+          "sha256": "9900c4c7edaa0b950314f33d8946b1247e3eafeea893958be76e62a32e1cd38a",
+          "bytes": 2818798,
+          "status": "unconfirmed",
+          "H": [
+            2136,
+            498
+          ],
+          "base_bytes": 2818798,
+          "first": 116,
+          "first_kind": "table",
+          "error": "InvalidDocumentError"
+        }
+      ]
+    },
+    "linear-check-qpdf.zip": {
+      "commit": "5ff75f866cd8a23149c78d445920f35d957603f4",
+      "pdf": 750,
+      "oversize": 0,
+      "status": {
+        "ordinary": 55,
+        "unconfirmed": 4
+      },
+      "pairs": {
+        "table-table": 45,
+        "stream-stream": 10
+      },
+      "four_H": 0,
+      "verified_spans": 52,
+      "manifest_sha256": "445e875b601d8b23fb4a140692355ce4d263683ff2cfd0d51094134ac4e6f6e4",
+      "examples": [
+        {
+          "path": "qpdf/qtest/qpdf/i3.pdf",
+          "sha256": "7425bb5d9b2f0e17ef096197ad5b4475f5c23be9cf3363cafdbec7b051d8ac5d",
+          "bytes": 6731,
+          "status": "unconfirmed",
+          "H": [
+            6221,
+            167
+          ],
+          "base_bytes": 6731,
+          "first": 129,
+          "first_kind": "table",
+          "error": "InvalidDocumentError"
+        },
+        {
+          "path": "qpdf/qtest/qpdf/issue-rqp2.pdf",
+          "sha256": "131ce44a698fdd5645b78e94a8dc02e5b51e72378f3f027ebed7df95fc85060c",
+          "bytes": 1084,
+          "status": "unconfirmed",
+          "H": [
+            351,
+            116
+          ],
+          "base_bytes": 1084,
+          "first": 819,
+          "first_kind": "table"
+        },
+        {
+          "path": "qpdf/qtest/qpdf/issue-xp7qc.pdf",
+          "sha256": "6a03def47c2ea5c197efb783146009546007df67e8cee4043bbf37819fcca05d",
+          "bytes": 748,
+          "status": "unconfirmed",
+          "H": [
+            333,
+            124
+          ],
+          "base_bytes": 748,
+          "first": 545,
+          "first_kind": "table"
+        },
+        {
+          "path": "qpdf/qtest/qpdf/leading-junk.pdf",
+          "sha256": "76d5295c334fbf4b9540e474c8c4d899f29a3301b1b6308a28d065b38d6869a6",
+          "bytes": 13670,
+          "status": "unconfirmed",
+          "error": "InvalidDocumentError"
+        },
+        {
+          "path": "qpdf/qtest/qpdf/linearization-bounds-1.pdf",
+          "sha256": "02d4f2979c40e2bb1ab0dede28e7c7f8812d894f9a1ae04d68ddef2613910e68",
+          "bytes": 12302,
+          "status": "ordinary",
+          "H": [
+            1114,
+            192
+          ],
+          "base_bytes": 12302,
+          "first": 216,
+          "first_kind": "table",
+          "main": 10974,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            false
+          ]
+        },
+        {
+          "path": "qpdf/qtest/qpdf/linearization-bounds-2.pdf",
+          "sha256": "d8c4ddb8a337d50a1faaa77de4d1b8b8e82f52b53354cc8a08f40008a6da2085",
+          "bytes": 12302,
+          "status": "ordinary",
+          "H": [
+            1114,
+            192
+          ],
+          "base_bytes": 12302,
+          "first": 216,
+          "first_kind": "table",
+          "main": 10974,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            false
+          ]
+        },
+        {
+          "path": "qpdf/qtest/qpdf/linearization-large-vector-alloc.pdf",
+          "sha256": "6e87636d5eb58895caaf9f48c83e19e07b34abe99e571e54b407cee0c716511e",
+          "bytes": 12302,
+          "status": "ordinary",
+          "H": [
+            1114,
+            192
+          ],
+          "base_bytes": 12302,
+          "first": 216,
+          "first_kind": "table",
+          "main": 10974,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            false
+          ]
+        }
+      ]
+    },
+    "linear-check-vera.zip": {
+      "commit": "bb75f4f0073d9350dfd058c0162a367e6fadf25e",
+      "pdf": 2906,
+      "oversize": 0,
+      "status": {
+        "ordinary": 85,
+        "hybrid": 1
+      },
+      "pairs": {
+        "table-table": 10,
+        "stream-stream": 76
+      },
+      "four_H": 0,
+      "verified_spans": 86,
+      "manifest_sha256": "17c3d6430de49a9416efe35c953a8db109624486e3839b0e8b73ea270add1682",
+      "examples": [
+        {
+          "path": "Isartor test files/doc/Isartor test suite manual.pdf",
+          "sha256": "f93735e19e367dc28af32899384577828693ec48926dc51a3a17abb2f8ea6053",
+          "bytes": 249730,
+          "status": "hybrid",
+          "H": [
+            1200,
+            718
+          ],
+          "base_bytes": 249730,
+          "first": 116,
+          "first_kind": "table",
+          "main": 235757,
+          "pair": "table-table",
+          "mixed_candidate": false,
+          "spans": [
+            true
+          ],
+          "supplements": [
+            1918
+          ]
+        }
+      ]
+    }
+  }
+}

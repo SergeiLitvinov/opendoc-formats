@@ -58,10 +58,16 @@ def main() -> None:
     parser.add_argument('--sfnt-structure', action='store_true',
                         help='Audit directory order, search fields, padding and overlaps')
     parser.add_argument('--pdf-source', action='store_true', help='Inspect physical xref/trailer links without a PDF backend')
+    parser.add_argument('--pdf-linearized-base', action='store_true',
+                        help='With --pdf-object-streams, inspect only the verified original linearized revision')
+    parser.add_argument('--pdf-diagnose-updates', action='store_true',
+                        help='With --pdf-object-streams, isolate invalid terminal hybrid self-records')
     parser.add_argument('--pdf-decode-xrefs', action='store_true',
                         help='With --pdf-source, decode bounded raw/Flate xref records')
     parser.add_argument('--pdf-object-streams', action='store_true',
                         help='With --pdf-source --pdf-decode-xrefs, inspect physical ObjStm candidates and members')
+    parser.add_argument('--pdf-transitive-refs', action='store_true',
+                        help='With --pdf-object-streams, follow revision-bound indirect references')
     parser.add_argument('--pdf-resolve-xrefs', action='store_true',
                         help='With --pdf-source --pdf-decode-xrefs, select xref records by table/hybrid/Prev precedence')
     defaults = AnatomyLimits()
@@ -73,6 +79,9 @@ def main() -> None:
                               capture=not args.no_payloads, sfnt_checksums=args.sfnt_checksums,
                               sfnt_face_index=args.sfnt_face_index, sfnt_structure=args.sfnt_structure,
                               pdf_source=args.pdf_source, pdf_decode_xrefs=args.pdf_decode_xrefs,
+                              pdf_linearized_base=args.pdf_linearized_base,
+                              pdf_diagnose_updates=args.pdf_diagnose_updates,
+                              pdf_transitive_refs=args.pdf_transitive_refs,
                               pdf_object_streams=args.pdf_object_streams, pdf_resolve_xrefs=args.pdf_resolve_xrefs, limits=limits)
     comparison = None
     if args.compare is not None:
@@ -80,7 +89,10 @@ def main() -> None:
                                 sfnt_checksums=args.sfnt_checksums, sfnt_face_index=args.sfnt_face_index,
                                 sfnt_structure=args.sfnt_structure, pdf_source=args.pdf_source,
                                 pdf_decode_xrefs=args.pdf_decode_xrefs, pdf_object_streams=args.pdf_object_streams,
-                                pdf_resolve_xrefs=args.pdf_resolve_xrefs, limits=limits)
+                                pdf_resolve_xrefs=args.pdf_resolve_xrefs, pdf_linearized_base=args.pdf_linearized_base,
+                                pdf_diagnose_updates=args.pdf_diagnose_updates,
+                                pdf_transitive_refs=args.pdf_transitive_refs,
+                                limits=limits)
         comparison = compare_snapshots(snapshot, result)
     save_dissection(snapshot, args.output, comparison)
     print(f'Dissected {snapshot.container}: {len(snapshot.items)} items; {args.output / "inventory.json"}')

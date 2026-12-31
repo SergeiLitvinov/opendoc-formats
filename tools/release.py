@@ -13,6 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = {
+    "opendoc_formats/writers/pdf_neutral.py",
+    "opendoc_formats/writers/pdf_fixed_flow.py",
+    "opendoc_formats/pdf_font_coordinates.py",
     "opendoc_formats/native/docx_uri.py",
     "opendoc_formats/native/cfbf_names.py",
     "opendoc_formats/tex_tables.py",
@@ -56,11 +59,18 @@ REQUIRED = {
     "opendoc_formats/native/pdf_lzw.py",
     "opendoc_formats/native/pdf_object_streams.py",
     "opendoc_formats/native/pdf_object_links.py",
+    "opendoc_formats/native/pdf_hint_records.py",
+    "opendoc_formats/native/pdf_hint_resources.py",
+    "opendoc_formats/native/pdf_hint_semantics.py",
+    "opendoc_formats/native/pdf_hint_content.py",
+    "opendoc_formats/native/pdf_hint_images.py",
+    "opendoc_formats/native/pdf_revision_inventory.py",
     "opendoc_formats/native/pdf_extends.py",
     "opendoc_formats/native/pdf_source_integers.py",
     "opendoc_formats/native/pdf_xref_state.py",
     "opendoc_formats/ooxml/docx_whitespace.py",
     "opendoc_formats/ooxml/docx_defaults.py",
+    "opendoc_formats/ooxml/docx_profile.py",
     "opendoc_formats/ooxml/page_geometry.py",
     "opendoc_formats/py.typed",
     "opendoc_formats/readers/lua-filters/sanitize.lua",
@@ -94,7 +104,7 @@ def check(dist: Path, tag: str | None = None) -> None:
         metadata = BytesParser().parsebytes(archive.read(prefix + "METADATA"))
         if metadata["Name"] != "opendoc-formats" or metadata["Version"] != expected:
             raise ValueError("Wheel metadata mismatch")
-        if "opendoc-model==0.1.0" not in metadata.get_all("Requires-Dist", []):
+        if "opendoc-model==0.1.2" not in metadata.get_all("Requires-Dist", []):
             raise ValueError("Missing mandatory OpenDoc contract")
         if not REQUIRED <= wheel_names:
             raise ValueError(f"Wheel resources missing: {REQUIRED - wheel_names}")

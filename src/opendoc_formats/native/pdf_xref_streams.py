@@ -10,18 +10,25 @@ from opendoc_formats.native.pdf_syntax import Parser, Reference, SyntaxBudget
 from opendoc_formats.support.cancellation import checkpoint
 
 
-def hybrid_length(data: bytes, reference: Reference, table: dict[str, Any], *, part_limit: int,
-                  budget: SyntaxBudget) -> dict[str, int]:
-    """Read an indirect length from the declaring classic table without scanning."""
+def hybrid_length(data: bytes, reference: Reference, table: dict[str, Any], *,
+                  seen: dict[int, dict[str, Any]], part_limit: int,
+                  budget: SyntaxBudget) -> dict[str, int] | None:
+    """Resolve a hybrid or primary stream length without consulting its own records."""
     location = f"pdf:xref={table['offset']}: "
-    for entry in table['entries']:
+    standalone = table['kind'] == 'stream'
+
+    def charge() -> None:
         checkpoint()
-        if entry['object'] != reference.object:
-            continue
-        if not entry['in_use'] or entry['generation'] != reference.generation:
-            break
+        budget.tokens += 1
+        if budget.tokens > budget.maximum:
+            raise ResourceLimitError(location+'max_pdf_tokens exceeded by xref Length lookup')
+
+    def read(entry: dict[str, Any], source: dict[str, Any], primary: dict[str, Any]) -> dict[str, int]:
+        if (not entry['in_use'] or entry.get('entry_type', 1) != 1
+                or entry['generation'] != reference.generation):
+            raise UnsupportedDocumentError(location+'indirect xref Length requires a matching in-use entry')
         offset = entry['offset_or_next_free']
-        if not 0 <= offset < len(data):
+        if not 0 <= offset < len(data) or (offset and data[offset-1:offset].isdigit()):
             raise InvalidDocumentError(location+'indirect xref Length header mismatch')
         parser = Parser(data, offset, part_limit, budget)
         first = parser.take('integer')
@@ -33,13 +40,64 @@ def hybrid_length(data: bytes, reference: Reference, table: dict[str, Any], *, p
             raise InvalidDocumentError(location+'indirect xref Length must contain one nonnegative integer')
         if offset < table['end'] and parser.pos > table['offset']:
             raise InvalidDocumentError(location+'indirect xref Length overlaps its declaring table')
-        return {'object': reference.object, 'generation': reference.generation, 'offset': offset,
-                'end': parser.pos, 'value': length, 'table': table['offset']}
-    raise UnsupportedDocumentError(location+'indirect xref Length requires an in-use entry in the declaring table')
+        result = {'object': reference.object, 'generation': reference.generation, 'offset': offset,
+                  'end': parser.pos, 'value': length,
+                  ('primary_xref' if standalone else 'table'): table['offset']}
+        if source is not table:
+            # A linearized first section can precede its own objects. The
+            # full inventory must still prove that pair and the scalar.
+            boundary = primary['offset']
+            if primary['prev'] is not None and primary['prev'] > boundary:
+                boundary = primary['prev']
+            if (parser.pos > min(boundary, table['offset'] if standalone else table['xref_stream'])
+                    or (offset < source['end'] and parser.pos > source['offset'])):
+                raise InvalidDocumentError(location+'invalid inherited xref Length range')
+            result['selected_xref'] = source['offset']
+        return result
+
+    section = table
+    if standalone:
+        if table['prev'] not in seen:
+            return None
+        section = seen[table['prev']]
+    visited = set()
+    while True:
+        charge()
+        address = section['offset']
+        if address in visited:
+            raise InvalidDocumentError(location+'cyclic xref Length dependency')
+        visited.add(address)
+        # A previous hybrid revision contributes both sections in lookup order.
+        group = [section]
+        if section is not table and section['xref_stream'] is not None:
+            supplement = seen.get(section['xref_stream'])
+            if supplement is None:
+                return None
+            if section['kind'] != 'table' or supplement['xref_stream'] is not None:
+                raise UnsupportedDocumentError(location+'nested hybrid xref Length dependency')
+            group.append(supplement)
+        match = None
+        for source in group:
+            for entry in source['entries']:
+                charge()
+                if entry['object'] == reference.object:
+                    if not standalone:
+                        return read(entry, source, section)
+                    if match is not None:
+                        raise UnsupportedDocumentError(location+'ambiguous inherited xref Length')
+                    match = (entry, source)
+        if match is not None:
+            return read(*match, section)
+        if section['prev'] is None:
+            raise UnsupportedDocumentError(location+'indirect xref Length requires an in-use entry')
+        if section['prev'] not in seen:
+            return None
+        section = seen[section['prev']]
 
 
 def decode_xref(data: bytes, start: int, dictionary: dict[str, Any], *, part_limit: int,
                 byte_limit: int, item_limit: int, budget: SyntaxBudget,
+                isolate_self: int | None = None,
                 length_source: dict[str, int] | None = None) -> tuple[list[dict[str, Any]], int, dict[str, Any]]:
     """Return records, physical endobj end and stream evidence."""
     location = f'pdf:byte={start}: '
@@ -67,8 +125,14 @@ def decode_xref(data: bytes, start: int, dictionary: dict[str, Any], *, part_lim
     for position in range(0, len(index), 2):
         checkpoint()
         first, count = index[position:position+2]
-        if not count or first+count > size:
+        if not count or (first+count > size and isolate_self is None):
             raise invalid('xref Index range outside Size or empty')
+        # Index completely determines which numbers are declared, including
+        # free and unknown records. Reject circular dependencies before decode.
+        if (length_source is not None and 'selected_xref' in length_source
+                and first <= length_source['object'] < first+count):
+            role = 'primary stream' if 'primary_xref' in length_source else 'supplement'
+            raise invalid(f'{role} shadows inherited xref Length')
         ranges.append((first, first+count))
         amount += count
         if amount > item_limit:
@@ -121,5 +185,12 @@ def decode_xref(data: bytes, start: int, dictionary: dict[str, Any], *, part_lim
                 # Future types are retained, never reinterpreted as byte offsets.
                 entry.update(in_use=None, raw_fields=fields)
             entries.append(entry)
-    return entries, parser.pos, {'encoded_start': start, 'encoded_end': end, 'decoded_bytes': expected,
+    isolated = {}
+    if isolate_self is not None:
+        if (size != 1 or index != [isolate_self, 1] or isolate_self < size or len(entries) != 1
+                or entries[0]['entry_type'] != 1 or entries[0]['offset_or_next_free'] != 0
+                or entries[0]['generation'] != 0):
+            raise invalid('unsupported out-of-range xref record')
+        isolated = {'excluded_record': entries.pop(), 'exclusion_reason': 'index-outside-size-and-zero-offset'}
+    return entries, parser.pos, {**isolated, 'encoded_start': start, 'encoded_end': end, 'decoded_bytes': expected,
                                 'record_widths': widths, 'index': index, **decode_info}

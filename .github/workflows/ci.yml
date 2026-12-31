@@ -67,7 +67,7 @@ jobs:
         run: |
           sdk_url=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['tool']['uv']['sources']['opendoc-model']['url'])")
           sdk_sha=$(python -c "import tomllib; p=next(p for p in tomllib.load(open('uv.lock', 'rb'))['package'] if p['name']=='opendoc-model'); print(p['wheels'][0]['hash'].removeprefix('sha256:'))")
-          sdk_wheel=.opendoc-formats/opendoc_model-0.1.0-py3-none-any.whl
+          sdk_wheel=.opendoc-formats/opendoc_model-0.1.2-py3-none-any.whl
           curl --fail --location --connect-timeout 15 --max-time 180 "$sdk_url" --output "$sdk_wheel"
           uv venv .opendoc-formats/model-api
           uv pip install --python .opendoc-formats/model-api/bin/python "$sdk_wheel"
@@ -79,7 +79,7 @@ jobs:
       - name: Install base wheel outside the checkout
         run: |
           uv venv .opendoc-formats/installed
-          uv pip install --python .opendoc-formats/installed/bin/python 'opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.0/opendoc_model-0.1.0-py3-none-any.whl' .opendoc-formats/from-sdist/*.whl
+          uv pip install --python .opendoc-formats/installed/bin/python 'opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.2/opendoc_model-0.1.2-py3-none-any.whl' .opendoc-formats/from-sdist/*.whl
           .opendoc-formats/installed/bin/python -I tools/package_smoke.py
           .opendoc-formats/installed/bin/python -I tools/html_font_smoke.py
           .opendoc-formats/installed/bin/python -I tools/pdf_source_smoke.py
@@ -102,25 +102,25 @@ jobs:
         run: |
           version=$(python -m tools.release version)
           uv venv .opendoc-formats/fonts-profile
-          uv pip install --constraint .opendoc-formats/profile-constraints.txt --python .opendoc-formats/fonts-profile/bin/python 'opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.0/opendoc_model-0.1.0-py3-none-any.whl' ".opendoc-formats/from-sdist/opendoc_formats-${version}-py3-none-any.whl[fonts]"
+          uv pip install --constraint .opendoc-formats/profile-constraints.txt --python .opendoc-formats/fonts-profile/bin/python 'opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.2/opendoc_model-0.1.2-py3-none-any.whl' ".opendoc-formats/from-sdist/opendoc_formats-${version}-py3-none-any.whl[fonts]"
           .opendoc-formats/fonts-profile/bin/python -I tools/package_smoke.py --fonts
       - name: Exercise minimal HTML profile in a fresh environment
         run: |
           version=$(python -m tools.release version)
           uv venv .opendoc-formats/html-profile
-          uv pip install --constraint .opendoc-formats/profile-constraints.txt --python .opendoc-formats/html-profile/bin/python 'opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.0/opendoc_model-0.1.0-py3-none-any.whl' ".opendoc-formats/from-sdist/opendoc_formats-${version}-py3-none-any.whl[html]"
+          uv pip install --constraint .opendoc-formats/profile-constraints.txt --python .opendoc-formats/html-profile/bin/python 'opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.2/opendoc_model-0.1.2-py3-none-any.whl' ".opendoc-formats/from-sdist/opendoc_formats-${version}-py3-none-any.whl[html]"
           .opendoc-formats/html-profile/bin/python -I tools/html_profile_smoke.py
       - name: Exercise minimal HTML without tinycss2 in a fresh environment
         run: |
           version=$(python -m tools.release version)
           uv venv .opendoc-formats/html-dom-profile
-          uv pip install --constraint .opendoc-formats/profile-constraints.txt --python .opendoc-formats/html-dom-profile/bin/python 'opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.0/opendoc_model-0.1.0-py3-none-any.whl' ".opendoc-formats/from-sdist/opendoc_formats-${version}-py3-none-any.whl[html-dom]"
+          uv pip install --constraint .opendoc-formats/profile-constraints.txt --python .opendoc-formats/html-dom-profile/bin/python 'opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.2/opendoc_model-0.1.2-py3-none-any.whl' ".opendoc-formats/from-sdist/opendoc_formats-${version}-py3-none-any.whl[html-dom]"
           .opendoc-formats/html-dom-profile/bin/python -I tools/html_profile_smoke.py --dom-only
       - name: Exercise native DOCX flow and owned fonts without fontTools or PDF engines
         run: |
           version=$(python -m tools.release version)
           uv venv .opendoc-formats/docx-flow-profile
-          uv pip install --constraint .opendoc-formats/profile-constraints.txt --python .opendoc-formats/docx-flow-profile/bin/python 'opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.0/opendoc_model-0.1.0-py3-none-any.whl' ".opendoc-formats/from-sdist/opendoc_formats-${version}-py3-none-any.whl[docx]"
+          uv pip install --constraint .opendoc-formats/profile-constraints.txt --python .opendoc-formats/docx-flow-profile/bin/python 'opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.2/opendoc_model-0.1.2-py3-none-any.whl' ".opendoc-formats/from-sdist/opendoc_formats-${version}-py3-none-any.whl[docx]"
           .opendoc-formats/docx-flow-profile/bin/python -I tools/docx_flow_smoke.py --minimal
           .opendoc-formats/docx-flow-profile/bin/python -I tools/docx_whitespace_smoke.py
           .opendoc-formats/docx-flow-profile/bin/python -I tools/docx_flow_smoke.py --minimal --fragmented
@@ -133,20 +133,20 @@ jobs:
         run: |
           version=$(python -m tools.release version)
           uv venv .opendoc-formats/docx-native-profile
-          uv pip install --constraint .opendoc-formats/profile-constraints.txt --python .opendoc-formats/docx-native-profile/bin/python 'opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.0/opendoc_model-0.1.0-py3-none-any.whl' ".opendoc-formats/from-sdist/opendoc_formats-${version}-py3-none-any.whl[docx-native]"
+          uv pip install --constraint .opendoc-formats/profile-constraints.txt --python .opendoc-formats/docx-native-profile/bin/python 'opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.2/opendoc_model-0.1.2-py3-none-any.whl' ".opendoc-formats/from-sdist/opendoc_formats-${version}-py3-none-any.whl[docx-native]"
           .opendoc-formats/docx-native-profile/bin/python -I tools/docx_native_smoke.py
       - name: Exercise PPTX source package without other document engines
         run: |
           version=$(python -m tools.release version)
           uv venv .opendoc-formats/pptx-profile
-          uv pip install --constraint .opendoc-formats/profile-constraints.txt --python .opendoc-formats/pptx-profile/bin/python 'opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.0/opendoc_model-0.1.0-py3-none-any.whl' ".opendoc-formats/from-sdist/opendoc_formats-${version}-py3-none-any.whl[pptx]"
+          uv pip install --constraint .opendoc-formats/profile-constraints.txt --python .opendoc-formats/pptx-profile/bin/python 'opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.2/opendoc_model-0.1.2-py3-none-any.whl' ".opendoc-formats/from-sdist/opendoc_formats-${version}-py3-none-any.whl[pptx]"
           .opendoc-formats/pptx-profile/bin/python -I tools/pptx_package_smoke.py
       - name: Exercise PDF profiles and owned TTF/OTF resources without fontTools
         run: |
           version=$(python -m tools.release version)
           for profile in pdf pdf-rich pdf-layout pdf-docx; do
             uv venv ".opendoc-formats/${profile}"
-            uv pip install --constraint .opendoc-formats/profile-constraints.txt --python ".opendoc-formats/${profile}/bin/python" 'opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.0/opendoc_model-0.1.0-py3-none-any.whl' ".opendoc-formats/from-sdist/opendoc_formats-${version}-py3-none-any.whl[${profile}]"
+            uv pip install --constraint .opendoc-formats/profile-constraints.txt --python ".opendoc-formats/${profile}/bin/python" 'opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.2/opendoc_model-0.1.2-py3-none-any.whl' ".opendoc-formats/from-sdist/opendoc_formats-${version}-py3-none-any.whl[${profile}]"
             ".opendoc-formats/${profile}/bin/python" -I tools/pdf_profile_smoke.py "${profile}"
             if [ "${profile}" = pdf ]; then
               ".opendoc-formats/${profile}/bin/python" -I tools/pdf_ligature_smoke.py

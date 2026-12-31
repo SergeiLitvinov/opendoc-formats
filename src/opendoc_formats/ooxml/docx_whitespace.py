@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from opendoc_formats.ooxml.docx_profile import matches_profile
 from opendoc_formats.support.cancellation import checkpoint
 
 W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
@@ -54,7 +55,7 @@ def source_text_profile(element: Any, text: str) -> dict[str, Any] | None:
             return None
     if mode not in (None, 'default', 'preserve'):
         return None
-    return {'format': TEXT_KEY, 'version': 1, 'element': 't', 'text': text, 'space': mode}
+    return {'profile': TEXT_KEY, 'version': 1, 'element': 't', 'text': text, 'space': mode}
 
 
 def write_text_profile(run: Any, text: str, properties: Any, report: Any, location: str) -> bool:
@@ -66,8 +67,7 @@ def write_text_profile(run: Any, text: str, properties: Any, report: Any, locati
     state = properties.get(TEXT_KEY)
     if state is None:
         return False
-    if (not isinstance(state, dict) or state.get('format') != TEXT_KEY or type(state.get('version')) is not int
-            or state['version'] != 1 or state.get('element') != 't' or not isinstance(state.get('text'), str)
+    if (not matches_profile(state, TEXT_KEY) or state.get('element') != 't' or not isinstance(state.get('text'), str)
             or state.get('space') not in (None, 'default', 'preserve')):
         report.add(IssueSeverity.ERROR, 'docx.text-profile', 'Invalid or unsupported source text profile',
                    location+f'.properties[{TEXT_KEY}]')

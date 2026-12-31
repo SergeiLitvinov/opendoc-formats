@@ -26,7 +26,8 @@ from opendoc_formats.support.cancellation import cancellation_requested, check_c
 PaintIndex = dict[tuple[float, float], list[tuple[PdfTextSpan, int]]]
 ProgramIndex = dict[tuple[tuple[float, float], int], set[str | None]]
 PaintEvidence = dict[str, Any]
-_PAINT_KEYS = {'pdf_paint_seq', 'pdf_paint_type', 'pdf_paint_opacity', 'pdf_paint_unknown', 'pdf_paint_unknown_reason'}
+_PAINT_KEYS = {'pdf_glyph_digest', 'pdf_paint_seq', 'pdf_paint_type', 'pdf_paint_opacity',
+               'pdf_paint_unknown', 'pdf_paint_unknown_reason'}
 
 
 def _text_spans(page: Any, limits: DocumentLimits | None, cancelled: Callable[[], bool] | None) -> tuple[PdfTextSpan, ...]:
@@ -77,6 +78,7 @@ def attach_text_paint(document: DocumentModel, path: str | Path, *, limits: Docu
 
             programs = painted_font_programs(page, document.resources, set(index), limits=limits, cancelled=cancelled)
             indices.append((index, unknown, programs, evidence))
+        grouped = any(graphics.get('groups') for _, _, _, graphics in indices)
         for section, (index, unknown, programs, graphics) in zip(document.sections, indices, strict=True):
             check_cancelled(cancelled, 'PDF paint model section')
             section.properties['pdf_graphics'] = graphics
@@ -106,7 +108,7 @@ def attach_text_paint(document: DocumentModel, path: str | Path, *, limits: Docu
                 if not isinstance(run, TextRun) or not run.properties.get('pdf_origin'):
                     continue
                 evidence = _evidence(run.text, run.style.font_family, run.properties['pdf_origin'], index, programs,
-                                     cancelled=cancelled)
+                                     cancelled=cancelled, measure=grouped)
                 identifier = evidence.pop('pdf_font_resource', None)
                 if identifier is not None:
                     set_font_reference(run.style, FontReference(identifier), limits=limits)
@@ -117,7 +119,7 @@ def attach_text_paint(document: DocumentModel, path: str | Path, *, limits: Docu
 
 
 def _evidence(text: str, font: str | None, origin: Any, index: PaintIndex, programs: ProgramIndex,
-              *, cancelled: Callable[[], bool] | None = None) -> PaintEvidence:
+              *, cancelled: Callable[[], bool] | None = None, measure: bool = False) -> PaintEvidence:
     def unknown(reason: str) -> PaintEvidence:
         return {'pdf_paint_unknown': True, 'pdf_paint_unknown_reason': reason}
 
@@ -148,6 +150,10 @@ def _evidence(text: str, font: str | None, origin: Any, index: PaintIndex, progr
     evidence: PaintEvidence = {
         'pdf_paint_seq': trace.seqno, 'pdf_paint_type': trace.paint_type, 'pdf_paint_opacity': trace.opacity,
     }
+    if measure:
+        from opendoc_formats.pdf_graphics import glyph_digest
+
+        evidence['pdf_glyph_digest'] = glyph_digest(trace.glyphs[offset:offset+len(text)])
     bindings = []
     for glyph in trace.glyphs[offset:offset+len(text)]:
         check_cancelled(cancelled, 'PDF paint font binding')

@@ -1,0 +1,154 @@
+{
+  "linear-check-pdfbox.zip": {
+    "status": {
+      "absent": 21,
+      "empty": 3,
+      "unconfirmed": 2,
+      "nonempty": 22,
+      "password-required": 1
+    },
+    "manifest_sha256": "008952433232767b95226275cfd9485a1e73f7039f3d92558e4fd715ed4164c2",
+    "inspect": [
+      {
+        "sha256": "4c9633e68c8a6ece14bc79ae997d44b24868d38d2beea182314807b51d925b7b",
+        "path": "pdfbox/src/test/resources/org/apache/pdfbox/encryption/AESkeylength128.pdf",
+        "status": "unconfirmed"
+      },
+      {
+        "sha256": "a6701f87b613013d960c740efe52ca7fb2ae61e52a109b0bbaee4affffe26d72",
+        "path": "pdfbox/src/test/resources/org/apache/pdfbox/encryption/AESkeylength256.pdf",
+        "status": "unconfirmed"
+      }
+    ]
+  },
+  "linear-check-pdfjs.zip": {
+    "status": {
+      "nonempty": 60,
+      "absent": 96,
+      "unconfirmed": 2,
+      "empty": 23,
+      "password-required": 5
+    },
+    "manifest_sha256": "f7298a934ccbe186e160b7da1ee9b79f2948afe6a4e50873ebf92387b4e65a7b",
+    "inspect": [
+      {
+        "sha256": "f468fc2f922bb179f3cb9994c9476fb1840445fe6deb6cdcca42244ab0218786",
+        "path": "test/pdfs/REDHAT-1531897-0.pdf",
+        "status": "unconfirmed"
+      },
+      {
+        "sha256": "8b07b29819b29f225419dda5b24afa743b604003adbe0f468846fb3d4e9630ed",
+        "path": "test/pdfs/stamps.pdf",
+        "status": "unconfirmed"
+      }
+    ]
+  },
+  "linear-check-pdfminer.zip": {
+    "status": {
+      "nonempty": 2,
+      "absent": 3,
+      "unconfirmed": 1,
+      "empty": 1
+    },
+    "manifest_sha256": "22cf0fdaf1d826e6f7e780ddfa6f7c381b960f07e5f02f48f32e253e273a298d",
+    "inspect": [
+      {
+        "sha256": "3f211295814674791fbbb34babb28bf0a44eeb5c70bc4186337f569de187ebe0",
+        "path": "samples/contrib/issue-1249-evil-xrefs.pdf",
+        "status": "unconfirmed"
+      }
+    ]
+  },
+  "linear-check-pymupdf.zip": {
+    "status": {
+      "absent": 16,
+      "empty": 10,
+      "nonempty": 7
+    },
+    "manifest_sha256": "2a3e0c33a64af2d05903740eb8b3d270c1bec7b5919f59f407176d38b3211dde",
+    "inspect": []
+  },
+  "linear-check-pypdf.zip": {
+    "status": {
+      "absent": 2,
+      "empty": 1,
+      "unconfirmed": 1
+    },
+    "manifest_sha256": "f25399514738a40c6d3a3d26f38e64f720e06254c1ce70f70af9c33628f0d51d",
+    "inspect": [
+      {
+        "sha256": "4b520440a1c6dbaf6ad2a7488d17c71a8a32a2828ba8343b07189d1cd7835926",
+        "path": "resources/issue-301.pdf",
+        "status": "unconfirmed"
+      }
+    ]
+  },
+  "linear-check-pypdfsamples.zip": {
+    "status": {
+      "absent": 1,
+      "unconfirmed": 1
+    },
+    "manifest_sha256": "50a0e1e18058bf73193db1610acf9354fe74dc398d0d0be859a6e632b9022a9f",
+    "inspect": [
+      {
+        "sha256": "9900c4c7edaa0b950314f33d8946b1247e3eafeea893958be76e62a32e1cd38a",
+        "path": "017-unreadable-meta-data/unreadablemetadata.pdf",
+        "status": "unconfirmed"
+      }
+    ]
+  },
+  "linear-check-qpdf.zip": {
+    "status": {
+      "absent": 42,
+      "nonempty": 1,
+      "password-required": 10,
+      "unconfirmed": 4
+    },
+    "manifest_sha256": "965313085e29ad77becf83f55082f536ea83de91a2664b8940787b60dffbbb63",
+    "inspect": [
+      {
+        "sha256": "cfb4f820a994067dbb37d1c79beaaf336c926c2da7bf4c38cba0461be9407931",
+        "path": "qpdf/qtest/qpdf/issue-xp7qa.pdf",
+        "status": "absent",
+        "bits": 8,
+        "links": null,
+        "first_page": [
+          715,
+          871,
+          968
+        ],
+        "page_end": 1068,
+        "shared_hex": "000000000000000000000002000000020008000000610000000f0f00"
+      },
+      {
+        "sha256": "76d5295c334fbf4b9540e474c8c4d899f29a3301b1b6308a28d065b38d6869a6",
+        "path": "qpdf/qtest/qpdf/leading-junk.pdf",
+        "status": "unconfirmed"
+      },
+      {
+        "sha256": "02d4f2979c40e2bb1ab0dede28e7c7f8812d894f9a1ae04d68ddef2613910e68",
+        "path": "qpdf/qtest/qpdf/linearization-bounds-1.pdf",
+        "status": "unconfirmed"
+      },
+      {
+        "sha256": "d8c4ddb8a337d50a1faaa77de4d1b8b8e82f52b53354cc8a08f40008a6da2085",
+        "path": "qpdf/qtest/qpdf/linearization-bounds-2.pdf",
+        "status": "unconfirmed"
+      },
+      {
+        "sha256": "6e87636d5eb58895caaf9f48c83e19e07b34abe99e571e54b407cee0c716511e",
+        "path": "qpdf/qtest/qpdf/linearization-large-vector-alloc.pdf",
+        "status": "unconfirmed"
+      }
+    ]
+  },
+  "linear-check-vera.zip": {
+    "status": {
+      "absent": 41,
+      "nonempty": 4,
+      "empty": 41
+    },
+    "manifest_sha256": "9493d744853bc68a56944fe459bc836c77f869f18fd53c9abba4370d24de7616",
+    "inspect": []
+  }
+}

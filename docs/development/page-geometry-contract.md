@@ -1,6 +1,6 @@
 # C-PAGE-DEFAULTS-01: исходная и предполагаемая геометрия страницы
 
-Статус: общий `PageSettingValue/PageSettingsState` доступен в закреплённом `opendoc-model==0.1.0`.
+Статус: общий `PageSettingValue/PageSettingsState` доступен в закреплённом `opendoc-model==0.1.2`.
 [Потребительская приёмка SDK](model-api-acceptance.json) проверяет установленный
 wheel, публичные экспорты, JSON и ограничения. Подключение к нативным readers/writers
 и полная приёмка Formats остаются отдельными задачами; наличие DTO не означает

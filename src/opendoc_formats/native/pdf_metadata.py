@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import re
 from bisect import bisect_left
 from collections.abc import Callable
 from pathlib import Path
@@ -13,14 +12,12 @@ from opendoc_formats.native.common import Source, read_source
 from opendoc_formats.native.pdf_object_streams import inspect_object_streams
 from opendoc_formats.native.pdf_revisions import inspect_pdf_source
 from opendoc_formats.native.pdf_stream_decode import decode
-from opendoc_formats.native.pdf_syntax import SPACE, Name, Parser, Reference, SyntaxBudget, finish_stream
+from opendoc_formats.native.pdf_syntax import Name, Parser, Reference, SyntaxBudget, finish_stream, string_bytes
 from opendoc_formats.support.cancellation import cancellation_scope, checkpoint
 
 if TYPE_CHECKING:
     from opendoc_formats.anatomy import AnatomyLimits, BinaryItem
 
-_ESCAPE = re.compile(rb'\\(?:\r\n|[0-7]{1,3}|[\s\S])|\r\n?')
-_ESCAPED_BYTES = {b'n': b'\n', b'r': b'\r', b't': b'\t', b'b': b'\b', b'f': b'\f'}
 # ISO 32000-1 Annex D.3. Keep the existing literal-string control escapes.
 _PDFDOC_TRANSLATION = {
     **dict.fromkeys(set(range(0x18)) - {8, 9, 10, 12, 13}, '\ufffd'),
@@ -30,25 +27,8 @@ _PDFDOC_TRANSLATION = {
 }
 
 
-def _unescape(match: re.Match[bytes]) -> bytes:
-    checkpoint()
-    raw = match[0]
-    if raw.startswith(b'\r'):
-        return b'\n'
-    escaped = raw[1:]
-    if escaped in {b'\r', b'\n', b'\r\n'}:
-        return b''
-    if b'0' <= escaped[:1] <= b'7':
-        return bytes([int(escaped, 8) & 255])
-    return _ESCAPED_BYTES.get(escaped, escaped)
-
-
 def _text(raw: bytes) -> str:
-    if raw.startswith(b'('):
-        payload = _ESCAPE.sub(_unescape, raw[1:-1])
-    else:
-        digits = raw[1:-1].translate(None, SPACE)
-        payload = bytes.fromhex((digits+b'0'*(len(digits) % 2)).decode('ascii'))
+    payload = string_bytes(raw)
     try:
         if payload.startswith(b'\xfe\xff'):
             return payload[2:].decode('utf-16-be')

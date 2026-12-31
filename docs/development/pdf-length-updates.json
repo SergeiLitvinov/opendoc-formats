@@ -1,0 +1,623 @@
+{
+  "sources": [
+    {
+      "repo": "apache/pdfbox",
+      "commit": "eefcdc9933d2ea12b1dddd8dd6f1128ed3c82012",
+      "unique": 171,
+      "inventory": "2ac90a14e3f0aaf2eb21089e55bb4a44c3f691299045bba19732f7b8f88ec0e8",
+      "marked": 47
+    },
+    {
+      "repo": "chromium/pdfium",
+      "commit": "a84323421e94f484faca52dd9d027934eba42ab8",
+      "unique": 292,
+      "inventory": "d0010cd264cfdf3cb785b024c7f8bc06075f465bdfe1c6e9aad3796f350b3070",
+      "marked": 10
+    },
+    {
+      "repo": "digitorus/pdfsign",
+      "commit": "f68998c03c23f814aaecbd156ad92f3dcf26477b",
+      "unique": 16,
+      "inventory": "a42f2335a1339f23e0a4686bc0b519a5d5a3f81a91d5c47445377bfe59aac8a6",
+      "marked": 1
+    },
+    {
+      "repo": "esig/dss",
+      "commit": "83af6c8bab2ea6882ed4901d5cdcb6893b53c8f7",
+      "unique": 269,
+      "inventory": "8a4648ba3c11b008cbe9565471ac1105d82645d528a04666936b95f03b79e79f",
+      "marked": 98
+    },
+    {
+      "repo": "itext/i7js-examples",
+      "commit": "115a75ff5130391054a252686d9c855617c4d6ef",
+      "unique": 761,
+      "inventory": "231ebabd504b42500269a8f557bcfaf90bb57a40382342cc46a4f33a0d80f6b6",
+      "marked": 16
+    },
+    {
+      "repo": "itext/itext-publications-signatures-java",
+      "commit": "ca63a0bc3ad6ebc9702c16012d640e1dd313b54e",
+      "unique": 164,
+      "inventory": "4c9972ba6e77b82aed773f0f517e0b63a3dd379cf06b43b64549f5f05f3a00c4",
+      "marked": 0
+    },
+    {
+      "repo": "LibrePDF/OpenPDF",
+      "commit": "7f4ef30fb50c3c028bb89becfdc2a629f1d4c500",
+      "unique": 59,
+      "inventory": "bcb9b7cd7d9eeff458f1de044c089a0cf62dba8d49d99d0840f10811d4c39863",
+      "marked": 12
+    },
+    {
+      "repo": "m32/endesive",
+      "commit": "77b38207729b741c926048ea32ef836386a1c267",
+      "unique": 11,
+      "inventory": "de701c1698ce519424807127ce6faf3abc06e8f6c52b66c7777d90ec0d2f4ded",
+      "marked": 3
+    },
+    {
+      "repo": "MatthiasValvekens/pyHanko",
+      "commit": "47f11da1c3258b38663291ba14bd35a08b5093fc",
+      "unique": 134,
+      "inventory": "8a926f2e1a3a02948756eb45149aa88fa8dc66f2d85cffbdc6c57cde1ad091cc",
+      "marked": 3
+    },
+    {
+      "repo": "ocrmypdf/OCRmyPDF",
+      "commit": "370c61eb5d485cc692a8fb8fe067eb1d9c024926",
+      "unique": 43,
+      "inventory": "ccd369cde7c4f4baeb0b9ad21f178352c8c353f03cebb65f0e569093517e3e80",
+      "marked": 6
+    },
+    {
+      "repo": "open-eid/digidoc4j",
+      "commit": "ac8127077d6c03c80c92ba63bff86c57fb8c45fc",
+      "unique": 10,
+      "inventory": "fb53ac90e2807c0d2cf818fb35aacedc2562c757614ba8b818e7773bf715cbfc",
+      "marked": 3
+    },
+    {
+      "repo": "pikepdf/pikepdf",
+      "commit": "85a45d4189a2d22d41671cfebcdf4eacd43a3124",
+      "unique": 62,
+      "inventory": "9649153baf099ceac34538cf3427e054606b5601eea4396b9fee11b61a2438b5",
+      "marked": 8
+    },
+    {
+      "repo": "py-pdf/pypdf",
+      "commit": "ddd260d3e69b786ca80c6d3d367c993cb676e729",
+      "unique": 75,
+      "inventory": "e95c07ca16472f724726d3c27764e3b29f85b24ff9a70f27b384fd1df131493b",
+      "marked": 7
+    },
+    {
+      "repo": "qpdf/qpdf",
+      "commit": "5ff75f866cd8a23149c78d445920f35d957603f4",
+      "unique": 703,
+      "inventory": "2507f57cdf2ac1acbbbc562c97ddca7ee6e9c7798812ff79da6b28cff5b0cab3",
+      "marked": 15
+    },
+    {
+      "repo": "torakiki/sejda",
+      "commit": "d18d48167b7a013135159bfe9f1b2ae5db5ad974",
+      "unique": 150,
+      "inventory": "ef689812ed439172895e714697c8e1e4df45962ce165f8d7d08a44588f6b7231",
+      "marked": 13
+    },
+    {
+      "repo": "vbuch/node-signpdf",
+      "commit": "cf37cbe27ffe73bdaf396d4f9eff44c60d40b36a",
+      "unique": 16,
+      "inventory": "fbd6a73f992bc3d7812b614033768fdde9040cd2d1e1223ef82883bdb825f91a",
+      "marked": 0
+    }
+  ],
+  "documents": {
+    "single": 109,
+    "unconfirmed-chain": 15,
+    "incremental": 114
+  },
+  "before": {
+    "checked": 156,
+    "no-container": 8,
+    "no-members": 24,
+    "warnings": 42,
+    "missing-self": 13,
+    "unresolved": 2
+  },
+  "pairs": {
+    "inherited": 8
+  },
+  "unresolved": [
+    {
+      "sha256": "2b51d7edd5fef7569b0bb611da78af31ea820bc2a243e05d59c53a3a2e8f31d5",
+      "repo": "apache/pdfbox",
+      "path": "pdfbox/src/test/resources/org/apache/pdfbox/pdmodel/test_pagelabels.pdf",
+      "status": "unconfirmed-chain"
+    },
+    {
+      "sha256": "d924bd1d3887c77102e4f7a22b70d737de8a80d34ccc809a78947c8449f72137",
+      "repo": "apache/pdfbox",
+      "path": "pdfbox/src/test/resources/org/apache/pdfbox/pdmodel/documentinterchange/logicalstructure/PDFBOX-6261-085992.pdf",
+      "status": "unconfirmed-chain"
+    },
+    {
+      "sha256": "13e3286f1fa7af8e762eaf013ef3f7ab4822776062fcec9a12c3f34aeb8982c2",
+      "repo": "chromium/pdfium",
+      "path": "testing/resources/embedded_images.pdf",
+      "status": "unconfirmed-chain"
+    },
+    {
+      "sha256": "1583f81521f3e37500ff34b363ed446d89a9868da670757009a2bf7b5db21f6b",
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/qesig-shadowed-malformed.pdf",
+      "status": "unconfirmed-chain"
+    },
+    {
+      "sha256": "286bf402ecf7ac7c055dfc008e5b5d6695945f12d4c9f24a81c13e7570741e17",
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/pades-multiple-pages-annots-overlap.pdf",
+      "status": "unconfirmed-chain"
+    },
+    {
+      "sha256": "6f56b8bc104f6235295e36997defffafad8d004a92b1546596d231f6ec7708a0",
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/dss-2554/certified-no-change-permitted.pdf",
+      "status": "unconfirmed-chain"
+    },
+    {
+      "sha256": "935a8df9b513f2df28ac1e86d118c3a4e784471954ea61b92e89c2b0e9aad466",
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/TEST2_signed_with_zero_policy_hash.pdf",
+      "status": "unconfirmed-chain"
+    },
+    {
+      "sha256": "b32b8e6938af4cfa8353186f287778b55e403c699f22b481d8e3e373440545f5",
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/pades-enveloping-empty-bytes-cms.pdf",
+      "status": "unconfirmed-chain"
+    },
+    {
+      "sha256": "f9f5f106eb6e5d601e3d21b7b44eeeba6adb8c43d28ed8bed084df1862f99522",
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/protected/protected_two_empty_fields.pdf",
+      "status": "incremental",
+      "states": [
+        "unresolved",
+        "unresolved"
+      ],
+      "checks": []
+    },
+    {
+      "sha256": "0255500d8d4bf85e0aca19b99371494bcf3ba9c33cc535fa9a99268461fdccac",
+      "repo": "itext/i7js-examples",
+      "path": "src/main/resources/pdfs/form.pdf",
+      "status": "unconfirmed-chain"
+    },
+    {
+      "sha256": "2d1cb77976506f7913719d2aedd6780b663e207233223441762fde8c87cf59e7",
+      "repo": "itext/i7js-examples",
+      "path": "src/main/resources/pdfs/stationery.pdf",
+      "status": "unconfirmed-chain"
+    },
+    {
+      "sha256": "f83b9ae51e2f52f8a3b6857e1a97af1dd27867a1c51b459612e13445f875f323",
+      "repo": "itext/i7js-examples",
+      "path": "src/main/resources/pdfs/state.pdf",
+      "status": "unconfirmed-chain"
+    },
+    {
+      "sha256": "3003f613b4c123b7038903cfe81e4aeb07a1f2c74278dcee6047466208867694",
+      "repo": "pikepdf/pikepdf",
+      "path": "tests/resources/fuzz/378014596.pdf",
+      "status": "unconfirmed-chain"
+    },
+    {
+      "sha256": "9a78166f8d25c467ac45a39113728043c2a1595e74a39bb697d29565a0e5b2ac",
+      "repo": "qpdf/qpdf",
+      "path": "qpdf/qtest/qpdf/recover-xref-stream.pdf",
+      "status": "unconfirmed-chain",
+      "first": {
+        "size": 1391,
+        "sha256": "d6aa98de56ce0cb00538c7c817e5837ee8348a6f1048d6a1bbda9c6ec3aecbed",
+        "status": "checked",
+        "compressed_lengths": []
+      }
+    },
+    {
+      "sha256": "bcb8ebd65256c5ee7dca24c41a3c76b85dfd668478d3b7cd6108e00496dbe5ef",
+      "repo": "qpdf/qpdf",
+      "path": "qpdf/qtest/qpdf/override-compressed-object.pdf",
+      "status": "unconfirmed-chain",
+      "first": {
+        "size": 1391,
+        "sha256": "d6aa98de56ce0cb00538c7c817e5837ee8348a6f1048d6a1bbda9c6ec3aecbed",
+        "status": "checked",
+        "compressed_lengths": []
+      }
+    },
+    {
+      "sha256": "7db5ccd431271a1613f4c7c437c8c672ca7b66708945b2794128c2a54a6e2041",
+      "repo": "Hopding/pdf-lib",
+      "path": "assets/pdfs/with_comments.pdf",
+      "status": "unconfirmed-chain"
+    }
+  ],
+  "candidates": [
+    {
+      "sha256": "fe2f013861607b0aaef64c7e2ed3fa8d5a3367ffcc5c44eff3a996cc6d531adb",
+      "repo": "esig/dss",
+      "path": "dss-pades/src/test/resources/validation/DSS-2821.pdf",
+      "status": "incremental",
+      "states": [
+        "checked",
+        "missing-self",
+        "checked",
+        "checked"
+      ],
+      "checks": [
+        {
+          "left": 24545,
+          "right": 44593,
+          "base_sha256": "1d37db9a65a7aa63d5a83bfb8f883f74bcc1269ec7dc99a7eb264fac361e585b",
+          "updated_sha256": "4004082c1f4b4c2de30a51bbad6be6180b097c69c8663563874aa68c42d5a4d0",
+          "stream": [
+            11,
+            0
+          ],
+          "length": [
+            19,
+            0
+          ],
+          "status": "inherited",
+          "before": {
+            "stream": 4443,
+            "encoded_start": 4497,
+            "encoded_end": 5163,
+            "sha256": "2a688f58c347d08f4b4707f5ad58ce156836c0d4b2ee6a97673082dafd80b72f",
+            "value": 666,
+            "provider": {
+              "offset": 17209,
+              "container": 13,
+              "slot": 5
+            },
+            "primary": 181,
+            "selected": 181,
+            "missing_self": false
+          },
+          "after": {
+            "stream": 4443,
+            "encoded_start": 4497,
+            "encoded_end": 5163,
+            "sha256": "2a688f58c347d08f4b4707f5ad58ce156836c0d4b2ee6a97673082dafd80b72f",
+            "value": 666,
+            "provider": {
+              "offset": 17209,
+              "container": 13,
+              "slot": 5
+            },
+            "primary": 44304,
+            "selected": 181,
+            "missing_self": true
+          }
+        },
+        {
+          "left": 24545,
+          "right": 44593,
+          "base_sha256": "1d37db9a65a7aa63d5a83bfb8f883f74bcc1269ec7dc99a7eb264fac361e585b",
+          "updated_sha256": "4004082c1f4b4c2de30a51bbad6be6180b097c69c8663563874aa68c42d5a4d0",
+          "stream": [
+            12,
+            0
+          ],
+          "length": [
+            20,
+            0
+          ],
+          "status": "inherited",
+          "before": {
+            "stream": 5181,
+            "encoded_start": 5249,
+            "encoded_end": 17191,
+            "sha256": "7e11e0a0ea97eab6607042c8f1f3aa781db1f146a3d0a5a9ae37647594e1e91d",
+            "value": 11942,
+            "provider": {
+              "offset": 17209,
+              "container": 13,
+              "slot": 6
+            },
+            "primary": 181,
+            "selected": 181,
+            "missing_self": false
+          },
+          "after": {
+            "stream": 5181,
+            "encoded_start": 5249,
+            "encoded_end": 17191,
+            "sha256": "7e11e0a0ea97eab6607042c8f1f3aa781db1f146a3d0a5a9ae37647594e1e91d",
+            "value": 11942,
+            "provider": {
+              "offset": 17209,
+              "container": 13,
+              "slot": 6
+            },
+            "primary": 44304,
+            "selected": 181,
+            "missing_self": true
+          }
+        },
+        {
+          "left": 44593,
+          "right": 49272,
+          "base_sha256": "4004082c1f4b4c2de30a51bbad6be6180b097c69c8663563874aa68c42d5a4d0",
+          "updated_sha256": "347ef166ff22902c0e0b84f709a662c566168edf938bd2d0b1d0e2cbf662d25a",
+          "stream": [
+            11,
+            0
+          ],
+          "length": [
+            19,
+            0
+          ],
+          "status": "inherited",
+          "before": {
+            "stream": 4443,
+            "encoded_start": 4497,
+            "encoded_end": 5163,
+            "sha256": "2a688f58c347d08f4b4707f5ad58ce156836c0d4b2ee6a97673082dafd80b72f",
+            "value": 666,
+            "provider": {
+              "offset": 17209,
+              "container": 13,
+              "slot": 5
+            },
+            "primary": 44304,
+            "selected": 181,
+            "missing_self": true
+          },
+          "after": {
+            "stream": 4443,
+            "encoded_start": 4497,
+            "encoded_end": 5163,
+            "sha256": "2a688f58c347d08f4b4707f5ad58ce156836c0d4b2ee6a97673082dafd80b72f",
+            "value": 666,
+            "provider": {
+              "offset": 17209,
+              "container": 13,
+              "slot": 5
+            },
+            "primary": 48949,
+            "selected": 181,
+            "missing_self": false
+          }
+        },
+        {
+          "left": 44593,
+          "right": 49272,
+          "base_sha256": "4004082c1f4b4c2de30a51bbad6be6180b097c69c8663563874aa68c42d5a4d0",
+          "updated_sha256": "347ef166ff22902c0e0b84f709a662c566168edf938bd2d0b1d0e2cbf662d25a",
+          "stream": [
+            12,
+            0
+          ],
+          "length": [
+            20,
+            0
+          ],
+          "status": "inherited",
+          "before": {
+            "stream": 5181,
+            "encoded_start": 5249,
+            "encoded_end": 17191,
+            "sha256": "7e11e0a0ea97eab6607042c8f1f3aa781db1f146a3d0a5a9ae37647594e1e91d",
+            "value": 11942,
+            "provider": {
+              "offset": 17209,
+              "container": 13,
+              "slot": 6
+            },
+            "primary": 44304,
+            "selected": 181,
+            "missing_self": true
+          },
+          "after": {
+            "stream": 5181,
+            "encoded_start": 5249,
+            "encoded_end": 17191,
+            "sha256": "7e11e0a0ea97eab6607042c8f1f3aa781db1f146a3d0a5a9ae37647594e1e91d",
+            "value": 11942,
+            "provider": {
+              "offset": 17209,
+              "container": 13,
+              "slot": 6
+            },
+            "primary": 48949,
+            "selected": 181,
+            "missing_self": false
+          }
+        },
+        {
+          "left": 49272,
+          "right": 120795,
+          "base_sha256": "347ef166ff22902c0e0b84f709a662c566168edf938bd2d0b1d0e2cbf662d25a",
+          "updated_sha256": "e254163ea9ee151ff3e9d9e87bc83001847f9f16246fea2623325329b295d1f6",
+          "stream": [
+            11,
+            0
+          ],
+          "length": [
+            19,
+            0
+          ],
+          "status": "inherited",
+          "before": {
+            "stream": 4443,
+            "encoded_start": 4497,
+            "encoded_end": 5163,
+            "sha256": "2a688f58c347d08f4b4707f5ad58ce156836c0d4b2ee6a97673082dafd80b72f",
+            "value": 666,
+            "provider": {
+              "offset": 17209,
+              "container": 13,
+              "slot": 5
+            },
+            "primary": 48949,
+            "selected": 181,
+            "missing_self": false
+          },
+          "after": {
+            "stream": 4443,
+            "encoded_start": 4497,
+            "encoded_end": 5163,
+            "sha256": "2a688f58c347d08f4b4707f5ad58ce156836c0d4b2ee6a97673082dafd80b72f",
+            "value": 666,
+            "provider": {
+              "offset": 17209,
+              "container": 13,
+              "slot": 5
+            },
+            "primary": 120457,
+            "selected": 181,
+            "missing_self": false
+          }
+        },
+        {
+          "left": 49272,
+          "right": 120795,
+          "base_sha256": "347ef166ff22902c0e0b84f709a662c566168edf938bd2d0b1d0e2cbf662d25a",
+          "updated_sha256": "e254163ea9ee151ff3e9d9e87bc83001847f9f16246fea2623325329b295d1f6",
+          "stream": [
+            12,
+            0
+          ],
+          "length": [
+            20,
+            0
+          ],
+          "status": "inherited",
+          "before": {
+            "stream": 5181,
+            "encoded_start": 5249,
+            "encoded_end": 17191,
+            "sha256": "7e11e0a0ea97eab6607042c8f1f3aa781db1f146a3d0a5a9ae37647594e1e91d",
+            "value": 11942,
+            "provider": {
+              "offset": 17209,
+              "container": 13,
+              "slot": 6
+            },
+            "primary": 48949,
+            "selected": 181,
+            "missing_self": false
+          },
+          "after": {
+            "stream": 5181,
+            "encoded_start": 5249,
+            "encoded_end": 17191,
+            "sha256": "7e11e0a0ea97eab6607042c8f1f3aa781db1f146a3d0a5a9ae37647594e1e91d",
+            "value": 11942,
+            "provider": {
+              "offset": 17209,
+              "container": 13,
+              "slot": 6
+            },
+            "primary": 120457,
+            "selected": 181,
+            "missing_self": false
+          }
+        },
+        {
+          "left": 120795,
+          "right": 125375,
+          "base_sha256": "e254163ea9ee151ff3e9d9e87bc83001847f9f16246fea2623325329b295d1f6",
+          "updated_sha256": "fe2f013861607b0aaef64c7e2ed3fa8d5a3367ffcc5c44eff3a996cc6d531adb",
+          "stream": [
+            11,
+            0
+          ],
+          "length": [
+            19,
+            0
+          ],
+          "status": "inherited",
+          "before": {
+            "stream": 4443,
+            "encoded_start": 4497,
+            "encoded_end": 5163,
+            "sha256": "2a688f58c347d08f4b4707f5ad58ce156836c0d4b2ee6a97673082dafd80b72f",
+            "value": 666,
+            "provider": {
+              "offset": 17209,
+              "container": 13,
+              "slot": 5
+            },
+            "primary": 120457,
+            "selected": 181,
+            "missing_self": false
+          },
+          "after": {
+            "stream": 4443,
+            "encoded_start": 4497,
+            "encoded_end": 5163,
+            "sha256": "2a688f58c347d08f4b4707f5ad58ce156836c0d4b2ee6a97673082dafd80b72f",
+            "value": 666,
+            "provider": {
+              "offset": 17209,
+              "container": 13,
+              "slot": 5
+            },
+            "primary": 125062,
+            "selected": 181,
+            "missing_self": false
+          }
+        },
+        {
+          "left": 120795,
+          "right": 125375,
+          "base_sha256": "e254163ea9ee151ff3e9d9e87bc83001847f9f16246fea2623325329b295d1f6",
+          "updated_sha256": "fe2f013861607b0aaef64c7e2ed3fa8d5a3367ffcc5c44eff3a996cc6d531adb",
+          "stream": [
+            12,
+            0
+          ],
+          "length": [
+            20,
+            0
+          ],
+          "status": "inherited",
+          "before": {
+            "stream": 5181,
+            "encoded_start": 5249,
+            "encoded_end": 17191,
+            "sha256": "7e11e0a0ea97eab6607042c8f1f3aa781db1f146a3d0a5a9ae37647594e1e91d",
+            "value": 11942,
+            "provider": {
+              "offset": 17209,
+              "container": 13,
+              "slot": 6
+            },
+            "primary": 120457,
+            "selected": 181,
+            "missing_self": false
+          },
+          "after": {
+            "stream": 5181,
+            "encoded_start": 5249,
+            "encoded_end": 17191,
+            "sha256": "7e11e0a0ea97eab6607042c8f1f3aa781db1f146a3d0a5a9ae37647594e1e91d",
+            "value": 11942,
+            "provider": {
+              "offset": 17209,
+              "container": 13,
+              "slot": 6
+            },
+            "primary": 125062,
+            "selected": 181,
+            "missing_self": false
+          }
+        }
+      ]
+    }
+  ]
+}

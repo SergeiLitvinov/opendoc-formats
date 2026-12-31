@@ -15,10 +15,12 @@ from opendoc_formats.errors import InvalidDocumentError, OperationCancelledError
 
 
 def own_pdf(*, indirect=('N', 'First', 'Length'), generation=0, bodies=None, entry_kind=1, header_generation=None,
-            filter_parameters=b''):
+            filter_parameters=b'', ascii_hex=False):
     payload = b'8 0 << /Title (Own indirect parameters) >>'
     if filter_parameters:
         payload = zlib.compress(payload)
+        if ascii_hex:
+            payload = payload.hex().encode() + b'>'
     values = {'N': 1, 'First': 4, 'Length': len(payload)}
     identifiers = {'N': 5, 'First': 6, 'Length': 7}
     parameters = b' '.join(b'/'+key.encode()+b' '+(
@@ -113,15 +115,130 @@ def test_indirect_decodeparms_structures_are_observed_and_rechecked(syntax, body
         f'<< /Size 10 /Root 1 0 R /Prev {previous} >>\nstartxref\n{table}\n%%EOF\n'
     ).encode()
     link, = dict(inspect(revised).details)['compressed_object_current_links']
-    assert link['status'] == 'container-changed-from-decoded-parameters'
-    assert link['current_parameters']['decoded_parameter_values'] == {field: value}
-    assert 'member_locator' not in link
+    assert link['status'] == 'matched-declared-member'
+    assert link['current_parameters']['decoded_parameter_values'][field] != value
+    assert f'/xref={table}/' in link['member_locator']
+
+
+def test_indirect_filter_array_with_aligned_options_agrees_with_independent_reader():
+    source, _, _ = own_pdf(
+        indirect=(), generation=2, ascii_hex=True,
+        bodies={'N': b'[/ASCIIHexDecode /FlateDecode]', 'First': b'[null << /Predictor 7 2 R >>]', 'Length': b'1'},
+        filter_parameters=b' /Filter 5 2 R /DecodeParms 6 2 R',
+    )
+    snapshot = inspect(source, capture=True)
+    member = next(item for item in snapshot.items if item.kind == 'pdf-compressed-object')
+    with pytest.importorskip('pymupdf').open(stream=source, filetype='pdf') as reader:
+        assert reader.metadata['title'] == 'Own indirect parameters'
+        assert reader.xref_stream(4) == b'8 0 ' + member.payload
+        assert not reader.is_repaired
+
+
+def revise_parameter(source, number, body):
+    previous = int(source.rsplit(b'startxref', 1)[1].split()[0])
+    scalar = f'{number} 2 obj\n'.encode() + body + b'\nendobj\n'
+    return source + scalar + (
+        f'xref\n{number} 1\n{len(source):010} 00002 n \ntrailer\n'
+        f'<< /Size 10 /Root 1 0 R /Prev {previous} >>\nstartxref\n{len(source)+len(scalar)}\n%%EOF\n'
+    ).encode()
+
+
+@pytest.mark.parametrize('number, body, field', [
+    (5, b'[/ASCIIHexDecode /LZWDecode]', 'Filter'),
+    (6, b'/LZWDecode', 'Filter[1]'),
+    (7, b'2', 'DecodeParms[1]/Predictor'),
+])
+def test_indirect_filter_chain_rechecks_each_source_object(number, body, field):
+    source, offsets, _ = own_pdf(
+        indirect=(), generation=2, ascii_hex=True,
+        bodies={'N': b'[/ASCIIHexDecode 6 2 R]', 'First': b'/Flate#44ecode', 'Length': b'1'},
+        filter_parameters=b' /Filter 5 2 R /DecodeParms [null << /Predictor 7 2 R >>]',
+    )
+    snapshot = inspect(source, capture=True)
+    json.dumps(snapshot.to_dict())
+    container = next(item for item in snapshot.items if item.kind == 'pdf-object-stream')
+    details = dict(container.details)
+    assert details['filter_chain'] == ['ASCIIHexDecode', 'FlateDecode']
+    observed, = details['source_integer_observations'][field]
+    assert observed['offset'] == offsets[number]
+    assert observed['sha256'] == hashlib.sha256(source[offsets[number]:observed['end']]).hexdigest()
+    assert next(item for item in snapshot.items if item.kind == 'pdf-compressed-object').payload == (
+        b'<< /Title (Own indirect parameters) >>'
+    )
+    revised = inspect(revise_parameter(source, number, body))
+    link, = dict(revised.details)['compressed_object_current_links']
+    if number == 7:
+        assert link['status'] == 'matched-declared-member'
+        assert link['current_parameters']['decoded_parameter_values'][field] == 2
+        assert '/xref=' in link['member_locator']
+    else:
+        assert link['status'] == 'container-changed-from-decoded-parameters'
+        assert 'member_locator' not in link
+
+
+@pytest.mark.parametrize('body, field', [
+    (b'<< /Predictor 7 2 R >>', 'DecodeParms/Predictor'),
+    (b'[<< /Predictor 7 2 R >>]', 'DecodeParms[0]/Predictor'),
+    (b'[6 2 R]', 'DecodeParms[0]/Predictor'),
+])
+def test_nested_decodeparms_preserve_reference_identity_and_detect_leaf_changes(body, field):
+    source, _, _ = own_pdf(
+        indirect=(), generation=2,
+        bodies={'N': body, 'First': b'<< /Predictor 7 2 R >>', 'Length': b'1'},
+        filter_parameters=b' /Filter [/FlateDecode] /DecodeParms 5 2 R',
+    )
+    snapshot = inspect(source)
+    json.dumps(snapshot.to_dict())
+    link, = dict(snapshot.details)['compressed_object_current_links']
+    current = link['current_parameters']
+    assert current['status'] == 'matched-decoded-parameters'
+    values = current['decoded_parameter_values']
+    assert values[field] == 1
+    if body == b'[6 2 R]':
+        assert values['DecodeParms'] == [{'object': 6, 'generation': 2}]
+        assert values['DecodeParms[0]'] == {'Predictor': {'object': 7, 'generation': 2}}
+    revised = inspect(revise_parameter(source, 7, b'2'))
+    link, = dict(revised.details)['compressed_object_current_links']
+    assert link['status'] == 'matched-declared-member'
+    assert link['current_parameters']['current_parameter_values'][field] == 2
+    assert '/xref=' in link['member_locator']
+
+
+def test_replaced_parameter_array_does_not_follow_freed_historical_children():
+    source, _, _ = own_pdf(
+        indirect=(), generation=2,
+        bodies={'N': b'[6 2 R]', 'First': b'<< /Predictor 7 2 R >>', 'Length': b'1'},
+        filter_parameters=b' /Filter [/FlateDecode] /DecodeParms 5 2 R',
+    )
+    revised = revise_parameter(source, 5, b'[<< /Predictor 1 >>]')
+    revised = revised.replace(b'xref\n5 1\n', b'xref\n5 2\n').replace(
+        b'00002 n \ntrailer', b'00002 n \n0000000000 00003 f \ntrailer',
+    )
+    link, = dict(inspect(revised).details)['compressed_object_current_links']
+    assert link['status'] == 'matched-declared-member'
+    current = link['current_parameters']
+    assert current['current_parameter_values'] == {'DecodeParms': [{'Predictor': 1}]}
+    assert current['decoded_parameter_values'] == current['current_parameter_values']
+    assert '/xref=' in link['member_locator']
+
+
+@pytest.mark.parametrize('syntax, body, error, message', [
+    (b'/Filter 5 0 R', b'[5 0 R]', UnsupportedDocumentError, 'nested Filter'),
+    (b'/Filter 5 0 R', b'[(FlateDecode)]', UnsupportedDocumentError, 'direct name'),
+    (b'/Filter 5 0 R', b'[6 1 R]', InvalidDocumentError, 'generation'),
+    (b'/Filter /FlateDecode /DecodeParms 5 0 R', b'[5 0 R]', UnsupportedDocumentError, 'nested DecodeParms'),
+    (b'/Filter /FlateDecode /DecodeParms 5 0 R', b'<< /Columns 6 1 R >>', InvalidDocumentError, 'generation'),
+])
+def test_indirect_stage_types_and_generations_are_checked(syntax, body, error, message):
+    source, _, _ = own_pdf(indirect=(), bodies={'N': body}, filter_parameters=b' ' + syntax)
+    with pytest.raises(error, match=message):
+        inspect(source)
 
 
 def test_indirect_decodeparms_does_not_follow_recursive_references():
     source, _, _ = own_pdf(indirect=(), bodies={'N': b'<< /Predictor 5 0 R >>'},
                            filter_parameters=b' /Filter /FlateDecode /DecodeParms 5 0 R')
-    with pytest.raises(UnsupportedDocumentError, match='direct nonnegative integers/null'):
+    with pytest.raises(UnsupportedDocumentError, match='DecodeParms/Predictor: indirect integer'):
         inspect(source)
 
 
@@ -154,9 +271,9 @@ def test_indirect_filter_integer_has_source_and_current_context_evidence(array):
         f'<< /Size 10 /Root 1 0 R /Prev {previous} >>\nstartxref\n{table}\n%%EOF\n'
     ).encode()
     link, = dict(inspect(revised).details)['compressed_object_current_links']
-    assert link['status'] == 'container-changed-from-decoded-parameters'
+    assert link['status'] == 'matched-declared-member'
     assert link['current_parameters']['current_parameter_values'] == {field: 2}
-    assert 'member_locator' not in link
+    assert '/xref=' in link['member_locator']
 
 
 @pytest.mark.parametrize('fields', [('N',), ('First',), ('Length',), ('N', 'First', 'Length')])
@@ -255,7 +372,7 @@ def test_repeated_candidate_contexts_must_agree_and_preserve_prev_lookup_provena
     assert len({row['offset'] for row in observations['Length']}) == 2
     assert any(row['context_xref'] == offset and row['selected_xref'] != offset for row in observations['N'])
     different, _ = appended(data, locations, values, value=0)
-    with pytest.raises(UnsupportedDocumentError, match='differs across'):
+    with pytest.raises(InvalidDocumentError, match='xref=.*Length'):
         inspect(different)
     freed, _ = appended(data, locations, values, free=True)
     with pytest.raises(InvalidDocumentError, match='no in-use'):

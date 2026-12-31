@@ -99,7 +99,8 @@ def main():
     for context in ('historical', 'current'):
         assert [row['status'] for row in declarations if row['source_context'] == context] == [
             'matched-uncompressed-declaration', 'matched-compressed-declaration']
-    assert all(not row['target_body_resolved'] for row in declarations)
+    assert all(row['target_body_resolved'] and row['ownership_proven'] for row in declarations)
+    assert [row['target_revision_xref'] for row in declarations] == [previous, xref, previous, xref]
     effective = {record['object']: record for record in dict(inventory.details)['effective_xref_entries']}
     assert len(effective) == 10 and effective[7]['state'] == 'compressed' and effective[7]['object_stream'] == 6
     assert effective[6]['offset'] == container_offset and effective[0]['state'] == 'free'

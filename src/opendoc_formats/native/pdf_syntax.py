@@ -43,9 +43,36 @@ class SyntaxBudget:
     tokens: int = 0
 
 
+_ESCAPE = re.compile(rb'\\(?:\r\n|[0-7]{1,3}|[\s\S])|\r\n?')
+_ESCAPED_BYTES = {b'n': b'\n', b'r': b'\r', b't': b'\t', b'b': b'\b', b'f': b'\f'}
+
+
+def _unescape(match: re.Match[bytes]) -> bytes:
+    checkpoint()
+    raw = match[0]
+    if raw.startswith(b'\r'):
+        return b'\n'
+    escaped = raw[1:]
+    if escaped in {b'\r', b'\n', b'\r\n'}:
+        return b''
+    if b'0' <= escaped[:1] <= b'7':
+        return bytes([int(escaped, 8) & 255])
+    return _ESCAPED_BYTES.get(escaped, escaped)
+
+
+def string_bytes(raw: bytes) -> bytes:
+    if raw.startswith(b'('):
+        payload = _ESCAPE.sub(_unescape, raw[1:-1])
+    else:
+        digits = raw[1:-1].translate(None, SPACE)
+        payload = bytes.fromhex((digits+b'0'*(len(digits) % 2)).decode('ascii'))
+    return payload
+
+
 class Parser:
     def __init__(self, data: bytes | bytearray, start: int, window: int, budget: SyntaxBudget, *,
                  stop: int | None = None, window_quota: str = 'max_part_bytes',
+                 content_strings: bool = False,
                  reference_observer: Callable[[Reference, int, int], None] | None = None) -> None:
         self.data, self.pos, self.end = data, start, min(len(data), start+window)
         self.stop = stop
@@ -53,6 +80,7 @@ class Parser:
             self.end = min(self.end, stop)
         self.budget = budget
         self.window_quota = window_quota
+        self.content_strings = content_strings
         self.reference_observer = reference_observer
         self.buffer: list[Token] = []
 
@@ -86,6 +114,8 @@ class Parser:
         self.bounded()
         start, value = self.pos, self.data[self.pos]
         pair = self.data[self.pos:min(self.end, self.pos+2)]
+        if value in b'<>' and self.pos+1 == self.end and self.end != self.stop and self.end < len(self.data):
+            raise ResourceLimitError(f'pdf:byte={self.pos}: {self.window_quota} exceeded reading delimiter')
         if pair in (b'<<', b'>>'):
             self.pos += 2
             return Token(pair.decode(), None, start, self.pos)
@@ -194,6 +224,8 @@ class Parser:
                 return reference
             return token.value
         if token.kind == 'string':
+            if self.content_strings:
+                return string_bytes(bytes(self.data[token.start:token.end]))
             return _OPAQUE_STRING
         if token.kind in {'real', 'name'}:
             return token.value

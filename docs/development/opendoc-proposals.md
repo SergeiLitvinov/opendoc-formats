@@ -1,6 +1,6 @@
 # Контракты модели OpenDoc
 
-Адаптер использует официальный `opendoc-model==0.1.0`, импорт `opendoc_model`.
+Адаптер использует официальный `opendoc-model==0.1.2`, импорт `opendoc_model`.
 
 Общий контракт `ObjectMapping` включает отдельные исходные/целевые вхождения,
 заменяющее представление, непрозрачный `NativeObjectLocator`, полноту оценки
@@ -15,37 +15,37 @@
 
 ### C-BACKGROUND-GRADIENT-01: градиент фона
 
-Общий `BackgroundPaint/GradientPaint` доступен в Model 0.1.0; см. [контракт](gradient-background-contract.md) и
+Общий `BackgroundPaint/GradientPaint` доступен в Model 0.1.2; см. [контракт](gradient-background-contract.md) и
 [проверку SDK](model-api-acceptance.json). Нативная проекция, сохранение source
 bindings и визуальная приёмка в Formats остаются открытыми в соответствующем профиле.
 
 ### C-OUTLINE-LABEL-01: форматированный label оглавления
 
-Общий `OutlineLabel` доступен в Model 0.1.0; см. [контракт](outline-label-contract.md) и
+Общий `OutlineLabel` доступен в Model 0.1.2; см. [контракт](outline-label-contract.md) и
 [проверку SDK](model-api-acceptance.json). Нативная проекция, сохранение source
 bindings и визуальная приёмка в Formats остаются открытыми в соответствующем профиле.
 
 ### C-BLOCK-GROUP-01: составные группы потока
 
-Общий `BlockGroup` доступен в Model 0.1.0; см. [контракт](flow-block-group-contract.md) и
+Общий `BlockGroup` доступен в Model 0.1.2; см. [контракт](flow-block-group-contract.md) и
 [проверку SDK](model-api-acceptance.json). Нативная проекция, сохранение source
 bindings и визуальная приёмка в Formats остаются открытыми в соответствующем профиле.
 
 ### C-PAGE-DEFAULTS-01: исходная определённость геометрии страницы
 
-Общий `PageSettingValue/PageSettingsState` доступен в Model 0.1.0; см. [контракт](page-geometry-contract.md) и
+Общий `PageSettingValue/PageSettingsState` доступен в Model 0.1.2; см. [контракт](page-geometry-contract.md) и
 [проверку SDK](model-api-acceptance.json). Нативная проекция, сохранение source
 bindings и визуальная приёмка в Formats остаются открытыми в соответствующем профиле.
 
 ### C-IMAGE-RECT-01: исходный прямоугольник изображения вне bounds
 
-Общий `ImageSourceRect` доступен в Model 0.1.0; см. [контракт](image-source-rectangle-contract.md) и
+Общий `ImageSourceRect` доступен в Model 0.1.2; см. [контракт](image-source-rectangle-contract.md) и
 [проверку SDK](model-api-acceptance.json). Нативная проекция, сохранение source
 bindings и визуальная приёмка в Formats остаются открытыми в соответствующем профиле.
 
 ### C-TEXT-LAYOUT-01/02: позиции глифов, семантический текст и пакетная запись
 
-Статус: контракты включены в официальный Model 0.1.0; пройдена конечная
+Статус: контракты включены в официальный Model 0.1.2; пройдена конечная
 потребительская приёмка release wheel. Opt-in PDF reader подключён для observations
 и точных привязок одного TextRun; PDF/DOCX writers и полные split/merge ещё требуются.
 [Полный контракт](text-layout-contract.md) описывает
@@ -55,7 +55,7 @@ codec, квоты и актуальность после правок. Парс�
 
 ### C-DIAG-CODEC-01: самостоятельный codec IntegrationModel
 
-Статус: реализован в официальном Model 0.1.0; подключён к диагностике legacy `Text`.
+Статус: реализован в официальном Model 0.1.2; подключён к диагностике legacy `Text`.
 Публичные `integration_to_dict`/`integration_from_dict` сохраняют независимые данные,
 общий envelope и выбранный бюджет. Formats не должен
 копировать закрытый `_integration_codec` или создавать собственную схему
@@ -153,7 +153,7 @@ x=PDF x, y=-PDF y, без смешения viewport с media dimensions. Legacy 
 
 ## C-FONT-01: ссылка стиля на программу шрифта
 
-Model 0.1.0 реализует `FontReference`, `get_font_reference`, `set_font_reference`
+Model 0.1.2 реализует `FontReference`, `get_font_reference`, `set_font_reference`
 и типизированный обход ссылок. Контракт закрыт на стороне модели: family остаётся
 отдельной подписью; codec, validation, cascade, правка, удаление и композиция
 принадлежат SDK. Разбор шрифтовых программ в модель не переносится.
@@ -229,7 +229,7 @@ opacity=1, knockout=false и подтверждённая обрезка обс�
 
 ## C-GRAPHICS-02: цветовое пространство композиции группы
 
-Статус: реализован в официальном выпуске Model 0.1.0 и подключён адаптером.
+Статус: реализован в официальном выпуске Model 0.1.2 и подключён адаптером.
 `GroupColorSpace` и `GroupCompositing.color_space` задают пространство композиции;
 `get_scope_color_space` / `set_scope_color_space` обслуживают чтение, правку и
 удаление. Поддержаны rgb/gray/cmyk/srgb/icc, ссылка на ICC-ресурс и явный unknown.
@@ -261,7 +261,7 @@ native extra не восстанавливает удалённые данные
 
 ## C-LIST-02: границы и продолжение пункта списка
 
-Статус: реализован в официальном Model 0.1.0 и подключён к нативному TeX reader/writer.
+Статус: реализован в официальном Model 0.1.2 и подключён к нативному TeX reader/writer.
 `ListItem.continuation_of` и `ListItem.parent_id` — keyword-only ссылки на
 существующие якоря первого и родительского пунктов. `get_list_item`, `set_list_item`
 и `iter_list_numbers` обслуживают роли и нумерацию; продолжение не получает нового

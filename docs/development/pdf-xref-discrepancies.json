@@ -1,0 +1,149 @@
+{
+  "bug_1324503.pdf": {
+    "sha256": "0d7c59cefb783852326e7307e48427572a5c6c5ec0a1c8fed1b965e52e3962e0",
+    "size": 272,
+    "native": "pdf:byte=151: /XRefStm must be a direct nonnegative integer",
+    "qpdf": "rejected-without-recovery",
+    "ownership_proven": false,
+    "tables": [
+      {
+        "offset": 45,
+        "startxref": 45,
+        "prev": null,
+        "supplement": null,
+        "count": 2
+      },
+      {
+        "offset": 151,
+        "startxref": 151,
+        "prev": null,
+        "supplement": -1,
+        "count": 2
+      }
+    ],
+    "malformed_object": 15,
+    "isolated_fragments": true
+  },
+  "embedded_images.pdf": {
+    "sha256": "13e3286f1fa7af8e762eaf013ef3f7ab4822776062fcec9a12c3f34aeb8982c2",
+    "size": 34279,
+    "native": "pdf:source: startxref outside source",
+    "qpdf": "rejected-without-recovery",
+    "ownership_proven": false,
+    "tables": [
+      {
+        "offset": 33159,
+        "startxref": 123786,
+        "prev": null,
+        "supplement": null,
+        "count": 39
+      },
+      {
+        "offset": 34097,
+        "startxref": 124724,
+        "prev": 123786,
+        "supplement": 123449,
+        "count": 0
+      }
+    ],
+    "stream_object": 38,
+    "stream_offset": 32822,
+    "pointer_deltas": [
+      90627,
+      90627,
+      90627
+    ],
+    "declared_minus_observed": {
+      "0": [
+        1
+      ],
+      "16": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "34": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "7": [
+        12,
+        13,
+        14
+      ],
+      "-7183": [
+        15,
+        23,
+        34
+      ],
+      "absent": [
+        35,
+        36
+      ],
+      "90627": [
+        37,
+        38
+      ]
+    },
+    "compressed_slots": 17
+  },
+  "issue17147.pdf": {
+    "sha256": "03dc20f6e920cb6c192175b52bf3ad1577838cbbc30dfd01e9edbfd43abe36b3",
+    "size": 45182,
+    "native": "pdf:byte=45022: xref pointer does not point to a token",
+    "qpdf": "rejected-without-recovery",
+    "ownership_proven": false,
+    "tables": [
+      {
+        "offset": 44306,
+        "startxref": 44325,
+        "prev": null,
+        "supplement": null,
+        "count": 27
+      },
+      {
+        "offset": 45003,
+        "startxref": 45022,
+        "prev": 44325,
+        "supplement": 44023,
+        "count": 0
+      }
+    ],
+    "stream_object": 26,
+    "stream_offset": 44004,
+    "pointer_deltas": [
+      19,
+      19,
+      19
+    ],
+    "declared_minus_observed": {
+      "0": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "19": [
+        10,
+        11,
+        20,
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    "compressed_slots": 9
+  }
+}
