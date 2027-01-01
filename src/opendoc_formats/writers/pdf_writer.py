@@ -50,6 +50,7 @@ def _write_pdf_model(document: DocumentModel, output: Path, report: ConversionRe
     mapping = PdfFallbackMapping(report)
     outline_document = document
     integration = get_integration(document, limits=limits)
+    fixed = integration and integration.extra.get('pdf_fixed_layout') is True
     if integration is not None:
         if any(scene.scope_version == 1 for scene in integration.scenes):
             report.add(IssueSeverity.ERROR, 'pdf.graphics-scopes', 'Native PDF projection of mixed scopes is not implemented')
@@ -57,6 +58,12 @@ def _write_pdf_model(document: DocumentModel, output: Path, report: ConversionRe
         if integration.extra.get("pdf_outline") and not integration.extra.get("pdf_outline_imported"):
             report.add(IssueSeverity.LOSS, "pdf.outline", "Source outline is not recreated by the PDF layout writer")
         for record in integration.preservation:
+            if fixed and (record.issue.code, record.issue.reason) in {
+                ('pdf.outline', 'outline-extension'), ('pdf.catalog', 'unsupported-Names'),
+                ('pdf.catalog', 'unsupported-Dests'),
+            }:
+                # Fixed rebuild checks every entry and cannot fall back to reflow.
+                continue
             if record.state is not PreservationState.SEMANTIC:
                 report.add(
                     IssueSeverity.LOSS, record.issue.code, "Opaque source feature is not recreated by the PDF layout writer",
@@ -80,9 +87,10 @@ def _write_pdf_model(document: DocumentModel, output: Path, report: ConversionRe
         if text_group_candidate(section.properties.get('pdf_graphics')):
             grouped_text = True
             break
+    revision_error = None
     tagged = integration and ('pdf_structure_digest' in integration.extra or any(
         item.issue.reason == 'verified-StructTreeRoot' for item in integration.preservation))
-    if tagged or grouped_text or any(
+    if fixed or tagged or grouped_text or any(
         r.media_type == 'application/pdf+vector' and r.properties.get('neutral_page_group_only') is True
         for r in document.resources.values()
     ):
@@ -93,13 +101,25 @@ def _write_pdf_model(document: DocumentModel, output: Path, report: ConversionRe
             data, texts, groups = rebuild(document, integration, limits or DocumentLimits(), _pdf_metadata(document.metadata))
         except (ArtifactLimitError, OperationCancelledError):
             raise
-        except (ValueError, KeyError, TypeError, IndexError, AttributeError, RuntimeError, OverflowError):
+        except (ValueError, KeyError, TypeError, IndexError, AttributeError, RuntimeError, OverflowError) as error:
+            from opendoc_formats.native.pdf_fixed_revisions import RevisionError
+
+            if isinstance(error, RevisionError):
+                revision_error = str(error)
             # Keep the ordinary rejection / explicit visual surrogate contract.
+            if fixed:
+                reason = revision_error or 'Cannot verify fixed PDF layout against source'
+                if integration and (integration.annotations or integration.forms or integration.scenes):
+                    reason = 'Fixed PDF export does not support annotations, forms or scenes'
+                report.add(IssueSeverity.ERROR, 'pdf-fixed-layout',
+                           reason, 'document')
+                return report
             if tagged:
-                report.add(IssueSeverity.ERROR, 'pdf.catalog', 'Cannot verify PDF structure tree', 'document')
+                report.add(IssueSeverity.ERROR, 'pdf.catalog', revision_error or 'Cannot verify PDF structure tree', 'document')
                 return report
             if grouped_text and not guarded:
-                report.add(IssueSeverity.ERROR, 'pdf-vector-unsupported', 'Unverified PDF text page group', 'document')
+                report.add(IssueSeverity.ERROR, 'pdf-vector-unsupported',
+                           revision_error or 'Unverified PDF text page group', 'document')
                 return report
         else:
             try:
@@ -107,14 +127,15 @@ def _write_pdf_model(document: DocumentModel, output: Path, report: ConversionRe
             except OSError as error:
                 report.add(IssueSeverity.ERROR, 'pdf-write', str(error))
                 return report
-            from opendoc_model import Image
+            from opendoc_model import Image, Table
 
             images = [block.content[0] for section in document.sections for block in section.blocks
                       if isinstance(block, Paragraph) and isinstance(block.content[0], Image)]
             count = len(images)
             commands = sum(len(document.resources[image.resource_id].properties['items']) for image in images)
             report.metrics.update(pages=len(document.sections), sections=len(document.sections), images=count,
-                                  paragraphs=texts, resources=len(document.resources), tables=0, formulas=0,
+                                  paragraphs=texts, resources=len(document.resources),
+                                  tables=sum(isinstance(b, Table) for s in document.sections for b in s.blocks), formulas=0,
                                   pdf_vectors={'native': count, 'commands': commands},
                                   pdf_neutral_page_groups=groups)
             return report
@@ -123,7 +144,8 @@ def _write_pdf_model(document: DocumentModel, output: Path, report: ConversionRe
     # Only reflow needs system fonts. The fixed path verifies and re-embeds
     # every bound program itself, including standalone CFF.
     resolver = stack.enter_context(document_font_resolver(document, report, limits=limits, target='pdf'))
-    document, vectors = prepare_vectors(document, report, check_cancelled, mapping, guarded=guarded)
+    document, vectors = prepare_vectors(document, report, check_cancelled, mapping, guarded=guarded,
+                                        revision_error=revision_error)
     if not report.success:
         mapping_publication(report, 'rejected', code='pdf.write-rejected', reason='preparation-failed')
         return report
@@ -158,7 +180,8 @@ def _write_pdf_model(document: DocumentModel, output: Path, report: ConversionRe
 
     document = materialize_docx_colors(document, limits=limits)
     preflight_colors(document, report, target="pdf")
-    target = fitz.open()
+    open_pdf: Callable[..., Any] = fitz.open
+    target = open_pdf()
     totals = {"paragraphs": 0, "tables": 0, "images": 0, "formulas": 0, "pages": 0}
     outline_pages: dict[str, tuple[int, tuple[float, float], bool]] = {}
     ambiguous_pages: set[str] = set()
@@ -329,7 +352,7 @@ def _write_pdf_model(document: DocumentModel, output: Path, report: ConversionRe
             mapping.embed(target)
             target.save(staged, garbage=4, deflate=True)
             workspace.validate_artifact(staged)
-            with fitz.open(staged) as check:
+            with open_pdf(staged) as check:
                 if check.page_count != totals['pages'] or check.page_count == 0:
                     raise ValueError('Written PDF has an invalid page count')
                 _verify_pdf_font_embedding(check, document, report, full_program_paths=full_program_paths)
@@ -393,8 +416,12 @@ def _render_section(
     _report_mathml_fallback(section.footers, report, f"sections[{section_index}].footers")
 
     page = section.page
-    media_box = fitz.Rect(0, 0, page.width.pt, page.height.pt)
-    content_box = fitz.Rect(
+    make_rect: Callable[..., Any] = fitz.Rect
+    make_archive: Callable[..., Any] = fitz.Archive
+    make_story: Callable[..., Any] = fitz.Story
+    open_pdf: Callable[..., Any] = fitz.open
+    media_box = make_rect(0, 0, page.width.pt, page.height.pt)
+    content_box = make_rect(
         page.margin_left.pt,
         page.margin_top.pt,
         page.width.pt - page.margin_right.pt,
@@ -414,7 +441,7 @@ def _render_section(
             + renderer.stylesheet(include_page_rules=False)
             + "\nhtml, body { background: transparent; } body { margin: 0; }"
         )
-        archive = fitz.Archive(str(font_workspace.path))
+        archive = make_archive(str(font_workspace.path))
         trial_positions: dict[tuple[str, int], tuple[float, ...]] = {}
         trial_anchors: dict[str, tuple[int, tuple[float, float]]] = {}
 
@@ -422,7 +449,7 @@ def _render_section(
             if after:
                 return
             if header_html:
-                header_box = fitz.Rect(
+                header_box = make_rect(
                     page.margin_left.pt,
                     max(2, page.margin_top.pt * 0.15),
                     page.width.pt - page.margin_right.pt,
@@ -431,7 +458,7 @@ def _render_section(
                 _draw_fixed_story(header_html, css, header_box, device, report, "header", archive=archive,
                                   flow_positions=trial_positions, page_number=_page_number - 1)
             if footer_html:
-                footer_box = fitz.Rect(
+                footer_box = make_rect(
                     page.margin_left.pt,
                     min(page.height.pt - 4, page.height.pt - page.margin_bottom.pt + 4),
                     page.width.pt - page.margin_right.pt,
@@ -451,10 +478,10 @@ def _render_section(
             check_cancelled(cancelled, 'PDF pagination')
             trial_positions.clear()
             trial_anchors.clear()
-            story = fitz.Story(html=main_html or "<p></p>", user_css=css, archive=archive)
+            story = make_story(html=main_html or "<p></p>", user_css=css, archive=archive)
             section_pdf = story.write_with_links(rect_function, pagefn=page_function, positionfn=position_function)
             if not isinstance(section_pdf, fitz.Document):
-                section_pdf = fitz.open(stream=section_pdf.read(), filetype="pdf")
+                section_pdf = open_pdf(stream=section_pdf.read(), filetype="pdf")
             try:
                 retry = next_flow_break(main_html, trial_positions, content_box.y1, forced)
                 if retry is None:
@@ -540,7 +567,8 @@ def _draw_fixed_story(
 ) -> None:
     import pymupdf as fitz
 
-    story = fitz.Story(html=html, user_css=css, archive=archive)
+    make_story: Callable[..., Any] = fitz.Story
+    story = make_story(html=html, user_css=css, archive=archive)
     more, _filled = story.place(rectangle)
     if flow_positions is not None:
         from opendoc_formats.writers.pdf_flow import record_position

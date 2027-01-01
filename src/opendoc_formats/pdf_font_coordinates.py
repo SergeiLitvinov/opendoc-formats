@@ -7,13 +7,14 @@ from typing import Any
 
 import opendoc_model as od
 
+from opendoc_formats.native.pdf_fixed import MAX_BYTES, _require, _source_pages
 from opendoc_formats.native.pdf_syntax import SyntaxBudget
 from opendoc_formats.support.artifacts import ArtifactWorkspace
 from opendoc_formats.support.cancellation import cancellation_requested, cancellation_scope, checkpoint
 from opendoc_formats.writers.pdf_fixed_flow import Layout, Links, plan
 from opendoc_formats.writers.pdf_fixed_frames import PageFrames, checked_frames, line_frames, line_interval
 from opendoc_formats.writers.pdf_fixed_paints import FONTS, Embedded, show
-from opendoc_formats.writers.pdf_neutral import MAX_BYTES, _ordered, _paint, _require, rebuild
+from opendoc_formats.writers.pdf_neutral import GROUP, _ordered, _paint, rebuild
 
 
 def _check_geometry(before: Any, after: Any, layout: Layout) -> None:
@@ -83,7 +84,13 @@ def _check_geometry(before: Any, after: Any, layout: Layout) -> None:
         lines = traces.get(seq, [])
         for trace, op in zip(lines, planned, strict=True):
             x, y = trace['chars'][0][2]
-            _require(abs(x-op[2][0]) < .001 and abs(after.rect.height-y-op[2][1]) < .001 and abs(trace['size']-op[1][1]) < .001)
+            expected_x = op[2][0]
+            for part in op[4]:
+                if isinstance(part, bytes):
+                    break
+                expected_x -= part*op[1][1]/1000
+            _require(abs(x-expected_x) < .001 and abs(after.rect.height-y-op[2][1]) < .001
+                     and abs(trace['size']-op[1][1]) < .001)
     for seq in changed:
         for line in traces.get(seq, []):
             left, edge = line_interval(changed[seq], line['bbox'][1], line['bbox'][3])
@@ -113,13 +120,12 @@ def _edit(model: od.DocumentModel, resource_id: str, coordinates: Mapping[str, f
     from opendoc_formats.fonts.cff2_instance import instantiate_cff2
     from opendoc_formats.readers.pdf_model import read_pdf_model
     from opendoc_formats.writers.pdf_fixed_wrap import wrap_page
-    from opendoc_formats.writers.pdf_neutral import GROUP, _source_pages
     from opendoc_formats.writers.pdf_writer import _pdf_metadata
 
     metadata = _pdf_metadata(model.metadata)
     od.document_to_dict(model, limits=limits)
     original, _, _ = rebuild(model, od.get_integration(model, limits=limits), limits, metadata)
-    pages = _source_pages(original, limits)
+    pages = _source_pages(original, limits, edges=True, single_show=True)
     supplied = checked_frames(pages, frames)
     resource = model.resources.get(resource_id)
     if resource is None or resource.kind != od.ResourceKind.FONT or not resource.data:
@@ -197,7 +203,7 @@ def _edit(model: od.DocumentModel, resource_id: str, coordinates: Mapping[str, f
         target.set_metadata(metadata)
         data = target.tobytes(garbage=4, deflate=True)
     # Only reopen emitted bytes. The untrusted original was validated by rebuild.
-    emitted = _source_pages(data, limits)
+    emitted = _source_pages(data, limits, edges=True, single_show=True)
     for layout, (_, _, paints) in zip(changes, emitted, strict=True):
         if not layout.planned:
             continue
@@ -212,7 +218,8 @@ def _edit(model: od.DocumentModel, resource_id: str, coordinates: Mapping[str, f
             actual = paint[1][0]
             if isinstance(face, Embedded):
                 _require(isinstance(actual, Embedded) and actual.program == programs[face]
-                         and actual.codes == face.codes and actual.mapped == face.mapped)
+                         and actual.codes == face.codes and actual.mapped == face.mapped
+                         and actual.gid_map == face.gid_map and actual.cid_widths == face.cid_widths)
             else:
                 _require(actual == face)
     with open_pdf(stream=original, filetype='pdf') as before, open_pdf(stream=data, filetype='pdf') as after:

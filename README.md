@@ -50,10 +50,10 @@ PDF xref/ObjStm-объявления и кандидаты объектов и C
 `uv sync --frozen --extra docx --extra html`. Python 3.11–3.13.
 
 Из [GitHub Release](https://github.com/SergeiLitvinov/opendoc-formats/releases), без зависимости от публикации на PyPI.
-Для Formats 0.1.1 нужна Model 0.1.2.
+Для Formats 0.1.2 нужна Model 0.1.2.
 
 ```sh
-python -m pip install "opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.2/opendoc_model-0.1.2-py3-none-any.whl" "opendoc-formats[docx,html] @ https://github.com/SergeiLitvinov/opendoc-formats/releases/download/v0.1.1/opendoc_formats-0.1.1-py3-none-any.whl"
+python -m pip install "opendoc-model @ https://github.com/SergeiLitvinov/opendoc-model/releases/download/v0.1.2/opendoc_model-0.1.2-py3-none-any.whl" "opendoc-formats[docx,html] @ https://github.com/SergeiLitvinov/opendoc-formats/releases/download/v0.1.2/opendoc_formats-0.1.2-py3-none-any.whl"
 ```
 
 Необязательные движки импортируются только при выборе обработчика. TXT/JSON работают с базовой установкой.

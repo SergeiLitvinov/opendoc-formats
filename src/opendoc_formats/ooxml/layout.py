@@ -267,20 +267,22 @@ def export_layout(properties: Mapping[str, Any], owner: Any, report: Any, locati
 def retain_layout_styles(
     graph: PackageGraph, styles: Mapping[str, TextStyle], report: Any, *, limits: DocumentLimits | None = None,
 ) -> PackageGraph:
-    """Patch only owned tab declarations in a copied source style part, retaining unrelated native properties."""
+    """Patch owned layout declarations in a copy, retaining unrelated native style properties."""
     from docx.oxml import OxmlElement, parse_xml
     from lxml import etree
 
     from opendoc_formats.ooxml.package import RELATIONSHIP_TYPE
     from opendoc_formats.ooxml.paragraph_flow import export_flow, flow_needs_patch
     from opendoc_formats.ooxml.paragraph_indent import export_indents, indents_need_patch
+    from opendoc_formats.ooxml.run_spacing import has_spacing, spacing_value, write_spacing
     from opendoc_formats.ooxml.spacing import default_spacing_owner, export_spacing, spacing_needs_patch
     from opendoc_formats.ooxml.word_color import apply_color, color_needs_patch, default_color_owner
 
     selected = {key: style for key, style in styles.items() if any(name in style.properties for name in (
         'docx_tab_stops', 'docx_tab_stops_imported', 'docx_tab_stops_unsupported',
     )) or spacing_needs_patch(style.properties) or indents_need_patch(style.properties)
-        or flow_needs_patch(style.properties) or color_needs_patch(style)}
+        or flow_needs_patch(style.properties) or color_needs_patch(style)
+        or has_spacing(style.properties)}
     part = graph.related_part(graph.root, RELATIONSHIP_TYPE['styles'])
     if not selected or part is None:
         return graph
@@ -289,7 +291,14 @@ def retain_layout_styles(
         if root.tag != W + 'styles':
             raise ValueError('Source styles part has an unexpected root')
         for identifier, style in selected.items():
+            try:
+                spacing_value(style.properties)
+            except ValueError as error:
+                report.add(IssueSeverity.ERROR, 'docx.run-spacing', str(error), f'styles[{identifier}]')
+                continue
             if style.properties.style_type == 'document-default':
+                if has_spacing(style.properties):
+                    write_spacing(default_color_owner(root), style.properties)
                 if color_needs_patch(style):
                     apply_color(default_color_owner(root), style)
                 if spacing_needs_patch(style.properties):
@@ -307,6 +316,8 @@ def retain_layout_styles(
                 continue
             if color_needs_patch(style):
                 apply_color(nodes[0].get_or_add_rPr(), style)
+            if has_spacing(style.properties):
+                write_spacing(nodes[0].get_or_add_rPr(), style.properties)
             if not (spacing_needs_patch(style.properties) or indents_need_patch(style.properties)
                     or flow_needs_patch(style.properties)) and not any(
                 name in style.properties for name in (

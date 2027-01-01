@@ -165,17 +165,25 @@ def _inline(path, font, mode, reference=False):
                 page.insert_font(fontname='U', fontbuffer=font)
                 page.insert_text((30, 70), 'ff ' if reference and mode == 'backtrack' else first,
                                  fontname='U', fontsize=13)
+                if mode == 'edges':
+                    x = 64.5
+                    pdf.update_stream(page.get_contents()[-1],
+                                      b'BT /U 13 Tf 30 170 Td [-125 25 <0001000100010004> 15 -5] TJ ET')
                 if mode == 'interrupted':
                     page.draw_rect((12, 110, 300, 111), color=None, fill=(0, 0, 0))
                 if not reference or mode in ('fit', 'split'):
                     # Each of the three f glyphs grows by 100 units at 13 pt.
                     page.insert_text((x+3*1.3 if reference else x, 70), 'A ' if reference and mode == 'split' else second,
                                      fontname='cour', fontsize=10)
+                    if mode == 'edges':
+                        pdf.update_stream(page.get_contents()[-1], b'BT /cour 10 Tf 64.5 170 Td [-30 10 (Word) 5] TJ ET')
                 page.insert_text((190, 70), 'Independent', fontsize=11)
             else:
                 page.insert_text((190, 70), 'Independent', fontsize=11)
-                if reference and mode in ('wrap', 'split'):
+                if reference and mode in ('wrap', 'split', 'edges'):
                     page.insert_text((40, 70), 'BC' if mode == 'split' else second, fontname='cour', fontsize=10)
+                    if mode == 'edges':
+                        pdf.update_stream(page.get_contents()[-1], b'BT /cour 10 Tf 40 170 Td [-30 10 (Word) 5] TJ ET')
                 if reference and mode == 'backtrack':
                     page.insert_font(fontname='U', fontbuffer=font)
                     page.insert_text((40, 70), 'f', fontname='U', fontsize=13)
@@ -183,7 +191,7 @@ def _inline(path, font, mode, reference=False):
         pdf.save(path)
 
 
-@pytest.mark.parametrize('mode', ['fit', 'wrap', 'split', 'backtrack'])
+@pytest.mark.parametrize('mode', ['fit', 'wrap', 'split', 'backtrack', 'edges'])
 def test_inline_fonts_two_cycles(tmp_path, mode):
     source, expected = tmp_path/'source.pdf', tmp_path/'expected.pdf'
     raw = _vertical_program()

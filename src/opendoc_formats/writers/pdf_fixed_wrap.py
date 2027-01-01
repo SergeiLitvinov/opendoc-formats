@@ -10,7 +10,7 @@ from opendoc_formats.writers.pdf_fixed_frames import Region, line_interval
 from opendoc_formats.writers.pdf_fixed_paints import FONTS, Embedded, text_stream
 
 
-def _measure(font: Any, parts: Any, trace: dict[str, Any]) -> tuple[list[Any], set[int], list[bytes], dict[int, float]]:
+def _measure(font: Any, parts: Any, trace: dict[str, Any]) -> tuple[list[Any], set[int], list[bytes], dict[int, list[float]]]:
     chars = trace['chars']
     # One physical glyph may carry multiple Unicode scalars.
     glyphs = []
@@ -23,26 +23,30 @@ def _measure(font: Any, parts: Any, trace: dict[str, Any]) -> tuple[list[Any], s
             continuations.add(len(glyphs)-1)
     width = 1 if font[0] in FONTS else 2
     codes: list[bytes] = []
-    shifts: dict[int, float] = {}
+    shifts: dict[int, list[float]] = {}
     for part in parts:
         if isinstance(part, bytes):
             codes.extend(part[i:i+width] for i in range(0, len(part), width))
         else:
-            shifts[len(codes)] = part
+            shifts.setdefault(len(codes), []).append(part)
     if not codes or len(codes) != len(glyphs) or trace['dir'] != (1., 0.) or trace['bidi_lvl'] != 0:
         raise ValueError('Unverified PDF line direction or glyph count')
     return glyphs, continuations, codes, shifts
 
 
-def _slice(codes: list[bytes], shifts: dict[int, float], start: int, stop: int) -> tuple[bytes | float, ...]:
+def _slice(codes: list[bytes], shifts: dict[int, list[float]], start: int, stop: int) -> tuple[bytes | float, ...]:
     chunks: list[bytes | float] = []
     buf = bytearray()
     for i in range(start, stop):
         if i in shifts:
-            chunks.extend((bytes(buf), shifts[i]))
-            buf.clear()
+            if buf:
+                chunks.append(bytes(buf))
+                buf.clear()
+            chunks.extend(shifts[i])
         buf.extend(codes[i])
     chunks.append(bytes(buf))
+    if stop == len(codes) and stop in shifts:
+        chunks.extend(shifts[stop])
     return tuple(chunks)
 
 
@@ -70,7 +74,7 @@ def _lines(operation: tuple[Any, ...], trace: dict[str, Any], right: float,
             left, right = line_interval(shape, trace['bbox'][1]+offset, trace['bbox'][3]+offset)
             if result:
                 start_x = left+(x-initial_left)
-        limit = right-start_x+glyphs[start][2][0]
+        limit = right-start_x+(glyphs[start][2][0] if start else x)
         stop = start
         for i in range(start, len(codes)):
             if glyphs[i][3][2] > limit:

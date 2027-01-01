@@ -21,9 +21,12 @@ class Span:
     inside_text: bool
     name: str | None
     strings: tuple[tuple[str, bytes], ...]
+    property_kind: str | None = None
 
     def canonical(self) -> tuple[Any, ...]:
         original = (self.tag, self.mcid, self.start, self.end)
+        if self.property_kind:
+            return (*original, self.inside_text, self.name, self.strings, self.property_kind)
         if not (self.inside_text or self.name or self.strings):
             return original
         return (*original, self.inside_text, self.name, self.strings)
@@ -214,7 +217,8 @@ def read_structure(objects: dict[Reference, Any], catalog: dict[str, Any], pages
         require(isinstance(ref, Reference) and ref not in refs and level <= min(depth, 48) and len(refs) < maximum)
         pos = refs[ref] = len(refs)
         entry = objects[ref]
-        require(entry['Type'] == Name('StructElem') and entry['P'] == parent and isinstance(entry['S'], Name))
+        require(entry.get('Type', Name('StructElem')) == Name('StructElem')
+                and entry['P'] == parent and isinstance(entry['S'], Name))
         require(entry['S'].value in allowed and set(entry) <= {
             'Type', 'S', 'P', 'Pg', 'K', 'Alt', 'Lang', 'T', 'ActualText', 'A', 'C', 'R', 'ID'})
         role = standard(entry['S'].value)

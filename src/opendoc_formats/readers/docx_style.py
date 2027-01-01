@@ -9,6 +9,7 @@ from opendoc_model.document_model import DocumentModel, Length, TextStyle
 
 from opendoc_formats.ooxml.layout import import_layout
 from opendoc_formats.ooxml.package import OOXML_NAMESPACES, RELATIONSHIP_TYPE, package_part_for_relationship
+from opendoc_formats.ooxml.run_spacing import read_spacing
 from opendoc_formats.support.cancellation import cancellable_items, checkpoint
 
 
@@ -81,6 +82,7 @@ def read_document_defaults(document: Any, model: DocumentModel) -> TextStyle | N
             "docx_color_imported_value": resolved_color.to_dict() if isinstance(resolved_color, ColorValue) else resolved_color,
             **color_properties,
             **spacing_properties,
+            **read_spacing(run_properties),
             "paragraph_defaults_xml": (etree.tostring(paragraph_defaults[0], encoding="unicode") if paragraph_defaults else None),
         },
     )
@@ -128,6 +130,7 @@ def read_run_style(run: Any, paragraph: Any, model: DocumentModel | None = None)
             "docx_character_style_id": character_style[0].get(qn('w:val')) if character_style else None,
             "base_style_id": character_style[0].get(qn('w:val')) if character_style else None,
             **_font_color_properties([run.font], model),
+            **read_spacing(run._r.rPr),
         },
     )
 
@@ -208,6 +211,7 @@ def _resolved_font_style(style: Any, *, properties: dict[str, Any], model: Docum
     sources = [item.font for item in cancellable_items(_style_chain(style))]
     color = _font_color([style.font], model)
     properties.update(_font_color_properties([style.font], model))
+    properties.update(read_spacing(style.element.rPr))
     properties['docx_color_imported_value'] = color.to_dict() if isinstance(color, ColorValue) else color
     return TextStyle(
         font_family=_font_family(sources, model),

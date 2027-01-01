@@ -124,7 +124,13 @@ def write_paragraph_content(
         item_location = f"{location}.content[{index}]"
         if isinstance(item, TextRun):
             from opendoc_formats.ooxml.run_position import native_position
+            from opendoc_formats.ooxml.run_spacing import spacing_value
 
+            try:
+                spacing_value(item.style.properties)
+            except ValueError as error:
+                report.add(IssueSeverity.ERROR, 'docx.run-spacing', str(error), item_location + '.style')
+                continue
             try:
                 native_position(item.style.properties)
             except ValueError as error:

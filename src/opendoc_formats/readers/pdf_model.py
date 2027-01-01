@@ -53,6 +53,7 @@ def read_pdf_model(
     limits: DocumentLimits | None = None,
     cancelled: Callable[[], bool] | None = None,
     capture_text_layouts: bool = False,
+    fixed_layout: bool = False,
 ) -> DocumentModel:
     """Извлечь PDF в богатую модель с текстом, таблицами и изображениями.
 
@@ -79,6 +80,8 @@ def read_pdf_model(
         PDF_SCENARIO_STRUCTURE,
     )
 
+    if type(fixed_layout) is not bool:
+        raise ValueError('fixed_layout must be boolean')
     if type(capture_text_layouts) is not bool:
         raise ValueError('capture_text_layouts must be boolean')
 
@@ -371,8 +374,8 @@ def read_pdf_model(
     from opendoc_formats.readers.pdf_interactive import attach_pdf_interactions
     from opendoc_formats.readers.pdf_paint import attach_text_paint
 
-    attach_text_paint(document, path, limits=limits, cancelled=cancelled)
-    attach_pdf_interactions(document, path, limits=limits, cancelled=cancelled)
+    attach_text_paint(document, path, limits=limits, cancelled=cancelled, fixed_layout=fixed_layout)
+    attach_pdf_interactions(document, path, limits=limits, cancelled=cancelled, fixed_layout=fixed_layout)
     from opendoc_formats.readers.pdf_scopes import attach_pdf_scopes
 
     attach_pdf_scopes(document, limits=limits, cancelled=cancelled)

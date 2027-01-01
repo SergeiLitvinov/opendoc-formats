@@ -11,6 +11,7 @@ from typing import Any, Callable
 from opendoc_model import Box, DocumentModel, Image, Paragraph, Provenance, ProvenanceEvent, Resource, Table
 from opendoc_model.color import ColorValue
 from opendoc_model.diagnostics import ConversionReport, IssueSeverity
+from opendoc_model.document_model import Block, Inline
 
 MAX_VECTOR_COMMANDS = 50_000
 _DASH_NUMBER = r"(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)"
@@ -115,6 +116,7 @@ def _validate(image: Image, resource: Resource, *, verified_group: bool = False)
 def prepare_vectors(
     document: DocumentModel, report: ConversionReport, cancelled: Callable[[], bool],
     mapping: Any = None, *, guarded: set[str] | None = None,
+    revision_error: str | None = None,
 ) -> tuple[DocumentModel, list[list[PdfVector]]]:
     """Remove supported fixed vectors from HTML, retaining the untouched source model."""
     count = 0
@@ -138,7 +140,7 @@ def prepare_vectors(
             try:
                 # The JSON flags are not an authority to discard a measured group.
                 if unverified or resource.properties.get('neutral_page_group_only') or (guarded and resource.id in guarded):
-                    raise ValueError('Unverified PDF group requires a visual surrogate')
+                    raise ValueError(revision_error or 'Unverified PDF group requires a visual surrogate')
                 _validate(image, resource)
                 count += len(resource.properties["items"]) + len(resource.properties.get("clip_rects", ()))
                 if count > MAX_VECTOR_COMMANDS:
@@ -174,8 +176,8 @@ def prepare_vectors(
                 report.add(IssueSeverity.LOSS, "pdf-vector-style", "missing source bbox or stroke style; defaults used", location)
             return None
 
-        def blocks(values: list, location: str) -> list:
-            result = []
+        def blocks(values: list[Block], location: str) -> list[Block]:
+            result: list[Block] = []
             for index, block in enumerate(values):
                 path = f"{location}[{index}]"
                 if isinstance(block, Image):
@@ -183,11 +185,11 @@ def prepare_vectors(
                     if value is not None:
                         result.append(value)
                 elif isinstance(block, Paragraph):
-                    content = []
+                    content: list[Inline] = []
                     for offset, item in enumerate(block.content):
-                        value = inline(item, f"{path}.content[{offset}]") if isinstance(item, Image) else item
-                        if value is not None:
-                            content.append(value)
+                        kept = inline(item, f"{path}.content[{offset}]") if isinstance(item, Image) else item
+                        if kept is not None:
+                            content.append(kept)
                     if content or not block.content:
                         result.append(replace(block, content=content))
                 elif isinstance(block, Table):
@@ -198,8 +200,10 @@ def prepare_vectors(
                     result.append(block)
             return result
 
-        sections.append(replace(section, **{name: blocks(getattr(section, name), f"sections[{section_index}].{name}")
-                                            for name in ("blocks", "headers", "footers")}))
+        prefix = f"sections[{section_index}]"
+        sections.append(replace(section, blocks=blocks(section.blocks, prefix+".blocks"),
+                                headers=blocks(section.headers, prefix+".headers"),
+                                footers=blocks(section.footers, prefix+".footers")))
         all_vectors.append(vectors)
     report.metrics["pdf_vectors"] = {"native": sum(map(len, all_vectors)), "commands": count}
     return replace(document, sections=sections), all_vectors
@@ -208,6 +212,9 @@ def prepare_vectors(
 def draw_vectors(page: Any, vectors: list[PdfVector], cancelled: Callable[[], bool]) -> None:
     import pymupdf as fitz
 
+    make_point: Callable[..., Any] = fitz.Point
+    make_quad: Callable[..., Any] = fitz.Quad
+    make_rect: Callable[..., Any] = fitz.Rect
     for vector in vectors:
         props, box = vector.resource.properties, vector.image.box
         assert box is not None
@@ -216,7 +223,7 @@ def draw_vectors(page: Any, vectors: list[PdfVector], cancelled: Callable[[], bo
         scale = box.width / source.width if source.width else box.height / source.height if source.height else 1
 
         def point(raw: Any) -> Any:
-            return fitz.Point(box.x + (raw[0] - source.x) * scale, box.y + (raw[1] - source.y) * scale)
+            return make_point(box.x + (raw[0] - source.x) * scale, box.y + (raw[1] - source.y) * scale)
 
         shape = page.new_shape()
         for command in props["items"]:
@@ -228,11 +235,11 @@ def draw_vectors(page: Any, vectors: list[PdfVector], cancelled: Callable[[], bo
             elif operator == "c":
                 shape.draw_bezier(*(point(p) for p in command[1:]))
             elif operator == "qu":
-                shape.draw_quad(fitz.Quad(*(point(p) for p in command[1])))
+                shape.draw_quad(make_quad(*(point(p) for p in command[1])))
             else:
                 x0, y0, x1, y1 = command[1]
                 if command[2] == 1:
-                    shape.draw_rect(fitz.Rect(point((x0, y0)), point((x1, y1))))
+                    shape.draw_rect(make_rect(point((x0, y0)), point((x1, y1))))
                     continue
                 corners = [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)]
                 if command[2] == -1:

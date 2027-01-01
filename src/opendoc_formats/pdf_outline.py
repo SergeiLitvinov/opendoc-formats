@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 from typing import Any
 
 from opendoc_model import (
@@ -17,6 +18,60 @@ from opendoc_model import (
     get_page_geometry,
     set_outline,
 )
+
+
+def recover_outline_owners(pdf: Any, rows: list[Any]) -> None:
+    """Recover missing xrefs only for a complete, matching tree of direct page destinations."""
+    from opendoc_formats.support.cancellation import checkpoint
+
+    if not rows or all(row[3].get('xref') for row in rows):
+        return
+    owners: list[int] = []
+    seen: set[int] = set()
+
+    def link(owner: int, key: str) -> int:
+        kind, raw = pdf.xref_get_key(owner, key)
+        if kind == 'null':
+            return 0
+        if kind != 'xref' or not re.fullmatch(r'[1-9][0-9]{0,9} 0 R', raw):
+            raise ValueError('unsupported outline reference')
+        value = int(raw.split()[0])
+        if value >= pdf.xref_length():
+            raise ValueError('invalid outline reference')
+        return value
+
+    def children(parent: int, level: int) -> bool:
+        current, last = link(parent, 'First'), link(parent, 'Last')
+        previous = 0
+        while current:
+            checkpoint()
+            if level > 64 or current in seen or len(owners) >= len(rows):
+                return False
+            seen.add(current)
+            depth, title, page, destination = rows[len(owners)]
+            if (level != depth or destination.get('xref', 0) not in (0, current)
+                    or destination.get('kind') != 1 or destination.get('page') != page-1 or not 1 <= page <= len(pdf)
+                    or link(current, 'Parent') != parent or link(current, 'Prev') != previous
+                    or pdf.xref_get_key(current, 'Title') != ('string', title)
+                    or pdf.xref_get_key(current, 'A')[0] != 'null'):
+                return False
+            kind, raw = pdf.xref_get_key(current, 'Dest')
+            if kind != 'array' or len(raw) > 1024 or not raw.startswith(f'[{pdf.page_xref(page-1)} 0 R/'):
+                return False
+            owners.append(current)
+            if not children(current, level+1):
+                return False
+            previous, current = current, link(current, 'Next')
+        return previous == last
+
+    try:
+        root = link(pdf.pdf_catalog(), 'Outlines')
+        if not root or not children(root, 1) or len(owners) != len(rows):
+            return
+    except ValueError:
+        return
+    for row, owner in zip(rows, owners, strict=True):
+        row[3]['xref'] = owner
 
 
 def import_pdf_outline(
@@ -51,12 +106,16 @@ def import_pdf_outline(
             if 0 <= page_index < len(integration.pages):
                 point = None
                 position = destination.get("to")
+                named_point = destination.get('fixed_named_point')
+                if pdf is not None and isinstance(named_point, list) and len(named_point) == 2:
+                    point = Point2D(*named_point)
                 # The old opaque JSON lacks the crop origin: do not invent a source point.
                 if pdf is not None and isinstance(position, list) and len(position) == 2:
                     import pymupdf
 
                     page = pdf[page_index]
-                    native = pymupdf.Point(*position) * page.derotation_matrix
+                    point_constructor: Any = pymupdf.Point
+                    native = point_constructor(*position) * page.derotation_matrix
                     geometry = get_page_geometry(integration.pages[page_index])
                     area = (geometry.crop_box or geometry.media_box) if geometry else None
                     origin = (area.x, area.y) if area else (page.cropbox.x0, page.cropbox.y0)

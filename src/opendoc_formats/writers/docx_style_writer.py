@@ -10,6 +10,7 @@ from opendoc_model.diagnostics import ConversionReport, IssueSeverity
 from opendoc_model.document_model import TextStyle
 from opendoc_model.limits import DocumentLimits
 
+from opendoc_formats.ooxml.run_spacing import spacing_value, write_spacing
 from opendoc_formats.support.cancellation import cancellable_items, checkpoint
 
 
@@ -22,6 +23,11 @@ def write_styles(
     for style_id, source in styles.items():
         checkpoint()
         properties = source.properties
+        try:
+            spacing_value(properties)
+        except ValueError as error:
+            report.add(IssueSeverity.ERROR, 'docx.run-spacing', str(error), f'styles[{style_id}]')
+            continue
         if properties.get('docx_run_position_pt') is not None:
             report.add(IssueSeverity.ERROR, 'docx.run-position',
                        'This finite profile supports baseline shifts on direct runs only', f'styles[{style_id}]')
@@ -161,6 +167,7 @@ def apply_font_style(font: Any, style: TextStyle) -> None:
     font.superscript = style.superscript
     font.subscript = style.subscript
     apply_color(font._element.get_or_add_rPr(), style)
+    write_spacing(font._element.get_or_add_rPr(), style.properties)
 
 
 def _apply_default_font(owner: Any, style: TextStyle) -> None:

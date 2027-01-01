@@ -6,9 +6,10 @@ from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
-from opendoc_formats.native.pdf_syntax import Parser, SyntaxBudget
+from opendoc_formats.native.pdf_syntax import SyntaxBudget
 from opendoc_formats.pdf_graphics import finite_number
 from opendoc_formats.support.cancellation import checkpoint
+from opendoc_formats.writers.pdf_fixed_cmap import generated_widths
 from opendoc_formats.writers.pdf_fixed_frames import Region, Shape, line_frames, line_interval
 from opendoc_formats.writers.pdf_fixed_paints import Embedded
 from opendoc_formats.writers.pdf_fixed_wrap import _lines, _measure, _slice
@@ -75,47 +76,15 @@ class FrameCursor:
         return row, x, y-self.offset, right
 
 
-def _widths(pdf: Any, ref: int, budget: SyntaxBudget) -> dict[int, float]:
-    """Resolve the generated Type 0 descendant's two /W forms once per font."""
-    def read(data: str) -> Any:
-        raw = data.encode('ascii')
-        return Parser(raw, 0, len(raw), budget).value()
-
-    child, = read(pdf.xref_get_key(ref, 'DescendantFonts')[1])
-    widths = read(pdf.xref_get_key(child.object, 'W')[1])
-    values = read(pdf.xref_object(widths.object))
-    result: dict[int, float] = {}
-    i = 0
-    while i < len(values):
-        checkpoint()
-        start, item = values[i:i+2]
-        i += 2
-        if isinstance(item, list):
-            count = len(item)
-        else:
-            count = item-start+1
-        if not 0 <= start < start+count <= 65536 or len(result)+count > 65536:
-            raise ValueError('Invalid PDF width range')
-        if not isinstance(item, list):
-            item = [values[i]]*count
-            i += 1
-        for cid, value in enumerate(item, start):
-            if cid % 256 == 0:
-                checkpoint()
-            if cid in result:
-                raise ValueError('Overlapping PDF width ranges')
-            result[cid] = finite_number(value)
-    return result
-
-
-def _positions(row: Row, codes: list[bytes], shifts: dict[int, float],
+def _positions(row: Row, codes: list[bytes], shifts: dict[int, list[float]],
                widths: dict[int, float]) -> list[tuple[float, float]]:
     face, size = row.operation[1]
     units = 0.
     positions = []
     for j, code in enumerate(codes):
         checkpoint()
-        units -= shifts.get(j, 0.)
+        for shift in shifts.get(j, []):
+            units -= shift
         left = units*size/1000
         key = int.from_bytes(code, 'big')
         units += widths.get(face.codes.get(key, key), 1000.)
@@ -161,13 +130,15 @@ def _mixed(rows: list[Row], take: Callable[[dict[str, Any]], tuple[float, float,
         chars, continued, codes, shifts = _measure(row.operation[1], row.operation[4], row.trace)
         parts.append((codes, shifts))
         cursor = row.origin[0]-rows[0].origin[0]+displacement
-        origin = chars[0][2][0]
+        origin = row.origin[0]
         for j, char in enumerate(chars):
             left, right = row.advances[j] if row.advances else (char[2][0]-origin, char[3][2]-origin)
             before_script = (row.baseline != rows[0].baseline or
                              (j == len(chars)-1 and i+1 < len(rows) and rows[i+1].baseline != rows[0].baseline))
-            glyphs.append((i, j, cursor+left, cursor+right, char[0],
-                           j not in continued and j+1 not in shifts and not before_script))
+            # A whole run replays its leading TJ shifts from the command origin.
+            # A continuation starts directly at the first retained glyph.
+            safe = j not in continued and (j+1 == len(codes) or j+1 not in shifts) and not before_script
+            glyphs.append((i, j, cursor+left if j else cursor, cursor+right, char[0], safe))
         # A pair occupies one horizontal interval, regardless of paint order.
         if i+1 < len(rows) and rows[i+1].paired:
             continue
@@ -311,7 +282,7 @@ def plan(baseline_pdf: Any, target: Any, pages: list[Any], layouts: list[Layout]
                 ref, = (font[0] for font in pdf[row.page].get_fonts() if font[4] == alias)
                 key = version, ref
                 if key not in tables:
-                    tables[key] = _widths(pdf, ref, budget)
+                    tables[key] = generated_widths(pdf, ref, budget)
                 positions = _positions(row, codes, shifts, tables[key])
                 if version:
                     row.advances = positions

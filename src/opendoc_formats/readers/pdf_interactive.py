@@ -6,7 +6,7 @@ import hashlib
 import math
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from opendoc_model import (
     Annotation,
@@ -68,8 +68,10 @@ def _actions(pdf: Any, xref: int) -> dict[str, Any]:
 
 
 def attach_pdf_interactions(model: DocumentModel, source: str | Path, *, limits: DocumentLimits | None = None,
-                            cancelled: Callable[[], bool] | None = None) -> None:
-    import pymupdf as fitz
+                            cancelled: Callable[[], bool] | None = None, fixed_layout: bool = False) -> None:
+    import pymupdf
+
+    fitz: Any = pymupdf
 
     from opendoc_formats.pdf_graphics import text_group_candidate
     from opendoc_formats.support.cancellation import check_cancelled
@@ -78,7 +80,7 @@ def attach_pdf_interactions(model: DocumentModel, source: str | Path, *, limits:
     source = Path(source)
     pages, annotations, forms, records = [], [], [], []
     count = 0
-    preserve_source = False
+    preserve_source = fixed_layout
     text_group = False
 
     def record(feature: str, state: PreservationState, page: int | None, xref: int, reason: str, message: str) -> None:
@@ -104,8 +106,10 @@ def attach_pdf_interactions(model: DocumentModel, source: str | Path, *, limits:
     with fitz.open(source) as pdf:
         from opendoc_formats.pdf_page_geometry import read_page_geometry
 
-        note_types = {fitz.PDF_ANNOT_TEXT: "note", fitz.PDF_ANNOT_FREE_TEXT: "note", fitz.PDF_ANNOT_HIGHLIGHT: "highlight"}
-        form_types = {
+        note_types: dict[int, Literal['note', 'highlight']] = {
+            fitz.PDF_ANNOT_TEXT: "note", fitz.PDF_ANNOT_FREE_TEXT: "note", fitz.PDF_ANNOT_HIGHLIGHT: "highlight",
+        }
+        form_types: dict[int, Literal['text', 'checkbox', 'choice', 'button']] = {
             fitz.PDF_WIDGET_TYPE_TEXT: "text",
             fitz.PDF_WIDGET_TYPE_CHECKBOX: "checkbox",
             fitz.PDF_WIDGET_TYPE_COMBOBOX: "choice",
@@ -265,18 +269,23 @@ def attach_pdf_interactions(model: DocumentModel, source: str | Path, *, limits:
         widget_xrefs = {int(widget.xref) for native_page in pdf for widget in native_page.widgets() or ()}
         audit_field_tree(pdf, widget_xrefs, record)
         native_outline = pdf.get_toc(simple=False)
+        from opendoc_formats.pdf_outline import recover_outline_owners
         from opendoc_formats.pdf_page_geometry import native_xyz_destination
 
+        if len(native_outline) > MAX_OBJECTS:
+            raise ValueError("PDF outline exceeds profile limit")
+        recover_outline_owners(pdf, native_outline)
         for entry in native_outline:
             destination = entry[3]
             if destination.get("kind") == fitz.LINK_GOTO:
-                xyz = native_xyz_destination(pdf, int(destination.get("xref", 0)))
-                if xyz is not None and (xyz[1] is None or xyz[2] is None):
+                owner = int(destination.get("xref", 0))
+                xyz = native_xyz_destination(pdf, owner) if owner > 0 else None
+                if xyz is not None and xyz[3] is not None:
+                    destination['zoom'] = xyz[3]
+                if owner <= 0 or (xyz is not None and (xyz[1] is None or xyz[2] is None)):
                     # A valid PDF null coordinate is unknown, not a floating-point NaN.
                     destination["to"] = None
         outline = _plain(native_outline)
-        if len(outline) > MAX_OBJECTS:
-            raise ValueError("PDF outline exceeds profile limit")
         if outline:
             record(
                 "pdf.outline",
@@ -287,7 +296,7 @@ def attach_pdf_interactions(model: DocumentModel, source: str | Path, *, limits:
                 "Native outline retained alongside the shared outline; unsupported actions and appearance remain opaque",
             )
         catalog = pdf.pdf_catalog()
-        for key in ("StructTreeRoot", "OCProperties", "OpenAction", "AA", "Names"):
+        for key in ("StructTreeRoot", "OCProperties", "OpenAction", "AA", "Names", "Dests"):
             if pdf.xref_get_key(catalog, key)[0] != "null":
                 record(
                     "pdf.catalog",
@@ -335,30 +344,65 @@ def attach_pdf_interactions(model: DocumentModel, source: str | Path, *, limits:
     if text_group and not preserve_source:
         remaining = (limits or DocumentLimits()).max_embedded_bytes - sum(len(r.data or b'') for r in model.resources.values())
         preserve_source = source.stat().st_size <= min(MAX_SOURCE_BYTES, remaining)
-    structure_extra = {}
+    structure_extra: dict[str, Any] = {}
+    snapshot_limit = MAX_SOURCE_BYTES
+    if fixed_layout:
+        from opendoc_formats.native.pdf_fixed import MAX_BYTES
+
+        quota = limits or DocumentLimits()
+        remaining = quota.max_embedded_bytes - sum(len(r.data or b'') for r in model.resources.values())
+        snapshot_limit = max(0, min(MAX_SOURCE_BYTES, MAX_BYTES, remaining, quota.max_bytes))
+        structure_extra['pdf_fixed_layout'] = True
     if preserve_source:
+        from opendoc_model import ArtifactLimitError
+
         with source.open("rb") as stream:
-            snapshot = stream.read(MAX_SOURCE_BYTES + 1)
+            snapshot = stream.read(snapshot_limit + 1)
+        if fixed_layout and len(snapshot) > snapshot_limit:
+            raise ArtifactLimitError('Source PDF exceeds fixed layout snapshot limit',
+                                     path="$.resources['pdf-original-source']", quota='snapshot bytes',
+                                     maximum=snapshot_limit)
         if len(snapshot) > MAX_SOURCE_BYTES:
             raise ValueError("Source PDF exceeds opaque snapshot limit")
         structure_extra['pdf_snapshot_sha256'] = hashlib.sha256(snapshot).hexdigest()
+        inspected = False
         for position, item in enumerate(records):
-            if item.issue.reason != 'unsupported-StructTreeRoot':
+            names = fixed_layout and item.issue.reason in ('unsupported-Names', 'unsupported-Dests')
+            if not names and item.issue.reason != 'unsupported-StructTreeRoot':
                 continue
-            from opendoc_model import ArtifactLimitError
-
             from opendoc_formats.errors import OperationCancelledError
             from opendoc_formats.native.pdf_fixed import _source_pages
+            from opendoc_formats.native.pdf_fixed_navigation import Navigation
             from opendoc_formats.native.pdf_structure import Structure
 
-            tags: list[Structure] = []
-            try:
-                _source_pages(snapshot, limits or DocumentLimits(), geometry=[], structure=tags, edges=True)
-            except (ArtifactLimitError, OperationCancelledError):
-                raise
-            except (ValueError, KeyError, TypeError, IndexError, AttributeError, RuntimeError, OverflowError):
-                continue
-            if tags:
+            if not inspected:
+                tags: list[Structure] = []
+                navigation: list[Navigation] = []
+                try:
+                    _source_pages(snapshot, limits or DocumentLimits(), geometry=[], structure=tags, edges=True,
+                                  navigation_data=navigation if fixed_layout else None,
+                                  catalog_data=[] if fixed_layout else None)
+                except (ArtifactLimitError, OperationCancelledError):
+                    raise
+                except (ValueError, KeyError, TypeError, IndexError, AttributeError, RuntimeError, OverflowError):
+                    break
+                inspected = True
+            if names:
+                if (not navigation or len(navigation[0].entries) != len(outline)
+                        or any(row[3].get('xref') != bookmark.owner
+                               for bookmark, row in zip(navigation[0].entries, outline, strict=True))):
+                    continue
+                for bookmark, row in zip(navigation[0].entries, outline, strict=True):
+                    if bookmark.name is None:
+                        continue
+                    row[2] = bookmark.page+1
+                    row[3].update(kind=1, page=bookmark.page, to=None, zoom=0)
+                    if bookmark.mode == 'XYZ':
+                        x, y, zoom = bookmark.args
+                        row[3]['zoom'] = zoom or 0
+                        if x is not None and y is not None:
+                            row[3]['fixed_named_point'] = [x, -y]
+            elif tags:
                 structure_extra['pdf_structure_digest'] = tags[0].digest()
                 records[position] = PreservationRecord(
                     issue=DiagnosticIssue('pdf.catalog', IssueSeverity.INFO, 'Verified PDF structure tree',
@@ -391,7 +435,7 @@ def attach_pdf_interactions(model: DocumentModel, source: str | Path, *, limits:
     from opendoc_formats.pdf_outline import import_pdf_outline
 
     with fitz.open(source) as pdf:
-        import_pdf_outline(model, pdf=pdf, source=str(source))
+        import_pdf_outline(model, pdf=pdf, source=str(source), limits=limits)
     check_cancelled(cancelled, 'PDF interactions completion')
 
 
@@ -416,7 +460,7 @@ def _simple_uri_action(pdf: Any, xref: int) -> bool:
     kind, value = pdf.xref_get_key(xref, 'A')
     if kind == 'dict':
         uri_kind, uri = pdf.xref_get_key(xref, 'A/URI')
-        return (uri_kind == 'string' and value == '<</S/URI/URI' + pymupdf.get_pdf_str(uri) + '>>')
+        return bool(uri_kind == 'string' and value == '<</S/URI/URI' + pymupdf.get_pdf_str(uri) + '>>')
     if kind != 'xref':
         return False
     action_xref = int(value.split()[0])

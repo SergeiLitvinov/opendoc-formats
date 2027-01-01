@@ -3,11 +3,15 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
+from opendoc_formats.native.pdf_fixed_icc import Ink, Profile
 from opendoc_formats.native.pdf_structure import Span, properties
 from opendoc_formats.native.pdf_syntax import Name, Parser, SyntaxBudget, string_bytes
 from opendoc_formats.pdf_graphics import finite_number
+
+if TYPE_CHECKING:
+    from opendoc_formats.native.pdf_fixed_simple import SimpleFont
 
 FONTS = {
     'Helvetica': 'helv', 'Helvetica-Bold': 'hebo', 'Helvetica-Oblique': 'heit', 'Helvetica-BoldOblique': 'hebi',
@@ -22,6 +26,12 @@ def _check(ok: object) -> None:
 
 
 @dataclass(frozen=True)
+class TextSpacing:
+    word: float
+    char: float
+
+
+@dataclass(frozen=True)
 class Embedded:
     program: bytes
     signature: bytes
@@ -29,6 +39,21 @@ class Embedded:
     encoding: bytes = field(default=b'', compare=False)
     mapped: frozenset[int] | None = field(default=None, compare=False)
     codes: dict[int, int] = field(default_factory=dict, compare=False)
+    gid_map: bytes | None = None
+    cid_widths: tuple[int | float | tuple[float, ...], ...] = field(default=(), compare=False)
+    simple: SimpleFont | None = None
+
+    def character_codes(self, parts: tuple[Any, ...]) -> list[int]:
+        if self.simple:
+            return [code for part in parts if isinstance(part, bytes) for code in part]
+        return [int.from_bytes(part[i:i+2], 'big') for part in parts
+                if isinstance(part, bytes) for i in range(0, len(part), 2)]
+
+    def glyph(self, code: int) -> int:
+        cid = self.codes.get(code, code)
+        if not self.gid_map:
+            return cid
+        return int.from_bytes(self.gid_map[2*cid:2*cid+2], 'big')
 
 
 def _array(parser: Parser, data: bytes, *, wide: bool, edges: bool) -> tuple[bytes | float, ...]:
@@ -68,28 +93,34 @@ def _dash_array(parser: Parser) -> tuple[float, ...]:
 
 
 def paints(data: bytes, fonts: dict[str, str | Embedded], budget: SyntaxBudget, *,
+           spaces: dict[str, Profile] | None = None,
            spans: list[Span] | None = None, named: dict[str, Any] | None = None,
-           edges: bool = False) -> list[tuple[Any, ...]]:
+           edges: bool = False, single_show: bool = False) -> list[tuple[Any, ...]]:
     """Reduce only explicit, text, opaque rectangle fills and RGB outlines and axis-aligned segments."""
     parser = Parser(data, 0, len(data), budget, stop=len(data), content_strings=True)
     args: list[Any] = []
     stack: list[tuple[Any, ...]] = []
     result: list[tuple[Any, ...]] = []
-    color = (0., 0., 0.)
+    color: tuple[float, ...] | Ink = (0., 0., 0.)
     rect = None
+    clip = None
+    clip_start = -1
+    relative = None
     stroke = (0., 0., 0.)
     cap = join = 0
     miter_limit = 10.
     leading = 0.
+    scale = 1.
     word_space = char_space = 0.
     previous_show = False
+    changed_spacing = False
     width = 1.
     dash: tuple[tuple[float, ...], float] = ((), 0.)
     points: list[tuple[float, float]] = []
     curves: list[tuple[int, tuple[float, ...]]] = []
     closed = False
     marked: list[Span] = []
-    multiline = spans is not None or edges
+    multiline = spans is not None or (edges and not single_show)
     continued = False
     in_text = shown = False
     position = font = None
@@ -109,7 +140,8 @@ def paints(data: bytes, fonts: dict[str, str | Embedded], budget: SyntaxBudget, 
                 args.append(string_bytes(data[token.start:token.end]))
             elif token.kind == '[':
                 if in_text:
-                    args.append(_array(parser, data, wide=bool(font and isinstance(font[0], Embedded)), edges=edges))
+                    wide = bool(font and isinstance(font[0], Embedded) and not font[0].simple)
+                    args.append(_array(parser, data, wide=wide, edges=edges))
                 else:
                     args.append(_dash_array(parser))
             else:
@@ -126,7 +158,7 @@ def paints(data: bytes, fonts: dict[str, str | Embedded], budget: SyntaxBudget, 
                 _check(len(args) == 3 and type(args[0]) is float and type(args[1]) is float)
                 word_space, char_space = args[:2]
                 args = args[2:]
-            position = (position[0], finite_number(position[1] - leading))
+            position = (position[0], finite_number(position[1] - scale*leading))
             shown = adjacent = False
             op = b'Tj'
         if points:
@@ -153,16 +185,35 @@ def paints(data: bytes, fonts: dict[str, str | Embedded], budget: SyntaxBudget, 
                         if named is None or name not in named:
                             raise ValueError('Missing PDF marked content properties')
                         value = named[name]
-                    mcid, attrs = properties(value)
-                    marked.append(Span(args[0].value, mcid, len(result), 0, in_text, name, attrs))
+                    tag = args[0].value
+                    if value == {} or (tag == 'Artifact' and value == {'Type': Name('Page')}):
+                        kind = 'page' if value else 'empty'
+                        marked.append(Span(tag, -1, len(result), 0, in_text, name, (), kind))
+                    else:
+                        mcid, attrs = properties(value)
+                        marked.append(Span(tag, mcid, len(result), 0, in_text, name, attrs))
         elif op in (b'q', b'Q'):
             _check(not args and not in_text and rect is None)
+            if clip is not None:
+                _check(op == b'Q' and len(result) == clip_start+1 and result[-1][0] == 'text')
+                clip = None
             if op == b'q':
                 _check(len(stack) < budget.depth)
-                stack.append((color, stroke, width, dash, cap, join, miter_limit, leading, word_space, char_space))
+                stack.append((color, stroke, width, dash, cap, join, miter_limit, leading, word_space, char_space, font))
             else:
                 _check(stack)
-                color, stroke, width, dash, cap, join, miter_limit, leading, word_space, char_space = stack.pop()
+                color, stroke, width, dash, cap, join, miter_limit, leading, word_space, char_space, font = stack.pop()
+        elif op == b'cs':
+            _check(len(args) == 1 and isinstance(args[0], Name))
+            if not spaces or args[0].value not in spaces:
+                raise ValueError('Unresolved PDF ICC color space')
+            profile = spaces[args[0].value]
+            color = Ink(profile, (0.,)*profile.channels)
+        elif op in (b'sc', b'scn'):
+            if not isinstance(color, Ink):
+                raise ValueError('Missing PDF ICC color space')
+            _check(numeric and len(args) == color.profile.channels and all(0 <= x <= 1 for x in args))
+            color = Ink(color.profile, tuple(args))
         elif op in (b'rg', b'g'):
             _check(numeric and len(args) == (3 if op == b'rg' else 1) and all(0 <= x <= 1 for x in args))
             _check(op == b'rg' or args == [0.])
@@ -170,7 +221,12 @@ def paints(data: bytes, fonts: dict[str, str | Embedded], budget: SyntaxBudget, 
         elif op == b'BT':
             _check(not args and not in_text and rect is None)
             in_text, shown, continued = True, False, False
-            position = font = None
+            scale = 1.
+            position = None
+            relative = None
+            # BT resets the text matrices. The font remains in graphics state.
+            if not multiline:
+                font = None
         elif op == b'ET':
             _check(not args and in_text and shown and not (marked and marked[-1].inside_text))
             in_text = False
@@ -180,6 +236,8 @@ def paints(data: bytes, fonts: dict[str, str | Embedded], budget: SyntaxBudget, 
             font = fonts[args[0].value], args[1]
         elif op in (b'Tw', b'Tc'):
             _check(multiline and in_text and numeric and len(args) == 1)
+            previous_show = bool(adjacent and font and isinstance(font[0], Embedded) and font[0].simple)
+            changed_spacing = previous_show
             if op == b'Tw':
                 word_space = args[0]
             else:
@@ -192,9 +250,15 @@ def paints(data: bytes, fonts: dict[str, str | Embedded], budget: SyntaxBudget, 
                 _check(multiline and shown and not args)
                 args = [0., -leading]
             _check(in_text and numeric)
-            _check((len(args) == 6 and args[:4] == [1, 0, 0, 1]) if op == b'Tm' else len(args) == 2)
+            if op == b'Tm':
+                _check(len(args) == 6 and args[1:3] == [0, 0] and args[0] == args[3] and 0 < args[0] <= 1000)
+                scale = args[0]
+                _check(multiline or scale == 1)
+            else:
+                _check(len(args) == 2)
             if op == b'TD':
                 leading = -args[1]
+            relative = tuple(args) if shown and op != b'Tm' and scale != 1 else None
             if shown:
                 _check(multiline)
                 shown = False
@@ -202,7 +266,7 @@ def paints(data: bytes, fonts: dict[str, str | Embedded], budget: SyntaxBudget, 
                     # Td and TD translate the line matrix, not the glyph advance.
                     if position is None:
                         raise ValueError('Missing PDF text line origin')
-                    position = (finite_number(position[0] + args[0]), finite_number(position[1] + args[1]))
+                    position = (finite_number(position[0] + scale*args[0]), finite_number(position[1] + scale*args[1]))
                 else:
                     position = tuple(args[-2:])
             else:
@@ -215,25 +279,34 @@ def paints(data: bytes, fonts: dict[str, str | Embedded], budget: SyntaxBudget, 
             _check(in_text and (not shown or merge) and position and len(args) == 1)
             _check(isinstance(args[0], tuple if op == b'TJ' else bytes))
             parts = args[0] if op == b'TJ' else (args[0],)
-            if isinstance(font[0], Embedded):
+            if isinstance(font[0], Embedded) and not font[0].simple:
                 _check(all(len(chunk) % 2 == 0 for chunk in parts if isinstance(chunk, bytes)))
             _check(parts and parts[0])
-            spacing: tuple[Any, ...] = ((word_space, char_space),) if multiline else ()
-            if spans is None and edges:
+            metrics: tuple[Any, ...] = (word_space, char_space, scale) if scale != 1 else (word_space, char_space)
+            simple_tagged = spans is not None and isinstance(font[0], Embedded) and font[0].simple
+            if clip is not None or simple_tagged:
+                metrics = (word_space, char_space, scale, clip, relative, continued)
+            spacing: tuple[Any, ...] = (metrics,) if multiline else ()
+            if spans is None and multiline:
                 # Match the original text-object boundaries on fixed untagged pages.
-                spacing = ((word_space, char_space), result[-1][6] if merge else continued)
+                spacing = (metrics, result[-1][6] if merge else continued)
             continued = True
             if merge:
-                # The same text matrix advances across adjacent shows. Never
-                # combine across a state change, marked boundary or repositioning.
-                before = result.pop()[4]
-                _check(len(before) + len(parts) <= 8191)
-                if isinstance(before[-1], bytes) and isinstance(parts[0], bytes):
+                # Keep changes of word and character spacing at the exact
+                # boundary, without estimating the preceding glyph advance.
+                previous = result.pop()
+                before = previous[4]
+                spacing = previous[5:]
+                _check(len(before) + len(parts) <= 8190)
+                if isinstance(font[0], Embedded) and font[0].simple and changed_spacing:
+                    parts = (*before, TextSpacing(word_space, char_space), *parts)
+                elif isinstance(before[-1], bytes) and isinstance(parts[0], bytes):
                     _check(len(before[-1]) + len(parts[0]) <= 65536)
                     parts = (*before[:-1], before[-1] + parts[0], *parts[1:])
                 else:
                     parts = (*before, *parts)
             result.append(('text', font, position, color, parts, *spacing))
+            changed_spacing = False
             previous_show = shown = True
         elif op in (b'RG', b'G'):
             _check(not in_text and numeric and len(args) == (3 if op == b'RG' else 1)
@@ -285,7 +358,17 @@ def paints(data: bytes, fonts: dict[str, str | Embedded], budget: SyntaxBudget, 
             closed = bool(points)
         elif op in (b'f', b'F', b'f*'):
             _check(not args and rect)
-            result.append(('rect', rect, color))
+            result.append(('rect', rect, color, op == b'f*') if isinstance(color, Ink) else ('rect', rect, color))
+            rect = None
+        elif op in (b'W', b'W*') and rect is not None:
+            from opendoc_formats.native.pdf_fixed_revisions import RevisionError
+
+            if not (spans is not None and stack and not args and clip is None and rect[2] > 0 and rect[3] > 0
+                    and parser.take('keyword').value == b'n'):
+                raise RevisionError(f'PDF fixed layout: unsupported rectangular clip {op.decode("ascii")} '
+                                    f'at Contents byte {token.start} after {len(result)} paints')
+            clip = (rect, op == b'W*')
+            clip_start = len(result)
             rect = None
         else:
             raise ValueError('Unsupported PDF graphics operator')

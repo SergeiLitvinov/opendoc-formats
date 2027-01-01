@@ -21,10 +21,11 @@
 | `txt_profile` | `TextProfile` | `field(default_factory=TextProfile)` |
 | `epub_include_nonlinear` | `bool` | `False` |
 | `pdf_text_layouts` | `bool` | `False` |
+| `pdf_fixed_layout` | `bool` | `False` |
 
 ### ImportResult
 
-[Исходник, строка 52](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L52)
+[Исходник, строка 55](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L55)
 
 | Поле | Тип | Значение по умолчанию |
 | --- | --- | --- |
@@ -35,7 +36,7 @@
 
 ### ImportResult.success
 
-[Исходник, строка 59](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L59)
+[Исходник, строка 62](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L62)
 
 ```python
 success(self) -> bool
@@ -43,7 +44,7 @@ success(self) -> bool
 
 ### ImportResult.assessment_complete
 
-[Исходник, строка 63](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L63)
+[Исходник, строка 66](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L66)
 
 ```python
 assessment_complete(self) -> bool
@@ -51,7 +52,7 @@ assessment_complete(self) -> bool
 
 ### ImportResult.lossless
 
-[Исходник, строка 74](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L74)
+[Исходник, строка 77](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L77)
 
 ```python
 lossless(self) -> bool
@@ -59,7 +60,7 @@ lossless(self) -> bool
 
 ### AdapterSpec
 
-[Исходник, строка 91](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L91)
+[Исходник, строка 94](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L94)
 
 | Поле | Тип | Значение по умолчанию |
 | --- | --- | --- |
@@ -70,11 +71,11 @@ lossless(self) -> bool
 
 ### AdapterRegistry
 
-[Исходник, строка 111](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L111)
+[Исходник, строка 114](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L114)
 
 ### AdapterRegistry.__init__
 
-[Исходник, строка 112](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L112)
+[Исходник, строка 115](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L115)
 
 ```python
 __init__(self) -> None
@@ -82,7 +83,7 @@ __init__(self) -> None
 
 ### AdapterRegistry.register
 
-[Исходник, строка 116](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L116)
+[Исходник, строка 119](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L119)
 
 ```python
 register(self, adapter: AdapterSpec) -> None
@@ -90,7 +91,7 @@ register(self, adapter: AdapterSpec) -> None
 
 ### AdapterRegistry.adapters
 
-[Исходник, строка 124](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L124)
+[Исходник, строка 127](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L127)
 
 ```python
 adapters(self) -> tuple[AdapterSpec, ...]
@@ -98,7 +99,7 @@ adapters(self) -> tuple[AdapterSpec, ...]
 
 ### AdapterRegistry.read
 
-[Исходник, строка 127](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L127)
+[Исходник, строка 130](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L130)
 
 ```python
 read(self, path: str | Path, *, format_id: str | None=None, options: ImportOptions | None=None) -> ImportResult
@@ -106,7 +107,7 @@ read(self, path: str | Path, *, format_id: str | None=None, options: ImportOptio
 
 ### default_registry
 
-[Исходник, строка 240](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L240)
+[Исходник, строка 243](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L243)
 
 ```python
 default_registry() -> AdapterRegistry
@@ -114,7 +115,7 @@ default_registry() -> AdapterRegistry
 
 ### read_document
 
-[Исходник, строка 254](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L254)
+[Исходник, строка 257](https://github.com/SergeiLitvinov/opendoc-formats/blob/main/src/opendoc_formats/api.py#L257)
 
 ```python
 read_document(path: str | Path, *, format_id: str | None=None, options: ImportOptions | None=None) -> ImportResult

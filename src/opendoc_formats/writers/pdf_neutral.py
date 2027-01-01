@@ -11,12 +11,21 @@ import opendoc_model as od
 
 from opendoc_formats.native.pdf_fixed import MAX_BYTES as MAX_BYTES
 from opendoc_formats.native.pdf_fixed import _require, _source_pages
+from opendoc_formats.native.pdf_fixed_icc import Ink, Profile
 from opendoc_formats.native.pdf_syntax import SyntaxBudget
 from opendoc_formats.pdf_graphics import finite_number, paint_clips
 from opendoc_formats.pdf_page_geometry import read_page_geometry
 from opendoc_formats.support.cancellation import checkpoint
 from opendoc_formats.writers import pdf_fixed_cmap
-from opendoc_formats.writers.pdf_fixed_paints import FONTS, Embedded, show, stroke_dashes
+from opendoc_formats.writers.pdf_fixed_paints import (
+    FONTS,
+    Embedded,
+    append_stream,
+    ink_command,
+    install_profiles,
+    show,
+    stroke_dashes,
+)
 
 GROUP = '<</Type/Group/S/Transparency/CS/DeviceRGB/I true/K false>>'
 
@@ -77,7 +86,7 @@ def _ordered(section: od.Section) -> list[od.Paragraph]:
 def _paint(page: Any, model: od.DocumentModel, block: od.Paragraph, index: int, grouped: bool,
            operation: tuple[Any, ...], aliases: dict[str, str], installed: dict[int, Embedded],
            budget: SyntaxBudget, limits: od.DocumentLimits, replacement: tuple[str, bytes] | None = None,
-           *, cropped: bool = False) -> bool:
+           *, cropped: bool = False, profiles: dict[Profile, int] | None = None) -> bool:
     from opendoc_formats.writers.pdf_vectors import _validate
 
     _require(isinstance(block, od.Paragraph) and len(block.content) == 1 and not block.style_id
@@ -93,6 +102,11 @@ def _paint(page: Any, model: od.DocumentModel, block: od.Paragraph, index: int, 
         family = item.style.font_family
         _require(operation[0] == 'text' and family)
         face, source_size = operation[1]
+        if len(operation) >= 6 and len(operation[5]) >= 3 and operation[5][2] != 1:
+            import struct
+
+            _require(isinstance(face, Embedded) and face.simple and source_size == 1)
+            source_size = struct.unpack('f', struct.pack('f', operation[5][2]))[0]
         _require(source_size == size)
         x, y = map(finite_number, item.properties['pdf_origin'])
         _require(0 < size <= 1000 and 0 <= x < page.rect.width and 0 <= y <= page.rect.height
@@ -107,8 +121,7 @@ def _paint(page: Any, model: od.DocumentModel, block: od.Paragraph, index: int, 
                 raise ValueError('Missing or ambiguous embedded font binding')
             _require('pdf_glyph_digest' in item.properties)
             if face.mapped is not None:
-                _require(all(int.from_bytes(part[i:i+2], 'big') in face.mapped
-                             for part in operation[4] if isinstance(part, bytes) for i in range(0, len(part), 2)))
+                _require(all(code in face.mapped for code in face.character_codes(operation[4])))
             resource = model.resources[reference.resource_id]
             _require(resource.kind == od.ResourceKind.FONT and resource.data == face.program)
             if resource.id not in aliases:
@@ -121,14 +134,21 @@ def _paint(page: Any, model: od.DocumentModel, block: od.Paragraph, index: int, 
                 elif face.program.startswith(b'\x01\x00'):
                     _require(resource.media_type in ('application/font-cff', 'application/octet-stream'))
                     glyph_count(face.program)
+                elif face.simple:
+                    _require(resource.media_type == 'font/ttf')
                 else:
                     _require(not read_face_metrics(face.program).fs_type & 0x0202)
                 aliases[resource.id] = f'Fixed{len(aliases)}'
             alias = aliases[resource.id]
             program = replacement[1] if replacement and replacement[0] == resource.id else face.program
+            if face.simple:
+                _require(program == face.program)
+                pdf_fixed_cmap.install_simple(page, alias, face, installed)
+                show(page, operation, alias, profiles)
+                return True
             ref = page.insert_font(fontname=alias, fontbuffer=program)
             if ref not in installed:
-                pdf_fixed_cmap.install(page.parent, ref, program, face.unicode_map, face.encoding, budget)
+                pdf_fixed_cmap.install(page.parent, ref, program, face, budget)
                 installed[ref] = face
             _require(installed[ref] == face)
         else:
@@ -136,11 +156,12 @@ def _paint(page: Any, model: od.DocumentModel, block: od.Paragraph, index: int, 
                      and b''.join(c for c in operation[4] if isinstance(c, bytes)) == item.text.encode('ascii'))
             alias = FONTS[face]
             if 'pdf_glyph_digest' not in item.properties:
+                _require(not isinstance(operation[3], Ink))
                 # Earlier snapshots prove only unadjusted Base14 text by regeneration.
                 page.insert_text((x, y), item.text, fontsize=size, fontname=alias)
                 return True
             page.insert_font(fontname=alias)
-        show(page, operation, alias)
+        show(page, operation, alias, profiles)
         return True
     if not isinstance(item, od.Image):
         raise ValueError('Expected fixed rectangle')
@@ -201,6 +222,11 @@ def _paint(page: Any, model: od.DocumentModel, block: od.Paragraph, index: int, 
                      lineCap=operation[6], lineJoin=operation[7])
     else:
         _require(props['stroke'] is None and props['width'] == 0 and props['items'] == [['re', props['bbox'], 1]])
+        if isinstance(operation[2], Ink):
+            values = ' '.join(format(Decimal(str(v)), 'f') for v in operation[1])
+            fill = 'f*' if props['even_odd'] else 'f'
+            append_stream(page, f'q {ink_command(operation[2], profiles)}{values} re {fill} Q\n'.encode())
+            return False
         shape.draw_rect((x0, y0, x1, y1))
         shape.finish(color=None, fill=color.components, even_odd=props['even_odd'])
     shape.commit()
@@ -230,7 +256,7 @@ def _paint_indices(blocks: list[od.Paragraph], operations: list[tuple[Any, ...]]
 
 
 def _verify(page: Any, section: od.Section, source_page: Any, limits: od.DocumentLimits,
-            operations: list[tuple[Any, ...]]) -> None:
+            operations: list[tuple[Any, ...]], model: od.DocumentModel) -> None:
     from opendoc_formats.readers.pdf_graphics_state import native_paint_states
 
     _require(read_page_geometry(page, source_page.id) == source_page)
@@ -277,6 +303,8 @@ def _verify(page: Any, section: od.Section, source_page: Any, limits: od.Documen
             raw = native
     spans = iter(measured_spans(raw))
     remainder = None
+    drawings = {d['seqno']: d for d in page.get_drawings()} if any(
+        op[0] == 'rect' and isinstance(op[2], Ink) for op in operations) else {}
     for index, block in enumerate(blocks):
         checkpoint()
         item = block.content[0]
@@ -285,6 +313,13 @@ def _verify(page: Any, section: od.Section, source_page: Any, limits: od.Documen
                                    {'stroke-path' if operations[index][0] in ('stroke', 'polyline') else 'fill-path'})
         _require(clips == expected_clips and paint['groups'] == ([0] if grouped else [])
                  and paint['alpha'] == 1 and paint['unknown'] is False)
+        if operations[index][0] == 'rect' and isinstance(operations[index][2], Ink):
+            drawing = drawings[indices[index]]
+            if not isinstance(item, od.Image):
+                raise ValueError('Missing fixed ICC rectangle')
+            props = model.resources[item.resource_id].properties
+            _require(list(drawing['rect']) == props['bbox'] and drawing['even_odd'] == props['even_odd']
+                     and od.ColorValue.from_srgb_components(*drawing['fill']) == od.ColorValue.from_dict(props['fill']))
         if isinstance(item, od.TextRun):
             span = next(spans, None)
             if span is None or item.style.font_size is None:
@@ -306,9 +341,8 @@ def _verify(page: Any, section: od.Section, source_page: Any, limits: od.Documen
                 trace = replace(trace, glyphs=trace.glyphs[:len(item.text)])
             face = operations[index][1][0]
             if isinstance(face, Embedded):
-                codes = (int.from_bytes(part[i:i+2], 'big') for part in operations[index][4]
-                         if isinstance(part, bytes) for i in range(0, len(part), 2))
-                _require(trace and [face.codes.get(key, key) for key in codes]
+                codes = face.character_codes(operations[index][4])
+                _require(trace and [face.glyph(key) for key in codes]
                          == [g.glyph_id for g in trace.glyphs if g.glyph_id > 0])
             _require(style == item.style and trace and trace.seqno == indices[index] and trace.text == item.text
                      and all(g.glyph_id > 0 or (reference and g.glyph_id == -1 and i > 0
@@ -325,12 +359,16 @@ def rebuild(model: od.DocumentModel, integration: Any, limits: od.DocumentLimits
     """Emit new operators, compare decoded streams, then independently check the reopened result."""
     import pymupdf as fitz
 
+    from opendoc_formats.native.pdf_fixed_catalog import Catalog
+    from opendoc_formats.native.pdf_fixed_navigation import Navigation
+    from opendoc_formats.writers import pdf_fixed_catalog, pdf_fixed_navigation
     from opendoc_formats.writers.pdf_vectors import MAX_VECTOR_COMMANDS
 
+    fixed = integration and integration.extra.get('pdf_fixed_layout') is True
     outline = od.get_outline(model, limits=limits)
     _require(model.source_format == 'pdf' and integration and not model.styles and not model.footnotes
              and not integration.annotations and not integration.forms and not integration.scenes
-             and not integration.extra.get('pdf_outline') and not (outline and outline.entries))
+             and (fixed or not (integration.extra.get('pdf_outline') or (outline and outline.entries))))
     source = model.resources['pdf-original-source']
     _require(source.kind == od.ResourceKind.ATTACHMENT and source.media_type == 'application/pdf' and source.data)
     from opendoc_formats.readers.pdf_font_bindings import font_program_candidates
@@ -347,14 +385,27 @@ def rebuild(model: od.DocumentModel, integration: Any, limits: od.DocumentLimits
     edges = fingerprint is not None
     if edges:
         _require(fingerprint == hashlib.sha256(source.data or b'').hexdigest())
-    pages = _source_pages(source.data or b'', limits, geometry=geometry, structure=tags, edges=edges)
+    navigation: list[Navigation] = []
+    catalogs: list[Catalog] = []
+    pages = _source_pages(source.data or b'', limits, geometry=geometry, structure=tags, edges=edges,
+                          navigation_data=navigation if fixed else None, catalog_data=catalogs if fixed else None)
+    if fixed:
+        _require(edges)
+        navigation[0] = pdf_fixed_navigation.project(navigation[0], outline, integration, limits)
     _require(integration.extra.get('pdf_structure_digest') == (tags[0].digest() if tags else None))
     groups = sum(grouped for _, grouped, _ in pages)
-    _require(groups or tags)
+    _require(groups or tags or (edges and integration.extra.get('pdf_fixed_layout') is True))
     _require(len(pages) == len(model.sections) == len(integration.pages))
+    table = bool(fixed and tags and any(isinstance(block, od.Table) for s in model.sections for block in s.blocks))
+    if table:
+        from opendoc_formats.writers import pdf_fixed_table
+
+        _require(any(e.role == 'Table' for e in tags[0].elements))
+        pdf_fixed_table.verify_model(model, source.data or b'', limits)
     texts = 0
     vectors = 0
     installed: dict[int, Embedded] = {}
+    profiles: dict[Profile, int] = {}
     budget = SyntaxBudget(200_000, min(32, limits.max_depth))
     open_pdf: Any = fitz.open
     with open_pdf() as target:
@@ -370,8 +421,16 @@ def rebuild(model: od.DocumentModel, integration: Any, limits: od.DocumentLimits
                      and section.properties['pdf']['crop_origin'] == [crop[0], -crop[3]]
                      and section.properties['pdf']['coordinate_space'] == 'pymupdf-unrotated')
             page = target.new_page(width=media[2], height=media[3])
+            install_profiles(page, operations, profiles)
             if crop != media:
                 page.set_cropbox((crop[0], media[3]-crop[3], crop[2], media[3]-crop[1]))
+            if table:
+                _require(not grouped and crop == media and rotation == 0)
+                count, paths = pdf_fixed_table.emit(page, operations, profiles, installed)
+                texts += count
+                vectors += paths
+                _require(vectors <= MAX_VECTOR_COMMANDS)
+                continue
             ordered = _ordered(section)
             _require(len(ordered) == len(operations) <= 256)
             indices = _paint_indices(ordered, operations)
@@ -379,7 +438,7 @@ def rebuild(model: od.DocumentModel, integration: Any, limits: od.DocumentLimits
             for index, block in enumerate(ordered):
                 checkpoint()
                 if _paint(page, model, block, indices[index], grouped, operations[index], aliases, installed, budget, limits,
-                          cropped=crop != media):
+                          cropped=crop != media, profiles=profiles):
                     texts += 1
                 else:
                     if not isinstance(block.content[0], od.Image):
@@ -395,18 +454,30 @@ def rebuild(model: od.DocumentModel, integration: Any, limits: od.DocumentLimits
             if tags:
                 _require(len(page.get_contents()) == len(operations))
         if tags:
-            install(target, tags[0])
-        target.set_metadata(metadata)
+            install(target, tags[0], pages)
+        if fixed:
+            pdf_fixed_navigation.install(target, navigation[0])
+            pdf_fixed_catalog.install(target, catalogs[0], model.metadata)
+        if not fixed or catalogs[0].xmp is None:
+            target.set_metadata(metadata)
         result = target.tobytes(garbage=4, deflate=True)
     emitted: list[tuple[int, list[float]]] = []
     restored: list[Structure] = []
-    _require(_source_pages(result, limits, geometry=emitted, structure=restored, edges=edges) == pages
-             and emitted == geometry and restored == tags)
+    reopened: list[Navigation] = []
+    restored_catalogs: list[Catalog] = []
+    _require(_source_pages(result, limits, geometry=emitted, structure=restored, edges=edges,
+                           navigation_data=reopened if fixed else None,
+                           catalog_data=restored_catalogs if fixed else None) == pages
+             and emitted == geometry and restored == tags and reopened == navigation and restored_catalogs == catalogs)
     if restored:
         # Python considers True == 1. Compare typed JSON as well for user properties.
         _require(restored[0].digest() == integration.extra.get('pdf_structure_digest'))
     with open_pdf(stream=result, filetype='pdf') as check:
+        if table:
+            with open_pdf(stream=source.data, filetype='pdf') as before:
+                pdf_fixed_table.verify_pages(before, check)
+            return result, texts, groups
         for page, section, binding in zip(check, model.sections, integration.pages, strict=True):
             checkpoint()
-            _verify(page, section, binding, limits, pages[page.number][2])
+            _verify(page, section, binding, limits, pages[page.number][2], model)
     return result, texts, groups

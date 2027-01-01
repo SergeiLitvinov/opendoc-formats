@@ -50,7 +50,7 @@ def _text_spans(page: Any, limits: DocumentLimits | None, cancelled: Callable[[]
 
 
 def attach_text_paint(document: DocumentModel, path: str | Path, *, limits: DocumentLimits | None,
-                      cancelled: Callable[[], bool] | None = None) -> None:
+                      cancelled: Callable[[], bool] | None = None, fixed_layout: bool = False) -> None:
     from opendoc_formats.readers.pdf_content import content_only_pdf
 
     cancelled = cancelled or cancellation_requested
@@ -108,7 +108,7 @@ def attach_text_paint(document: DocumentModel, path: str | Path, *, limits: Docu
                 if not isinstance(run, TextRun) or not run.properties.get('pdf_origin'):
                     continue
                 evidence = _evidence(run.text, run.style.font_family, run.properties['pdf_origin'], index, programs,
-                                     cancelled=cancelled, measure=grouped)
+                                     cancelled=cancelled, measure=grouped or fixed_layout)
                 identifier = evidence.pop('pdf_font_resource', None)
                 if identifier is not None:
                     set_font_reference(run.style, FontReference(identifier), limits=limits)

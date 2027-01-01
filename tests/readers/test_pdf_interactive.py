@@ -39,6 +39,62 @@ def _source(path, *, rotation=0):
         pdf.save(path)
 
 
+def test_missing_outline_xref_keeps_page_without_inventing_point(tmp_path, monkeypatch):
+    from opendoc_model import get_outline
+
+    source = tmp_path/'outline.pdf'
+    with fitz.open() as pdf:
+        pdf.new_page()
+        pdf.set_toc([[1, 'Chapter', 1]])
+        pdf.save(source)
+    original = fitz.Document.get_toc
+
+    def missing_owner(pdf, *args, **kwargs):
+        rows = original(pdf, *args, **kwargs)
+        for row in rows:
+            if len(row) == 4:
+                row[3]['xref'] = 0
+        return rows
+
+    monkeypatch.setattr(fitz.Document, 'get_toc', missing_owner)
+    model = read_document(source).document
+    entry, = get_outline(document_from_json(document_to_json(model))).entries
+    assert entry.title == 'Chapter' and entry.target.target_id == 'pdf-page-1'
+    assert entry.target.point is None
+
+
+@pytest.mark.parametrize('fault', ['', 'cycle', 'parent', 'title', 'page', 'last'])
+def test_direct_outline_owners_are_recovered_atomically(tmp_path, fault):
+    from opendoc_formats.pdf_outline import recover_outline_owners
+
+    source = tmp_path/'direct.pdf'
+    with fitz.open() as pdf:
+        pdf.new_page()
+        pdf.new_page()
+        pdf.set_toc([[1, 'First', 1], [2, 'Second', 2]])
+        first, second = pdf.get_outline_xrefs()
+        for i, owner in enumerate((first, second)):
+            pdf.xref_set_key(owner, 'A', 'null')
+            pdf.xref_set_key(owner, 'Dest', f'[{pdf.page_xref(i)} 0 R /XYZ 12 40 3]')
+        if fault == 'cycle':
+            pdf.xref_set_key(second, 'Next', f'{second} 0 R')
+        elif fault == 'parent':
+            pdf.xref_set_key(second, 'Parent', f'{second} 0 R')
+        elif fault == 'last':
+            pdf.xref_set_key(first, 'Last', f'{first} 0 R')
+        rows = [[1, 'First', 1, {'kind': 1, 'xref': 0, 'page': 0}],
+                [2, 'Wrong' if fault == 'title' else 'Second', 2, {'kind': 1, 'xref': 0, 'page': int(fault != 'page')}]]
+        recover_outline_owners(pdf, rows)
+        assert [row[3]['xref'] for row in rows] == ([0, 0] if fault else [first, second])
+        if not fault:
+            pdf.save(source)
+    if not fault:
+        from opendoc_model import get_outline
+
+        model = read_document(source).document
+        assert get_outline(model).entries[-1].target.zoom == 3
+
+
 @pytest.mark.parametrize("rotation", [0, 90])
 def test_pdf_interactions_and_inert_actions_survive_json(tmp_path, rotation):
     source = tmp_path / "interactive.pdf"

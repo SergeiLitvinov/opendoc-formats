@@ -507,7 +507,7 @@ def test_relayout_fails_without_modifying_input(tmp_path, reason):
     assert before == od.document_to_json(model)
 
 
-def _wrapped_source(path, font, *, reference=False, obstacle=False, bottom=False):
+def _wrapped_source(path, font, *, reference=False, obstacle=False, bottom=False, edges=False):
     with fitz.open() as pdf:
         for i in range(2):
             page = pdf.new_page(width=400, height=500)
@@ -519,6 +519,9 @@ def _wrapped_source(path, font, *, reference=False, obstacle=False, bottom=False
             pdf.xref_set_key(page.xref, 'Group', GROUP)
             first = b'<0001> 20 <000100010004>' if not i else b'<0003> -10 <000100010004>'
             last = b'<00010001> 15 <0001>'
+            if edges:
+                first = b'-55.5 15 '+first
+                last = b'<00010001> 25.25 -10.25 <0001> 42 -7.5'
             for line, codes in enumerate([first, last] if reference else [first+b' '+last]):
                 page.insert_text((343, 70), 'fff', fontname='U', fontsize=13)
                 at = page.get_contents()[-1]
@@ -531,7 +534,8 @@ def _wrapped_source(path, font, *, reference=False, obstacle=False, bottom=False
         pdf.save(path, garbage=4, deflate=True)
 
 
-def test_wrapped_vvar_two_cycles(tmp_path):
+@pytest.mark.parametrize('edges', [False, True])
+def test_wrapped_vvar_two_cycles(tmp_path, edges):
     from io import BytesIO
 
     import opendoc_model as od
@@ -543,7 +547,7 @@ def test_wrapped_vvar_two_cycles(tmp_path):
     from fontTools.varLib.instancer import instantiateVariableFont
 
     source = tmp_path/'source.pdf'
-    _wrapped_source(source, raw)
+    _wrapped_source(source, raw, edges=edges)
     model = read_document(source).document
     snapshot = od.document_to_json(model)
     key, = [k for k, r in model.resources.items() if r.kind == od.ResourceKind.FONT]
@@ -557,7 +561,7 @@ def test_wrapped_vvar_two_cycles(tmp_path):
         out = BytesIO()
         pinned.save(out)
     reference = tmp_path/'expected.pdf'
-    _wrapped_source(reference, out.getvalue(), reference=True)
+    _wrapped_source(reference, out.getvalue(), reference=True, edges=edges)
     gate = ExportOptions(quality_gate=lambda report, _: report.lossless and not report.issues)
     path = tmp_path/'wrapped.pdf'
     assert write_document(edited, path, options=gate).success
@@ -571,6 +575,12 @@ def test_wrapped_vvar_two_cycles(tmp_path):
                 for a, b in zip(expected, output, strict=True):
                     traces = b.get_texttrace()
                     assert len(traces) == 3 and traces[1]['chars'][0][2] == (343, 96)
+                    if edges:
+                        first, last = [s.split(b']', 1)[0].split() for s in b.read_contents().split(b'[')[1:3]]
+                        assert list(map(float, first[:2])) == [-55.5, 15]
+                        assert first[-1].endswith(b'>') and last[0].startswith(b'<')
+                        assert list(map(float, last[1:3])) == [25.25, -10.25]
+                        assert list(map(float, last[-2:])) == [42, -7.5]
                     assert [c[:2] for t in traces for c in t['chars']] == [
                         c[:2] for t in before[b.number].get_texttrace() for c in t['chars']]
                     program = output.extract_font(next(row[0] for row in b.get_fonts() if row[2] == 'Type0'))[3]

@@ -34,18 +34,21 @@ def _attribute(value: Any) -> str:
 
 def _prefix(span: Span, named: dict[str, str]) -> bytes:
     tag = '/' + _name(span.tag)
-    if span.mcid < 0 and not span.strings:
+    if span.mcid < 0 and not span.strings and not span.property_kind:
         return f'{tag} BMC'.encode('ascii')
     attrs = ''.join(f'/{key} <{value.hex()}>' for key, value in span.strings)
     identifier = f'/MCID {span.mcid}' if span.mcid >= 0 else ''
     props = f'<<{identifier}{attrs}>>'
+    if span.property_kind == 'page':
+        props = '<</Type /Page>>'
     if span.name is not None:
         named[span.name] = props
         props = '/' + _name(span.name)
     return f'{tag} {props} BDC'.encode('ascii')
 
 
-def _wrap_text(data: bytes, prefixes: list[bytes], closes: int, continued: bool, more: bool) -> bytes:
+def _wrap_text(data: bytes, prefixes: list[bytes], closes: int, continued: bool, more: bool,
+               relative: bool = False) -> bytes:
     # Inspect only generated streams. Keep one BT/ET around connected ranges.
     parser = Parser(data, 0, len(data), SyntaxBudget(200_000, 32), stop=len(data))
     begin = parser.take()
@@ -62,10 +65,18 @@ def _wrap_text(data: bytes, prefixes: list[bytes], closes: int, continued: bool,
         if size.kind not in ('integer', 'real') or parser.take().value != b'Tf':
             raise ValueError('Missing generated font')
         x, y, move = parser.take(), parser.take(), parser.take()
-        if move.value != b'Td' or x.kind not in ('integer', 'real') or y.kind not in ('integer', 'real'):
+        if x.kind not in ('integer', 'real') or y.kind not in ('integer', 'real'):
             raise ValueError('Unexpected generated text position')
-        reset = data[body:x.start] + b'1 0 0 1 ' + data[x.start:move.start] + b'Tm'
-        body = move.end
+        if move.value == b'Td' and relative:
+            reset = b''
+        elif move.value == b'Td':
+            reset = data[body:x.start] + b'1 0 0 1 ' + data[x.start:move.start] + b'Tm'
+            body = move.end
+        else:
+            matrix = (x, y, move, parser.take(), parser.take(), parser.take())
+            if any(v.kind not in ('integer', 'real') for v in matrix) or parser.take().value != b'Tm':
+                raise ValueError('Unexpected generated text matrix')
+            reset = b''
     else:
         reset = b''
     end = parser.take()
@@ -93,7 +104,7 @@ def join_text(page: Any, operations: list[tuple[Any, ...]]) -> None:
         page.parent.update_stream(stream, data)
 
 
-def install(target: Any, tree: Structure) -> None:
+def install(target: Any, tree: Structure, pages: list[Any] | None = None) -> None:
     root = target.get_new_xref()
     reverse = target.get_new_xref()
     refs = [target.get_new_xref() for _ in tree.elements]
@@ -152,6 +163,13 @@ def install(target: Any, tree: Structure) -> None:
         inner: dict[int, list[bytes]] = {}
         ends: dict[int, int] = {}
         joins: set[int] = set()
+        relative = set()
+        if pages is not None:
+            for n, op in enumerate(pages[index][2]):
+                if op[0] == 'text' and len(op[5]) == 6 and op[5][5]:
+                    joins.add(n-1)
+                    if op[5][4]:
+                        relative.add(n)
         for span in spans:
             checkpoint()
             prefix = _prefix(span, named)
@@ -163,11 +181,11 @@ def install(target: Any, tree: Structure) -> None:
                 continue
             target.update_stream(first, prefix + b'\n' + target.xref_stream(first))
             target.update_stream(last, target.xref_stream(last) + b'\nEMC\n')
-        for pos in sorted(inner.keys() | ends.keys() | joins):
+        for pos in sorted(inner.keys() | ends.keys() | joins | {j+1 for j in joins}):
             checkpoint()
             stream = streams[pos]
             data = _wrap_text(target.xref_stream(stream), inner.get(pos, []), ends.get(pos, 0),
-                              pos-1 in joins, pos in joins)
+                              pos-1 in joins, pos in joins, pos in relative)
             target.update_stream(stream, data)
         if named:
             resource = target.xref_get_key(target.page_xref(index), 'Resources')

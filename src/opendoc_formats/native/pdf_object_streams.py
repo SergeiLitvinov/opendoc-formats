@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from typing import TYPE_CHECKING, Any
 
 from opendoc_formats.errors import InvalidDocumentError, ResourceLimitError, UnsupportedDocumentError
@@ -21,6 +21,36 @@ from opendoc_formats.support.cancellation import checkpoint
 
 if TYPE_CHECKING:
     from opendoc_formats.anatomy import AnatomyLimits, BinaryItem
+
+
+def member_ranges(decoded: bytes | bytearray, count: int, start: int, part_limit: int,
+                  budget: SyntaxBudget) -> Iterator[tuple[int, int, int, int]]:
+    """Yield physical index, object number and decoded bounds without selecting a revision."""
+    if not 0 <= start <= len(decoded) or count < 0:
+        raise InvalidDocumentError('Invalid ObjStm First or N')
+    header = Parser(decoded, 0, part_limit, budget, stop=start)
+    pairs: list[tuple[int, int]] = []
+    numbers = set()
+    for index in range(count):
+        checkpoint()
+        member, relative = header.take('integer').value, header.take('integer').value
+        if member <= 0 or member in numbers or relative < 0:
+            raise InvalidDocumentError('invalid/duplicate ObjStm header entry')
+        if (index == 0 and relative != 0) or (pairs and relative <= pairs[-1][1]):
+            raise InvalidDocumentError('ObjStm offsets must start at zero and strictly increase')
+        numbers.add(member)
+        pairs.append((member, relative))
+    if header.take().kind != 'eof':
+        raise InvalidDocumentError('extra tokens before ObjStm First')
+    if not pairs and start != len(decoded):
+        raise InvalidDocumentError('unexpected body in empty ObjStm')
+    for index, (member, relative) in enumerate(pairs):
+        checkpoint()
+        begin = start+relative
+        stop = start+pairs[index+1][1] if index+1 < len(pairs) else len(decoded)
+        if not start <= begin < stop <= len(decoded):
+            raise InvalidDocumentError('ObjStm member range outside decoded container')
+        yield index, member, begin, stop
 
 
 def _candidate_end(parser: Parser, value: Any, location: str,
@@ -300,28 +330,7 @@ def inspect_object_streams(data: bytes, sections: list[dict[str, Any]], limits: 
         page_values: dict[str, Any] = {}
         reference_items = 0
         try:
-            header = Parser(decoded, 0, limits.max_part_bytes, budget, stop=start)
-            pairs: list[tuple[int, int]] = []
-            numbers = set()
-            for index in range(count):
-                checkpoint()
-                member, relative = header.take('integer').value, header.take('integer').value
-                if member <= 0 or member in numbers or relative < 0:
-                    raise InvalidDocumentError('invalid/duplicate ObjStm header entry')
-                if (index == 0 and relative != 0) or (pairs and relative <= pairs[-1][1]):
-                    raise InvalidDocumentError('ObjStm offsets must start at zero and strictly increase')
-                numbers.add(member)
-                pairs.append((member, relative))
-            if header.take().kind != 'eof':
-                raise InvalidDocumentError('extra tokens before ObjStm First')
-            if not pairs and start != len(decoded):
-                raise InvalidDocumentError('unexpected body in empty ObjStm')
-            for index, (member, relative) in enumerate(pairs):
-                checkpoint()
-                begin = start+relative
-                stop = start+pairs[index+1][1] if index+1 < len(pairs) else len(decoded)
-                if not start <= begin < stop <= len(decoded):
-                    raise InvalidDocumentError('ObjStm member range outside decoded container')
+            for index, member, begin, stop in member_ranges(decoded, count, start, limits.max_part_bytes, budget):
                 member_references: list[dict[str, Any]] = []
 
                 def observe(reference: Reference, reference_start: int, reference_end: int) -> None:
